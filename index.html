@@ -1,0 +1,4205 @@
+<!DOCTYPE html>
+<html lang="ta" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#043927" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Rawlathul Al Jamiee PPA" />
+<link id="pwa-manifest-link" rel="manifest" href="" />
+<link id="pwa-icon-link" rel="icon" type="image/svg+xml" href="" />
+<link id="pwa-apple-icon" rel="apple-touch-icon" href="" />
+<title>ரௌழதுல் ஜாமிஆ பட்டதாரி மாணவர்கள் ஒன்றியம் — Rawlathul Al Jamiee PPA</title>
+<style>
+:root {
+--jamia-dark: #043927;
+--jamia-deep: #0a5c3f;
+--jamia-mid: #127752;
+--jamia-soft: #e3f5ed;
+--jamia-mint: #f0f7f4;
+--jamia-gold: #eab308;
+--jamia-gold-light: #fef9c3;
+--jamia-rose: #ffe4e6;
+--jamia-rose-text: #be123c;
+--text-main: #0f241b;
+--text-muted: #4b6156;
+--card-bg: rgba(255, 255, 255, 0.95);
+--border-soft: rgba(10, 92, 63, 0.16);
+--shadow-card: 0 8px 22px -8px rgba(4, 57, 39, 0.18), 0 2px 6px -1px rgba(0, 0, 0, 0.05);
+--shadow-phone: 0 26px 56px -14px rgba(4, 42, 29, 0.44);
+--banner-bg-url: none;
+--safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+margin: 0;
+padding: 0;
+min-height: 100dvh;
+height: 100dvh;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", "Noto Naskh Arabic", sans-serif;
+color: var(--text-main);
+background-color: #d6ede3;
+overflow: hidden;
+overscroll-behavior: none;
+overscroll-behavior-y: contain;
+touch-action: pan-y;
+}
+
+html[dir="rtl"] body {
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Naskh Arabic", "Noto Sans Tamil", "Segoe UI", sans-serif;
+}
+
+body.app-wrapper {
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.banner-backdrop {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 0;
+overflow: hidden;
+}
+
+.banner-backdrop-custom {
+position: absolute;
+inset: 0;
+background-image: var(--banner-bg-url);
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+opacity: 0.24;
+filter: saturate(1.08);
+display: none;
+}
+
+.banner-backdrop-svg {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+opacity: 0.2;
+transform: scale(1.04);
+}
+
+.banner-backdrop-veil {
+position: absolute;
+inset: 0;
+background: linear-gradient(
+180deg,
+rgba(240, 247, 244, 0.72) 0%,
+rgba(255, 253, 242, 0.66) 50%,
+rgba(222, 242, 233, 0.78) 100%
+);
+}
+
+.phone-shell {
+position: relative;
+z-index: 1;
+width: 100%;
+max-width: 460px;
+height: 100dvh;
+min-height: 100dvh;
+display: flex;
+flex-direction: column;
+background: rgba(240, 247, 244, 0.84);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+overflow: hidden;
+overscroll-behavior: none;
+overscroll-behavior-y: contain;
+touch-action: pan-y;
+}
+
+@media (min-width: 640px) {
+body.app-wrapper {
+padding: 16px;
+}
+.phone-shell {
+min-height: 760px;
+max-height: 92dvh;
+height: 92dvh;
+border-radius: 34px;
+border: 1px solid rgba(10, 92, 63, 0.22);
+box-shadow: var(--shadow-phone);
+}
+}
+
+.card {
+background: var(--card-bg);
+border: 1px solid var(--border-soft);
+border-radius: 22px;
+box-shadow: var(--shadow-card);
+padding: 15px;
+}
+
+.btn {
+cursor: pointer;
+border: none;
+font-family: inherit;
+transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+.btn:active {
+transform: scale(0.96);
+}
+
+.scroll-area {
+flex: 1;
+min-height: 0;
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+padding: 13px 13px calc(92px + var(--safe-bottom));
+display: flex;
+flex-direction: column;
+gap: 12px;
+overscroll-behavior: none;
+overscroll-behavior-y: contain;
+touch-action: pan-y;
+}
+
+.scroll-area::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar {
+width: 4px;
+height: 4px;
+}
+.scroll-area::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb {
+background: rgba(10, 92, 63, 0.24);
+border-radius: 999px;
+}
+
+.no-scrollbar {
+scrollbar-width: none;
+-ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+
+.header {
+position: relative;
+background: linear-gradient(135deg, rgba(4, 57, 39, 0.97), rgba(10, 92, 63, 0.96));
+color: #ffffff;
+padding: 12px 15px 10px;
+flex-shrink: 0;
+z-index: 20;
+box-shadow: 0 4px 16px rgba(4, 57, 39, 0.24);
+overflow: hidden;
+}
+
+.header-watermark {
+position: absolute;
+inset: 0;
+pointer-events: none;
+z-index: 0;
+opacity: 0.18;
+}
+
+.header-watermark > * {
+position: relative;
+z-index: 1;
+}
+
+.header-content {
+position: relative;
+z-index: 2;
+}
+
+.top-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-bottom: 9px;
+flex-wrap: wrap;
+}
+
+.sync-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+background: rgba(0, 0, 0, 0.26);
+border: 1px solid rgba(255, 255, 255, 0.15);
+padding: 4px 10px;
+border-radius: 999px;
+font-size: 11px;
+font-weight: 700;
+color: #ffffff;
+white-space: nowrap;
+}
+
+.dot-live {
+width: 7px;
+height: 7px;
+border-radius: 999px;
+background: #34d399;
+display: inline-block;
+flex-shrink: 0;
+}
+
+.lang-pill-group {
+display: inline-flex;
+align-items: center;
+background: rgba(0, 0, 0, 0.3);
+border: 1px solid rgba(255, 255, 255, 0.16);
+padding: 2px;
+border-radius: 999px;
+gap: 2px;
+flex-shrink: 0;
+}
+
+.lang-pill {
+padding: 4px 9px;
+border-radius: 999px;
+font-size: 11px;
+font-weight: 800;
+color: rgba(255, 255, 255, 0.9);
+background: transparent;
+}
+
+.lang-pill.active {
+background: var(--jamia-gold);
+color: #0d1c14;
+}
+
+.brand-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+}
+
+.brand-info {
+display: flex;
+align-items: center;
+gap: 9px;
+min-width: 0;
+}
+
+.logo-ring {
+width: 48px;
+height: 48px;
+border-radius: 999px;
+background: radial-gradient(circle at 35% 30%, #ffffff 62%, #f4faf6 100%);
+border: 2px solid var(--jamia-gold);
+box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(202, 138, 4, 0.25);
+padding: 3px;
+overflow: hidden;
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.logo-ring svg,
+.logo-ring img {
+width: 100%;
+height: 100%;
+object-fit: contain;
+display: block;
+}
+
+.brand-name {
+font-size: 13.5px;
+font-weight: 800;
+line-height: 1.25;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.brand-sub {
+font-size: 11px;
+color: rgba(227, 245, 237, 0.88);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.role-chip {
+padding: 6px 10px;
+border-radius: 999px;
+font-size: 11px;
+font-weight: 800;
+display: inline-flex;
+align-items: center;
+gap: 4px;
+border: 1px solid rgba(254, 249, 195, 0.35);
+}
+
+.role-chip.viewer {
+background: #1c573f;
+color: #fef9c3;
+}
+
+.role-chip.admin {
+background: var(--jamia-gold);
+color: #0d1c14;
+}
+
+.exit-chip {
+padding: 6px 10px;
+border-radius: 999px;
+font-size: 11px;
+font-weight: 800;
+background: #421f22;
+color: #ffe4e6;
+border: 1px solid rgba(255, 228, 230, 0.24);
+}
+
+.online-bar {
+margin-top: 9px;
+padding-top: 8px;
+border-top: 1px solid rgba(255, 255, 255, 0.14);
+display: flex;
+align-items: center;
+gap: 6px;
+overflow-x: auto;
+font-size: 11px;
+}
+
+.online-pill {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+background: rgba(0, 0, 0, 0.25);
+color: #ffffff;
+padding: 4px 10px;
+border-radius: 999px;
+font-size: 11px;
+font-weight: 600;
+white-space: nowrap;
+flex-shrink: 0;
+}
+
+.oba-card {
+background: linear-gradient(135deg, #f4fbf7 0%, #fffdf2 100%);
+border: 1.5px solid rgba(10, 92, 63, 0.24);
+border-radius: 18px;
+padding: 12px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.oba-acct-pill {
+background: #ffffff;
+border: 1px dashed rgba(10, 92, 63, 0.38);
+border-radius: 13px;
+padding: 9px 11px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+}
+
+.oba-acct-num {
+font-size: 14.5px;
+font-weight: 900;
+letter-spacing: 0.5px;
+color: var(--jamia-dark);
+font-variant-numeric: tabular-nums;
+word-break: break-all;
+}
+
+.org-tree-box {
+background: linear-gradient(180deg, #f4fbf7 0%, #eaf6f0 100%);
+border: 1px solid rgba(10, 92, 63, 0.24);
+border-radius: 18px;
+padding: 12px;
+margin-top: 8px;
+}
+
+.tree-node-exec {
+background: linear-gradient(135deg, var(--jamia-mid) 0%, var(--jamia-dark) 100%);
+color: #ffffff;
+border: 1.5px solid var(--jamia-gold);
+border-radius: 14px;
+padding: 10px 12px;
+text-align: center;
+font-size: 13px;
+font-weight: 800;
+box-shadow: 0 4px 12px rgba(4, 57, 39, 0.16);
+}
+
+.tree-connector-v {
+width: 2.5px;
+height: 14px;
+background: var(--jamia-mid);
+margin: 0 auto;
+}
+
+.tree-branch-row {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 8px;
+}
+
+.tree-node-branch {
+background: #ffffff;
+border: 1.5px solid #86efac;
+color: var(--jamia-dark);
+border-radius: 13px;
+padding: 9px 10px;
+text-align: center;
+font-size: 12px;
+font-weight: 800;
+box-shadow: 0 2px 8px rgba(10, 92, 63, 0.06);
+}
+
+.tree-sub-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 8px;
+margin-top: 6px;
+}
+
+.tree-sub-chip {
+background: #ffffff;
+border: 1px solid #c7e5d7;
+border-left: 3.5px solid var(--jamia-mid);
+border-radius: 12px;
+padding: 8px 10px;
+font-size: 11px;
+font-weight: 800;
+color: var(--text-main);
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+
+.tree-member-list {
+display: flex;
+flex-direction: column;
+gap: 4px;
+margin-top: 6px;
+}
+
+.tree-member-badge {
+background: #eef8f2;
+border: 1px solid #bbf7d0;
+color: var(--jamia-dark);
+font-size: 11px;
+font-weight: 700;
+padding: 5px 8px;
+border-radius: 10px;
+line-height: 1.35;
+text-align: left;
+}
+
+.tree-role-tag {
+color: #065f46;
+font-weight: 800;
+}
+
+.assigned-member-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+background: #f4fbf7;
+border: 1px solid #c7e5d7;
+border-radius: 12px;
+padding: 8px 10px;
+margin-bottom: 6px;
+font-size: 12px;
+font-weight: 700;
+color: var(--text-main);
+}
+
+.year-filter-strip {
+display: flex;
+align-items: center;
+gap: 6px;
+overflow-x: auto;
+margin-top: 9px;
+padding-bottom: 2px;
+}
+
+.year-chip {
+padding: 6px 11px;
+border-radius: 999px;
+font-size: 11.5px;
+font-weight: 800;
+background: var(--jamia-mint);
+color: var(--jamia-deep);
+border: 1px solid rgba(10, 92, 63, 0.18);
+white-space: nowrap;
+flex-shrink: 0;
+}
+
+.year-chip.active {
+background: var(--jamia-dark);
+color: #ffffff;
+border-color: var(--jamia-dark);
+box-shadow: 0 3px 10px rgba(4, 57, 39, 0.22);
+}
+
+.sort-btn {
+padding: 6px 10px;
+border-radius: 12px;
+font-size: 11px;
+font-weight: 800;
+background: var(--jamia-gold-light);
+color: #654705;
+border: 1px solid rgba(234, 179, 8, 0.45);
+white-space: nowrap;
+display: inline-flex;
+align-items: center;
+gap: 4px;
+}
+
+.year-group-header {
+background: linear-gradient(90deg, rgba(4, 57, 39, 0.95), rgba(18, 119, 82, 0.93));
+color: #ffffff;
+padding: 9px 14px;
+border-radius: 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+box-shadow: 0 4px 12px rgba(4, 57, 39, 0.18);
+border: 1px solid rgba(234, 179, 8, 0.42);
+}
+
+.year-group-title {
+font-size: 12.5px;
+font-weight: 800;
+display: flex;
+align-items: center;
+gap: 6px;
+line-height: 1.3;
+}
+
+.year-group-count {
+background: var(--jamia-gold);
+color: #0d1c14;
+padding: 3px 9px;
+border-radius: 999px;
+font-size: 10.5px;
+font-weight: 800;
+white-space: nowrap;
+flex-shrink: 0;
+}
+
+.login-view {
+flex: 1;
+min-height: 0;
+background: linear-gradient(180deg, rgba(4, 57, 39, 0.95) 0%, rgba(10, 92, 63, 0.94) 56%, rgba(4, 48, 32, 0.97) 100%);
+color: #ffffff;
+padding: 16px 16px calc(24px + var(--safe-bottom));
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+overscroll-behavior: none;
+overscroll-behavior-y: contain;
+touch-action: pan-y;
+}
+
+.login-emblem {
+width: 78px;
+height: 78px;
+border-radius: 22px;
+background: #ffffff;
+border: 2px solid var(--jamia-gold);
+padding: 4px;
+overflow: hidden;
+box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+margin: 0 auto 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.login-banner {
+width: 100%;
+height: 68px;
+border-radius: 16px;
+overflow: hidden;
+border: 1px solid rgba(234, 179, 8, 0.45);
+margin: 10px 0;
+background: #ffffff;
+}
+
+.login-box {
+background: rgba(255, 255, 255, 0.97);
+color: var(--text-main);
+border-radius: 24px;
+padding: 15px;
+box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+}
+
+.lbl {
+display: block;
+font-size: 11.5px;
+font-weight: 700;
+color: #21372d;
+margin-bottom: 4px;
+}
+
+.inp {
+width: 100%;
+padding: 10px 12px;
+border-radius: 12px;
+border: 1px solid #cde0d6;
+background: #f3faf6;
+color: var(--text-main);
+font-size: 13px;
+font-family: inherit;
+outline: none;
+}
+.inp:focus {
+border-color: var(--jamia-mid);
+background: #ffffff;
+box-shadow: 0 0 0 3px rgba(18, 119, 82, 0.14);
+}
+
+.btn-primary-gold {
+width: 100%;
+padding: 11px 14px;
+border-radius: 14px;
+background: linear-gradient(90deg, #eab308, #facc15);
+color: #0d1c14;
+font-size: 13px;
+font-weight: 800;
+box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+}
+
+.g2 {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 9px;
+}
+.g3 {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 8px;
+}
+.g4 {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 6px;
+}
+
+.kpi-box {
+background: var(--jamia-mint);
+border: 1px solid rgba(10, 92, 63, 0.12);
+border-radius: 16px;
+padding: 11px;
+}
+
+.quick-tile {
+background: var(--jamia-soft);
+color: var(--jamia-deep);
+border: 1px solid rgba(18, 119, 82, 0.16);
+border-radius: 16px;
+padding: 11px;
+display: flex;
+align-items: center;
+gap: 8px;
+text-align: left;
+font-size: 12px;
+font-weight: 700;
+line-height: 1.3;
+}
+html[dir="rtl"] .quick-tile {
+text-align: right;
+}
+
+.notice-card {
+background: #eaf8f1;
+border: 1px solid rgba(18, 119, 82, 0.18);
+border-radius: 16px;
+padding: 11px;
+}
+
+.month-pill {
+padding: 8px 3px;
+border-radius: 11px;
+border: 1px solid #d4e3db;
+background: #ffffff;
+color: #25382e;
+font-size: 10.5px;
+font-weight: 700;
+line-height: 1.25;
+text-align: center;
+}
+
+.month-pill.paid {
+background: #148057;
+border-color: #0e6644;
+color: #ffffff;
+}
+
+.month-pill.locked {
+background: #f4f7f5;
+color: #67786f;
+}
+
+.avatar-box {
+border-radius: 14px;
+background: var(--jamia-soft);
+border: 1px solid rgba(10, 92, 63, 0.2);
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+flex-shrink: 0;
+font-weight: 800;
+color: var(--jamia-deep);
+}
+
+.pill-tag {
+background: var(--jamia-soft);
+color: var(--jamia-deep);
+padding: 4px 10px;
+border-radius: 999px;
+font-size: 11px;
+font-weight: 700;
+white-space: nowrap;
+display: inline-flex;
+align-items: center;
+gap: 4px;
+}
+
+.hub-btn {
+border-radius: 18px;
+padding: 13px 9px;
+min-height: 86px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 6px;
+text-align: center;
+font-size: 12px;
+font-weight: 800;
+line-height: 1.3;
+border: 1px solid rgba(10, 92, 63, 0.12);
+}
+
+.bottom-bar {
+position: fixed;
+left: 0;
+right: 0;
+bottom: 0;
+width: 100%;
+max-width: 460px;
+margin: 0 auto;
+z-index: 45;
+background: rgba(255, 255, 255, 0.98);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border-top: 1px solid rgba(10, 92, 63, 0.18);
+box-shadow: 0 -6px 20px rgba(4, 57, 39, 0.12);
+padding: 6px 8px calc(16px + var(--safe-bottom));
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 4px;
+flex-shrink: 0;
+touch-action: manipulation;
+}
+
+@media (min-width: 640px) {
+.bottom-bar {
+position: sticky;
+bottom: 0;
+left: auto;
+right: auto;
+margin: 0;
+border-radius: 0 0 33px 33px;
+padding: 7px 10px calc(12px + var(--safe-bottom));
+}
+}
+
+.tab-btn {
+padding: 6px 4px;
+min-height: 46px;
+border-radius: 14px;
+background: transparent;
+color: var(--text-muted);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 2px;
+font-size: 11px;
+font-weight: 700;
+}
+
+.tab-btn.active {
+background: var(--jamia-soft);
+color: var(--jamia-deep);
+font-weight: 800;
+}
+
+.overlay {
+position: fixed;
+inset: 0;
+background: rgba(3, 24, 16, 0.6);
+backdrop-filter: blur(2px);
+z-index: 60;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 12px 12px calc(18px + var(--safe-bottom));
+overscroll-behavior: none;
+}
+
+.modal-box {
+width: 100%;
+max-width: 446px;
+max-height: calc(90dvh - var(--safe-bottom));
+background: #ffffff;
+border-radius: 24px;
+box-shadow: var(--shadow-phone);
+border: 1px solid var(--border-soft);
+display: flex;
+flex-direction: column;
+overflow: hidden;
+}
+
+.modal-header {
+background: linear-gradient(135deg, var(--jamia-dark), var(--jamia-deep));
+color: #ffffff;
+padding: 13px 15px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+flex-shrink: 0;
+}
+
+.modal-body {
+padding: 13px 15px calc(22px + var(--safe-bottom));
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+display: flex;
+flex-direction: column;
+gap: 11px;
+overscroll-behavior: none;
+overscroll-behavior-y: contain;
+touch-action: pan-y;
+}
+
+.admin-tab-strip {
+display: flex;
+gap: 6px;
+padding: 8px 12px;
+background: var(--jamia-mint);
+border-bottom: 1px solid #dce8e1;
+overflow-x: auto;
+flex-shrink: 0;
+}
+
+.admin-tab {
+padding: 6px 10px;
+border-radius: 10px;
+font-size: 11px;
+font-weight: 800;
+background: #ffffff;
+color: #21372d;
+border: 1px solid #d3e2da;
+white-space: nowrap;
+flex-shrink: 0;
+}
+
+.admin-tab.active {
+background: var(--jamia-deep);
+color: #ffffff;
+border-color: var(--jamia-deep);
+}
+
+.toggle-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding: 8px 10px;
+background: #ffffff;
+border: 1px solid #dce8e1;
+border-radius: 12px;
+font-size: 12px;
+font-weight: 700;
+}
+
+.toast {
+position: fixed;
+bottom: calc(86px + var(--safe-bottom));
+left: 50%;
+transform: translateX(-50%) translateY(10px);
+z-index: 95;
+background: var(--jamia-dark);
+color: #ffffff;
+border: 1px solid rgba(234, 179, 8, 0.55);
+padding: 9px 16px;
+border-radius: 16px;
+font-size: 12px;
+font-weight: 700;
+box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.2s ease, transform 0.2s ease;
+max-width: 90vw;
+text-align: center;
+}
+
+.toast.show {
+opacity: 1;
+transform: translateX(-50%) translateY(0);
+}
+
+.install-banner {
+background: linear-gradient(135deg, #fffdf2 0%, #eaf8f1 100%);
+border: 1px solid rgba(10, 92, 63, 0.24);
+border-radius: 16px;
+padding: 10px 12px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-bottom: 10px;
+}
+
+.step-card {
+background: var(--jamia-mint);
+border: 1px solid var(--border-soft);
+border-radius: 14px;
+padding: 10px 12px;
+font-size: 11.5px;
+line-height: 1.45;
+color: var(--text-main);
+}
+</style>
+</head>
+<body class="app-wrapper">
+<div class="banner-backdrop" aria-hidden="true">
+<div id="banner-backdrop-custom" class="banner-backdrop-custom"></div>
+<svg class="banner-backdrop-svg" viewBox="0 0 960 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bgEm" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#043927"/>
+<stop offset="50%" stop-color="#0a5c3f"/>
+<stop offset="100%" stop-color="#043927"/>
+</linearGradient>
+<linearGradient id="bgGd" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#ca8a04"/>
+<stop offset="50%" stop-color="#facc15"/>
+<stop offset="100%" stop-color="#ca8a04"/>
+</linearGradient>
+</defs>
+<rect width="960" height="320" fill="url(#bgEm)"/>
+<path d="M90 320 C90 140, 255 38, 480 38 C705 38, 870 140, 870 320 Z" fill="#fffdf6" opacity="0.96"/>
+<path d="M90 320 C90 140, 255 38, 480 38 C705 38, 870 140, 870 320" fill="none" stroke="url(#bgGd)" stroke-width="6"/>
+<text x="480" y="92" text-anchor="middle" fill="#0a5c3f" font-size="34" font-weight="800">روضة الجامعة</text>
+<text x="480" y="142" text-anchor="middle" fill="#0d2e5c" font-size="40" font-weight="900">RAWLATHUL AL JAMIEE</text>
+<rect x="140" y="158" width="680" height="46" rx="23" fill="#0a5c3f" stroke="url(#bgGd)" stroke-width="3"/>
+<text x="480" y="188" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">ரௌழதுல் ஜாமிஆ பட்டதாரி மாணவர்கள் ஒன்றியம்</text>
+<text x="480" y="236" text-anchor="middle" fill="#0d2e5c" font-size="18" font-weight="800">Past Pupil’s Association • Al Jamieethul Islamiyya - Nawalapitiya</text>
+</svg>
+<div class="banner-backdrop-veil"></div>
+</div>
+
+<div id="phone-shell" class="phone-shell"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+'use strict';
+
+const STORAGE_KEY = 'rawla_jamia_ppa_app_v6';
+const LEGACY_STORAGE_KEY = 'rawla_jamia_ppa_app_v5';
+const RAWLA_STRUCTURE_STORAGE_KEY = 'ppa_rawla_admin_structure_v1';
+const PENDING_SYNC_QUEUE_KEY = 'rawla_jamia_ppa_pending_sync_v1';
+const DEFAULT_PIN = '2027';
+const BEARER_ADMIN_PIN = '2004';
+const DEFAULT_FIREBASE_DB_URL = 'https://rawlathul-jamiah-oba-a7258-default-rtdb.firebaseio.com';
+const DEFAULT_FIREBASE_PATH = 'rawlathul_jamia_ppa';
+const MIN_AUTO_PULL_GAP_MS = 60000;
+
+const MONTHS_2027 = [
+{ idx: '01', ta: 'ஜன', en: 'Jan', ar: 'يناير' },
+{ idx: '02', ta: 'பிப்', en: 'Feb', ar: 'فبراير' },
+{ idx: '03', ta: 'மார்', en: 'Mar', ar: 'مارس' },
+{ idx: '04', ta: 'ஏப்', en: 'Apr', ar: 'أبريل' },
+{ idx: '05', ta: 'மே', en: 'May', ar: 'مايو' },
+{ idx: '06', ta: 'ஜூன்', en: 'Jun', ar: 'يونيو' },
+{ idx: '07', ta: 'ஜூலை', en: 'Jul', ar: 'يوليو' },
+{ idx: '08', ta: 'ஆக', en: 'Aug', ar: 'أغسطس' },
+{ idx: '09', ta: 'செப்', en: 'Sep', ar: 'سبتمبر' },
+{ idx: '10', ta: 'அக்', en: 'Oct', ar: 'أكتوبر' },
+{ idx: '11', ta: 'நவ', en: 'Nov', ar: 'نوفمبر' },
+{ idx: '12', ta: 'டிச', en: 'Dec', ar: 'ديسمبر' },
+ ];
+
+const DEFAULT_RAWLA_STRUCTURE = {
+title: 'ரவ்லாவின் நிர்வாக அமைப்பு',
+executive: 'நிறைவேற்றுக்குழு',
+shura: 'ஷூராக் குழு',
+subCommitteesLabel: 'உப குழுக்கள்',
+subCommittees: [
+{ icon: '💰', name: 'நிதி சேகரிப்புக் குழு' },
+{ icon: '📅', name: 'ஏற்பாட்டுக் குழு' },
+{ icon: '🤝', name: 'சமூக சேவைக்கான குழு' },
+{ icon: '📚', name: 'கல்விக் குழு' },
+ ],
+groupMembers: {
+executive: [],
+shura: [],
+sub_0: [],
+sub_1: [],
+sub_2: [],
+sub_3: [],
+},
+};
+
+const memoryFallbackStore = new Map();
+let deferredInstallPrompt = null;
+
+function readStorage(key) {
+try {
+if (typeof localStorage !== 'undefined' && localStorage !== null) {
+const val = localStorage.getItem(key);
+if (val !== null) {
+memoryFallbackStore.set(key, val);
+return val;
+}
+}
+} catch (_e) {}
+return memoryFallbackStore.has(key) ? memoryFallbackStore.get(key) : null;
+}
+
+function writeStorage(key, value) {
+memoryFallbackStore.set(key, value);
+try {
+if (typeof localStorage !== 'undefined' && localStorage !== null) {
+localStorage.setItem(key, value);
+}
+} catch (_e) {}
+}
+
+function escapeAttr(val) {
+return String(val || '')
+.replace(/&/g, '&')
+.replace(/"/g, '"')
+.replace(/'/g, ''')
+.replace(/</g, '<')
+.replace(/>/g, '>');
+}
+
+function sanitizeImageUrl(url) {
+const clean = String(url || '').trim();
+if (!clean) return '';
+if (/^data:image/(png|jpeg|jpg|webp|gif);base64,/i.test(clean)) return clean;
+if (/^https?:///i.test(clean) || /^blob:/i.test(clean)) return clean;
+return '';
+}
+
+function applyTextRules(text) {
+let out = String(text || '');
+if (!out) return '';
+out = out.replace(/ரௌலத்துல்\sஜாமிஆ\sபழைய\sமாணவர்\sஒன்றியம்/g, 'ரௌழதுல் ஜாமிஆ பட்டதாரி மாணவர்கள் ஒன்றியம்');
+out = out.replace(/ரௌழதுல்\sஜாமிஆ\sபழைய\sமாணவர்\sஒன்றியம்/g, 'ரௌழதுல் ஜாமிஆ பட்டதாரி மாணவர்கள் ஒன்றியம்');
+out = out.replace(/ரௌலத்துல்\sஜாமிஆ/g, 'ரௌழதுல் ஜாமிஆ');
+out = out.replace(/ரெளலதுல்\sஜாமிஆ\sபழைய\sமாணவர்\sஒன்றியம்/g, 'ரௌழதுல் ஜாமிஆ பட்டதாரி மாணவர்கள் ஒன்றியம்');
+out = out.replace(/ரெளலதுல்\sஜாமிஆ/g, 'ரௌழதுல் ஜாமிஆ');
+out = out.replace(/அல்\sஜாமிஆ/g, 'அல் ஜாமிஈ');
+out = out.replace(/Al\sJamiee(?:'s|\s*['’]?i|\sJamia|\sJami)?/gi, 'Al Jamiee');
+out = out.replace(/\bJamia(?:h)?\b/gi, 'Al Jamiee');
+out = out.replace(/\bJami['’]?i\b/gi, 'Al Jamiee');
+out = out.replace(/\bJami\b/gi, 'Al Jamiee');
+out = out.replace(/Al Jamiee\s+Al Jamiee/gi, 'Al Jamiee');
+return out;
+}
+
+function sanitizeExtraAdmins(rawAdmins) {
+const list = Array.isArray(rawAdmins) ? rawAdmins : [];
+return [0, 1].map((idx) => {
+const item = list[idx] && typeof list[idx] === 'object' ? list[idx] : {};
+return {
+id: item.id || extra_admin_${idx + 1}`,
+name: String(item.name || '').trim(),
+pin: String(item.pin || '').trim(),
+};
+});
+}
+
+function sanitizeRawlaStructure(raw) {
+const base = JSON.parse(JSON.stringify(DEFAULT_RAWLA_STRUCTURE));
+const src = raw && typeof raw === 'object' ? raw : {};
+const merged = { ...base, ...src };
+
+if (!Array.isArray(merged.subCommittees) || merged.subCommittees.length !== 4) {
+merged.subCommittees = JSON.parse(JSON.stringify(base.subCommittees));
+}
+
+const rawGroups = src.groupMembers && typeof src.groupMembers === 'object' ? src.groupMembers : {};
+const groupMembers = {};
+['executive', 'shura', 'sub_0', 'sub_1', 'sub_2', 'sub_3'].forEach((key, gIdx) => {
+const list = Array.isArray(rawGroups[key]) ? rawGroups[key] : [];
+groupMembers[key] = list
+.map((entry, itemIdx) => {
+if (typeof entry === 'string') {
+return {
+id: bearer_${key}{itemIdx}`, name: applyTextRules(entry.trim()), role: '', }; } return { id: (entry && entry.id) || `bearer_{key}latex
+{itemIdx}_
+
+{gIdx}`,
+name: applyTextRules(String((entry && (entry.name || entry.memberName || entry.label)) || '').trim()),
+role: applyTextRules(String((entry && (entry.role || entry.title)) || '').trim()),
+};
+})
+.filter((item) => item.name || item.role);
+});
+
+merged.groupMembers = groupMembers;
+return merged;
+}
+
+function loadRawlaStructure(fullStateObj) {
+try {
+const dedicated = readStorage(RAWLA_STRUCTURE_STORAGE_KEY);
+if (dedicated) {
+return sanitizeRawlaStructure(JSON.parse(dedicated));
+}
+} catch (_e) {}
+
+try {
+if (fullStateObj && fullStateObj.rawlaStructure) {
+return sanitizeRawlaStructure(fullStateObj.rawlaStructure);
+}
+} catch (_e) {}
+
+return sanitizeRawlaStructure(DEFAULT_RAWLA_STRUCTURE);
+}
+
+function saveRawlaStructureToStorage(structObj) {
+const cleanStruct = sanitizeRawlaStructure(structObj);
+const serialized = JSON.stringify(cleanStruct);
+writeStorage(RAWLA_STRUCTURE_STORAGE_KEY, serialized);
+
+if (state && typeof state === 'object') {
+state.rawlaStructure = JSON.parse(serialized);
+try {
+writeStorage(STORAGE_KEY, JSON.stringify(state));
+} catch (_e) {}
+}
+return cleanStruct;
+}
+
+function formatBearerEntryText(item) {
+const name = applyTextRules(String((item && item.name) || '').trim());
+const role = applyTextRules(String((item && item.role) || '').trim());
+if (name && role) {
+return ${name} <span class="tree-role-tag">- ${role}&lt;/span>;
+}
+return name || role;
+}
+
+function renderBearerBadgesHtml(list) {
+if (!Array.isArray(list) || !list.length) return '';
+return list
+.map((item) => <div class="tree-member-badge"&gt;👤 ${formatBearerEntryText(item)}</div>`)
+.join('');
+}
+
+function renderRawlaStructureTreeHtml(prefixId) {
+const s = sanitizeRawlaStructure(state.rawlaStructure);
+const execHtml = renderBearerBadgesHtml(s.groupMembers.executive);
+const shuraHtml = renderBearerBadgesHtml(s.groupMembers.shura);
+const subCardsHtml = s.subCommittees
+.map((sub, idx) => {
+const membersHtml = renderBearerBadgesHtml(s.groupMembers[sub_${idx}]); return
+<div class="tree-sub-chip">
+<div style="display:flex;align-items:center;gap:6px;">
+<span>{escapeAttr(applyTextRules(sub.name))}</span>
+</div>
+latex
+{membersHtml ? `<div class="tree-member-list"&gt;
+
+{membersHtml}</div>: ''} &lt;/div&gt;;
+})
+.join('');
+
+return &lt;div class="org-tree-box" id="${escapeAttr(prefixId || 'rawla-tree')}">
+<div class="tree-node-exec">
+<div>${escapeAttr(applyTextRules(s.executive))}&lt;/div&gt; ${execHtml ? <div class="tree-member-list"&gt;${execHtml}</div>` : ''}
+</div>
+<div class="tree-connector-v"></div>
+
+<div class="tree-branch-row">
+<div>
+<div class="tree-node-branch">
+<div>{shuraHtml ? <div class="tree-member-list"&gt;${shuraHtml}</div>: ''} &lt;/div&gt; &lt;/div&gt; &lt;div&gt; &lt;div class="tree-node-branch"&gt;${escapeAttr(applyTextRules(s.subCommitteesLabel))}</div>
+<div class="tree-connector-v" style="height:10px;"></div>
+</div>
+</div>
+
+<div class="tree-sub-grid">${subCardsHtml}&lt;/div&gt; &lt;/div&gt;;
+}
+
+function buildLogoSvg() {
+return `
+<svg viewBox="0 0 280 280" width="100%" height="100%" role="img" aria-label="Rawlathul Al Jamiee P.P.A Crest" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#fde047"/>
+<stop offset="50%" stop-color="#ca8a04"/>
+<stop offset="100%" stop-color="#facc15"/>
+</linearGradient>
+<linearGradient id="crestEmerald" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#14865c"/>
+<stop offset="55%" stop-color="#0a5c3f"/>
+<stop offset="100%" stop-color="#043927"/>
+</linearGradient>
+<radialGradient id="crestFace" cx="50%" cy="42%" r="58%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="82%" stop-color="#fcfdf9"/>
+<stop offset="100%" stop-color="#eef7f2"/>
+</radialGradient>
+</defs>
+
+<circle cx="140" cy="140" r="134" fill="url(#crestFace)" stroke="url(#crestGold)" stroke-width="5"/>
+<circle cx="140" cy="140" r="125" fill="none" stroke="#0a5c3f" stroke-width="1.2" stroke-opacity="0.28"/>
+
+<path d="M140 24 C135 30, 137 36, 140 41 C143 36, 145 30, 140 24 Z" fill="url(#crestEmerald)"/>
+<text x="140" y="54" text-anchor="middle" fill="#043927" font-size="15.5" font-weight="800" letter-spacing="0.3">بسم الله الرحمن الرحيم</text>
+
+<g stroke="url(#crestGold)" stroke-width="1.6" stroke-linejoin="round">
+<path d="M106 202 C54 180, 38 118, 66 64 C71 78, 78 88, 84 96 C75 78, 74 60, 84 44 C90 62, 94 80, 94 98 C102 128, 108 164, 106 202 Z" fill="url(#crestEmerald)"/>
+<path d="M74 172 C52 152, 46 124, 56 96 C62 114, 70 132, 78 148 Z" fill="#117852"/>
+<path d="M88 190 C68 176, 58 154, 58 130 C68 144, 78 160, 88 176 Z" fill="#084e35"/>
+
+<path d="M174 202 C226 180, 242 118, 214 64 C209 78, 202 88, 196 96 C205 78, 206 60, 196 44 C190 62, 186 80, 186 98 C178 128, 172 164, 174 202 Z" fill="url(#crestEmerald)"/>
+<path d="M206 172 C228 152, 234 124, 224 96 C218 114, 210 132, 202 148 Z" fill="#117852"/>
+<path d="M192 190 C212 176, 222 154, 222 130 C212 144, 202 160, 192 176 Z" fill="#084e35"/>
+</g>
+
+<path d="M140 88 L88 76 L81 142 L140 151 Z" fill="#ffffff" stroke="url(#crestEmerald)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M140 88 L192 76 L199 142 L140 151 Z" fill="#ffffff" stroke="url(#crestEmerald)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M134 97 L96 89 L91 133 L134 139" fill="none" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M146 97 L184 89 L189 133 L146 139" fill="none" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="140" y1="88" x2="140" y2="151" stroke="#043927" stroke-width="3.2"/>
+
+<circle cx="140" cy="171" r="28" fill="#ffffff" stroke="url(#crestGold)" stroke-width="4.5"/>
+<circle cx="140" cy="171" r="23" fill="none" stroke="#0a5c3f" stroke-width="1.2" stroke-opacity="0.35"/>
+<text x="140" y="177" text-anchor="middle" fill="#043927" font-size="17" font-weight="900" letter-spacing="0.6">P.P.A</text>
+
+<circle cx="42" cy="224" r="23" fill="#ffffff" stroke="url(#crestGold)" stroke-width="3.5"/>
+<text x="42" y="228" text-anchor="middle" fill="#043927" font-size="11.5" font-weight="900">ESTB</text>
+
+<path d="M68 208 Q140 192 212 208 L206 246 Q140 230 74 246 Z" fill="url(#crestEmerald)" stroke="url(#crestGold)" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="140" y="230" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="800">روضة الجامعة</text>
+
+<circle cx="238" cy="224" r="23" fill="#ffffff" stroke="url(#crestGold)" stroke-width="3.5"/>
+<text x="238" y="222" text-anchor="middle" fill="#043927" font-size="11.5" font-weight="900">2004</text>
+<text x="238" y="235" text-anchor="middle" fill="#043927" font-size="10.5" font-weight="900">12</text>
+</svg>
+`;
+}
+
+function setupPwaSupport() {
+try {
+const iconDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildLogoSvg());
+const iconLink = document.getElementById('pwa-icon-link');
+const appleLink = document.getElementById('pwa-apple-icon');
+if (iconLink) iconLink.href = iconDataUri;
+if (appleLink) appleLink.href = iconDataUri;
+
+const startUrl = (typeof window !== 'undefined' && window.location && window.location.href) || './';
+const manifestObj = {
+name: 'Rawlathul Al Jamiee PPA — ரௌழதுல் ஜாமிஆ பட்டதாரி மாணவர்கள் ஒன்றியம்',
+short_name: 'Rawlathul PPA',
+description: 'Past Pupil’s Association • Al Jamieethul Islamiyya - Nawalapitiya',
+start_url: startUrl,
+scope: './',
+display: 'standalone',
+orientation: 'portrait',
+background_color: '#043927',
+theme_color: '#043927',
+icons: [
+{
+src: iconDataUri,
+sizes: '192x192',
+type: 'image/svg+xml',
+purpose: 'any maskable',
+},
+{
+src: iconDataUri,
+sizes: '512x512',
+type: 'image/svg+xml',
+purpose: 'any maskable',
+},
+ ],
+};
+
+const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+const manifestUrl = URL.createObjectURL(manifestBlob);
+const manifestLink = document.getElementById('pwa-manifest-link');
+if (manifestLink) manifestLink.href = manifestUrl;
+
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof Blob !== 'undefined') {
+const swCode = const CACHE_NAME = 'rawlathul-ppa-offline-v2'; self.addEventListener('install', (e) =&gt; { e.waitUntil( caches.open(CACHE_NAME).then((cache) =&gt; { const reqUrl = self.registration && self.registration.scope ? self.registration.scope : './'; return cache.add(new Request(reqUrl, { cache: 'reload' })).catch(() =&gt; Promise.resolve()); }).then(() =&gt; self.skipWaiting()) ); }); self.addEventListener('activate', (e) =&gt; { e.waitUntil( caches.keys().then((keys) =&gt; Promise.all(keys.filter((k) =&gt; k !== CACHE_NAME).map((k) =&gt; caches.delete(k))) ).then(() =&gt; self.clients.claim()) ); }); self.addEventListener('fetch', (e) =&gt; { if (!e.request || e.request.method !== 'GET') return; const urlStr = e.request.url || ''; if (urlStr.startsWith('blob:') || urlStr.startsWith('data:')) return; if (urlStr.includes('firebaseio.com') || urlStr.includes('supabase.co')) return; e.respondWith( caches.match(e.request).then((cachedRes) =&gt; { const networkFetch = fetch(e.request) .then((res) =&gt; { if (res && (res.status === 200 || res.type === 'opaque')) { const copy = res.clone(); caches.open(CACHE_NAME).then((cache) =&gt; cache.put(e.request, copy)).catch(() =&gt; {}); } return res; }) .catch(() =&gt; { if (cachedRes) return cachedRes; if (e.request.mode === 'navigate') { return caches.match('./') || caches.match(self.location.href); } return new Response('', { status: 503, statusText: 'Offline' }); }); return cachedRes || networkFetch; }) ); });;
+const swBlob = new Blob([swCode], { type: 'application/javascript' });
+const swUrl = URL.createObjectURL(swBlob);
+navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+} catch (_e) {}
+}
+
+function buildBannerSvg() {
+return &lt;svg viewBox="0 0 960 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"&gt; &lt;defs&gt; &lt;linearGradient id="bnEm" x1="0%" y1="0%" x2="100%" y2="100%"&gt; &lt;stop offset="0%" stop-color="#043927"/&gt; &lt;stop offset="50%" stop-color="#0a5c3f"/&gt; &lt;stop offset="100%" stop-color="#043927"/&gt; &lt;/linearGradient&gt; &lt;linearGradient id="bnGd" x1="0%" y1="0%" x2="100%" y2="0%"&gt; &lt;stop offset="0%" stop-color="#ca8a04"/&gt; &lt;stop offset="50%" stop-color="#facc15"/&gt; &lt;stop offset="100%" stop-color="#ca8a04"/&gt; &lt;/linearGradient&gt; &lt;/defs&gt; &lt;rect width="960" height="320" fill="url(#bnEm)"/&gt; &lt;path d="M95 320 C95 145, 255 42, 480 42 C705 42, 865 145, 865 320 Z" fill="#fffdf6" opacity="0.96"/&gt; &lt;path d="M95 320 C95 145, 255 42, 480 42 C705 42, 865 145, 865 320" fill="none" stroke="url(#bnGd)" stroke-width="6"/&gt; &lt;text x="480" y="96" text-anchor="middle" fill="#0a5c3f" font-size="34" font-weight="800"&gt;روضة الجامعة&lt;/text&gt; &lt;text x="480" y="146" text-anchor="middle" fill="#0b2d5c" font-size="40" font-weight="900"&gt;RAWLATHUL AL JAMIEE&lt;/text&gt; &lt;rect x="140" y="162" width="680" height="48" rx="24" fill="#0a5c3f" stroke="url(#bnGd)" stroke-width="3"/&gt; &lt;text x="480" y="193" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800"&gt;ரௌழதுல் ஜாமிஆ பட்டதாரி மாணவர்கள் ஒன்றியம்&lt;/text&gt; &lt;text x="480" y="240" text-anchor="middle" fill="#0b2d5c" font-size="19" font-weight="800"&gt;Past Pupil’s Association • Al Jamieethul Islamiyya – Nawalapitiya&lt;/text&gt; &lt;/svg&gt;;
+}
+
+const DEFAULT_STATE = {
+isAuthenticated: false,
+lang: 'ta',
+role: 'Viewer',
+activeAdminLabel: 'Admin',
+adminPin: DEFAULT_PIN,
+extraAdmins: [
+{ id: 'extra_admin_1', name: '', pin: '' },
+{ id: 'extra_admin_2', name: '', pin: '' },
+ ],
+adminPanelOpen: false,
+adminSection: 'brand',
+activeTab: 'home',
+menuSubPanel: null,
+installModalOpen: false,
+structureModalOpen: false,
+selectedBearerGroup: 'executive',
+editingBearerId: null,
+selectedMemberId: null,
+editingMemberId: null,
+editingContent: null,
+registerModalOpen: false,
+pinModalOpen: false,
+pendingAdminSection: null,
+searchQuery: '',
+selectedYearFilter: 'ALL',
+yearSortOrder: 'asc',
+isOnline: typeof navigator !== 'undefined' ? Boolean(navigator.onLine) : true,
+currentUser: {
+name: '',
+phone: '',
+},
+branding: {
+logoUrl: '',
+bannerUrl: '',
+estb: 'ESTB 2004.12',
+orgNameTa: 'ரௌழதுல் ஜாமிஆ பட்டதாரி மாணவர்கள் ஒன்றியம்',
+orgNameEn: "Rawlathul Al Jamiee Past Pupil's Association",
+orgNameAr: 'رابطة خريجي روضة الجامعة',
+orgSubTa: 'அல் ஜாமிஅதுல் இஸ்லாமிய்யா – நாவலப்பிட்டி',
+orgSubEn: 'Al Jamieethul Islamiyya - Nawalapitiya',
+orgSubAr: 'الجامعة الإسلامية - نابولابيتيا',
+townTa: 'நாவலப்பிட்டி',
+townEn: 'Nawalapitiya',
+townAr: 'نابولابيتيا',
+contactPhone: '+94 77 210 4401',
+whatsappGroupLink: 'https://chat.whatsapp.com/rawlathul-al-jamiee-ppa',
+},
+obaAccount: {
+bankNameTa: 'அமானா வங்கி (Amana Bank PLC)',
+bankNameEn: 'Amana Bank PLC',
+bankNameAr: 'بنك أمانة (Amana Bank PLC)',
+branchTa: 'நாவலப்பிட்டி கிளை',
+branchEn: 'Nawalapitiya Branch',
+branchAr: 'فرع نابولابيتيا',
+accountHolderTa: 'ரௌழதுல் ஜாமிஆ பட்டதாரி மாணவர்கள் ஒன்றியம் (O.B.A)',
+accountHolderEn: 'Rawlathul Al Jamiee Old Boys Association (O.B.A)',
+accountHolderAr: 'رابطة خريجي روضة الجامعة (O.B.A)',
+accountNumber: '001-0123456-001',
+noteTa: 'சந்தா செலுத்திய பின் ரசீது / விவரத்தை WhatsApp இல் பகிரவும்.',
+noteEn: 'Share payment slip or reference after transferring Santha.',
+noteAr: 'يرجى مشاركة إيصال التحويل بعد إتمام الاشتراك.',
+},
+rawlaStructure: JSON.parse(JSON.stringify(DEFAULT_RAWLA_STRUCTURE)),
+features: {
+allowPublicRegistration: true,
+showGallery: true,
+showWelfareFund: true,
+},
+santhaConfig: {
+startYear: '2027',
+monthlyFee: 500,
+annualFee: 6000,
+welfareAidTotal: 0,
+selectedSanthaMemberId: 'alim-abdur-rahman',
+},
+lastSyncedAt: '2026-12-08 07:48',
+syncConfig: {
+googleSheetsUrl: '',
+supabaseUrl: '',
+supabaseKey: '',
+supabaseTable: 'ppa_app_state',
+firebaseDbUrl: DEFAULT_FIREBASE_DB_URL,
+firebasePath: DEFAULT_FIREBASE_PATH,
+lastCloudSync: '',
+lastRemoteUpdatedAt: '',
+cloudStatus: 'Smart Sync Live',
+},
+members: [
+{
+id: 'alim-abdur-rahman',
+nameTa: 'மௌலவி அப்துர் ரஹ்மான் அல் ஜாமிஈ',
+nameEn: 'Moulavi Abdur Rahman Al Jamiee',
+nameAr: 'مولوي عبد الرحمن الجامعي',
+gradYear: '2008',
+batch: 'Batch 2008',
+cityTa: 'நாவலப்பிட்டி',
+cityEn: 'Nawalapitiya',
+cityAr: 'نابولابيتيا',
+phone: '+94772104401',
+whatsapp: '+94772104401',
+photoUrl: '',
+professionTa: 'ஆசிரியர் & இமாம்',
+professionEn: 'Teacher & Imam',
+professionAr: 'معلم وإمام',
+higherStudiesTa: 'B.A Islamic Studies',
+higherStudiesEn: 'B.A Islamic Studies',
+higherStudiesAr: 'بكالوريوس في الدراسات الإسلامية',
+extraInfoTa: 'ஒன்றிய ஆலோசகர் — கல்வி மற்றும் தஃவா வழிகாட்டி.',
+extraInfoEn: 'Association Advisor — academic & da’wah guidance.',
+extraInfoAr: 'مستشار الرابطة — الإرشاد العلمي والدعوي.',
+paidMonths: ['2027-01', '2027-02'],
+},
+{
+id: 'alim-riyas',
+nameTa: 'மௌலவி ரியாஸ் அல் ஜாமிஈ',
+nameEn: 'Moulavi Riyas Al Jamiee',
+nameAr: 'مولوي رياض الجامعي',
+gradYear: '2012',
+batch: 'Batch 2012',
+cityTa: 'கண்டி',
+cityEn: 'Kandy',
+cityAr: 'كاندي',
+phone: '+94714508820',
+whatsapp: '+94714508820',
+photoUrl: '',
+professionTa: 'விரிவுரையாளர்',
+professionEn: 'Lecturer',
+professionAr: 'محاضر',
+higherStudiesTa: 'M.A Arabic',
+higherStudiesEn: 'M.A Arabic',
+higherStudiesAr: 'ماجستير في اللغة العربية',
+extraInfoTa: 'நலன்புரி ஒருங்கிணைப்பாளர் — கண்டி & மத்திய மாகாணம்.',
+extraInfoEn: 'Welfare Coordinator — Kandy & Central Province.',
+extraInfoAr: 'منسق الشؤون الخيرية — كاندي والوسطى.',
+paidMonths: [],
+},
+{
+id: 'alim-abdul-kadar',
+nameTa: 'மௌலவி அப்துல் காதர் அல் ஜாமிஈ',
+nameEn: 'Moulavi Abdul Kadar Al Jamiee',
+nameAr: 'مولوي عبد القادر الجامعي',
+gradYear: '2018',
+batch: 'Batch 2018',
+cityTa: 'கம்பளை',
+cityEn: 'Gampola',
+cityAr: 'جامبولا',
+phone: '+94765543210',
+whatsapp: '+94765543210',
+photoUrl: '',
+professionTa: 'கல்விப் பிரிவு',
+professionEn: 'Education Wing',
+professionAr: 'قسم التعليم',
+higherStudiesTa: "Hafiz & Shari'ah",
+higherStudiesEn: "Hafiz & Shari'ah",
+higherStudiesAr: 'حافظ وشريعة إسلامية',
+extraInfoTa: 'கல்விப் பிரிவு பொறுப்பாளர் — கம்பளை.',
+extraInfoEn: 'Education Wing Coordinator — Gampola.',
+extraInfoAr: 'منسق قسم التعليم — جامبولا.',
+paidMonths: ['2027-01'],
+},
+{
+id: 'alim-nasmy',
+nameTa: 'மௌலவி நஸ்மி அல் ஜாமிஈ',
+nameEn: 'Moulavi Nasmy Al Jamiee',
+nameAr: 'مولوي نسمي الجامعي',
+gradYear: '2024',
+batch: 'Batch 2024',
+cityTa: 'நாவலப்பிட்டி',
+cityEn: 'Nawalapitiya',
+cityAr: 'نابولابيتيا',
+phone: '8855688556',
+whatsapp: '8855688556',
+photoUrl: '',
+professionTa: 'அல் ஜாமிஈ',
+professionEn: 'Al Jamiee',
+professionAr: 'الجامعي',
+higherStudiesTa: 'அல்-ஆலிம் பட்டம் & இஸ்லாமியக் கல்வி',
+higherStudiesEn: 'Al-Alim Diploma & Islamic Studies',
+higherStudiesAr: 'شهادة العالم والدراسات الإسلامية',
+extraInfoTa: 'இளைஞர் மற்றும் பட்டதாரி மாணவர் ஒருங்கிணைப்பாளர்.',
+extraInfoEn: 'Youth & Alumni coordination volunteer.',
+extraInfoAr: 'منسق الشباب وشؤون الخريجين.',
+paidMonths: [],
+},
+],
+events: [
+{
+id: 'ev-1',
+date: '2026-12-20',
+titleTa: 'வருடாந்த அல் ஜாமிஈக்கள் சங்கமம்',
+titleEn: 'Annual Al Jamiee Alumni Gathering',
+titleAr: 'الملتقى السنوي للخريجين الجامعيين',
+descTa: 'ரௌழதுல் ஜாமிஆ வளாகத்தில் பட்டதாரி மாணவர்களின் பொதுக் கூட்டம் நடைபெறும்.',
+descEn: 'General gathering of alumni at Rawlathul Al Jamiee campus, Nawalapitiya.',
+descAr: 'يعقد اللقاء العام للخريجين في رحاب روضة الجامعة بنابولابيتيا.',
+},
+ ],
+announcements: [
+{
+id: 'an-1',
+date: '2026-11-27',
+titleTa: '2027 சந்தா சேகரிப்புத் திட்டம்',
+titleEn: '2027 Santha Subscription Plan',
+titleAr: 'خطة تحصيل اشتراكات ٢٠٢٧',
+descTa: 'வருடாந்த சந்தா (LKR 6,000) மற்றும் மாதாந்திர சந்தா (LKR 500) ஜனவரி 2027 முதல் ஆரம்பமாகும்.',
+descEn: 'Annual Santha (LKR 6,000) and monthly Santha (LKR 500) start January 2027.',
+descAr: 'يبدأ الاشتراك السنوي (٦,٠٠٠ روبية) والشهري (٥٠٠ روبية) من يناير ٢٠٢٧.',
+},
+ ],
+gallery: [
+{
+id: 'gal-1',
+date: '2026-11-27',
+titleTa: 'ரௌழதுல் ஜாமிஆ பேனர் — நாவலப்பிட்டி',
+titleEn: 'Rawlathul Al Jamiee Official Banner — Nawalapitiya',
+titleAr: 'البنر الرسمي لروضة الجامعة — نابولابيتيا',
+url: '',
+kind: 'banner',
+},
+{
+id: 'gal-2',
+date: '2004-12-01',
+titleTa: 'P.P.A இலச்சினை (ESTB 2004.12)',
+titleEn: 'P.P.A Official Emblem (ESTB 2004.12)',
+titleAr: 'شعار رابطة الخريجين (تأسست ٢٠٠٤.١٢)',
+url: '',
+kind: 'logo',
+},
+ ],
+};
+
+const I18N = {
+ta: {
+localSync: 'Smart Sync',
+loginHeading: 'உறுப்பினர் உள்நுழைவு | Member Login',
+loginSub: 'உங்கள் பெயர் மற்றும் தொலைபேசி எண்ணை உள்ளிட்டு உள்நுழையவும்',
+nameLabel: 'உங்கள் பெயர் / Full Name *',
+namePlaceholder: '',
+phoneLabel: 'தொலைபேசி எண் / Phone Number *',
+phonePlaceholder: '',
+loginBtn: 'உள்நுழைக / Login ✓',
+quickViewer: 'Viewer நுழைவு →',
+quickAdmin: '🔐 Admin நுழைவு',
+sharePrompt: 'வாட்ஸ்அப் குழுமத்தில் பகிர்ந்து அனைத்து பட்டதாரி மாணவர்களையும் ஒன்றிணைப்போம்:',
+copyLink: 'லிங்க் நகலெடு',
+shareWa: 'Share WhatsApp',
+logout: 'வெளியேறு',
+onlineNow: 'இப்போது இணைப்பில்',
+overviewTitle: 'நிர்வாகச் சுருக்கம் | Overview',
+syncBtn: 'Sync',
+totalAlims: 'மொத்த அல் ஜாமிஈக்கள்',
+registeredMembers: 'பதிவு செய்யப்பட்டவர்கள்',
+registeredSantha: 'பதிவு செய்த சந்தா',
+remaining: 'மீதமுள்ளது:',
+welfareAid: 'வழங்கிய உதவிகள்',
+welfareFund: 'நலன்புரி நிதி',
+monthlySantha: 'மாதாந்திர சந்தா',
+annualSantha: 'வருடாந்த சந்தா:',
+obaTitle: 'ரௌழதுல் ஜாமிஆ O.B.A வங்கிக் கணக்கு',
+obaSub: 'சந்தா மற்றும் நலன்புரி நிதி வரவுக் கணக்கு',
+obaAcctNoLabel: 'கணக்கு எண் (Account No)',
+obaCopyBtn: 'நகலெடு',
+obaEditBtn: '🔐 கணக்கு மாற்று',
+rawlaStructTitle: 'ரவ்லாவின் நிர்வாக அமைப்பு',
+rawlaStructModalBtn: 'வரைபடம் ↗',
+rawlaAddBearerBtn: '+ பதவி / பெயர்',
+rawlaBearersHeading: 'பதவி தாங்குனர்கள் இணைப்பு',
+rawlaBearersSub: 'எந்தக் குழுவையும் தேர்ந்தெடுத்து பதவி / பெயர் மற்றும் உறுப்பினர் பெயரைச் சேர்க்கலாம், திருத்தலாம், நீக்கலாம்.',
+rawlaGroupLabel: 'குழுவைத் தெரிவு செய்க',
+rawlaRoleLabel: 'பதவி / பெயர் (Role / Title)',
+rawlaRolePlaceholder: 'உதாரணம்: மெளலவி',
+rawlaMemberNameLabel: 'உறுப்பினர் பெயர் (Member Name)',
+rawlaMemberNamePlaceholder: 'உதாரணம்: மெளலவி',
+rawlaSaveBearerBtn: '+ பதவி தாங்குனரைச் சேர்',
+rawlaUpdateBearerBtn: '💾 மாற்றத்தைச் சேமி',
+rawlaCancelEditBtn: 'ரத்து செய்',
+extraAdminsHeading: 'கூடுதல் Admin-கள் (2 Admin இணைப்பு)',
+extraAdminsSub: 'முதன்மை Admin PIN உடன் கூடுதலாக 2 Admin-களின் பெயர் மற்றும் PIN-களை அமைக்கலாம்.',
+extraAdmin1Name: 'Admin 2 பெயர்',
+extraAdmin1Pin: 'Admin 2 PIN',
+extraAdmin2Name: 'Admin 3 பெயர்',
+extraAdmin2Pin: 'Admin 3 PIN',
+quickModules: 'விரைவுப் பயன்பாடு | Quick Modules',
+quickNewReg: 'புதிய அல் ஜாமிஈ பதிவு',
+quickAnnualSantha: 'வருடாந்த சந்தா',
+quickSearch: 'அல் ஜாமிஈக்களைத் தேடுக',
+quickMenu: 'மெனு & சேவைகள்',
+announcementsEvents: 'அறிவிப்புகள் & நிகழ்வுகள்',
+menuArrow: 'மெனு →',
+contactCenter: 'தொடர்பு மையம்',
+contactDescMid: 'பட்டதாரி மாணவர்கள் ஒன்றியம் (P.P.A) — அல் ஜாமிஅதுல் இஸ்லாமிய்யா,',
+callPpa: 'Call P.P.A',
+quickReg: 'விரைவு அல் ஜாமிஈ பதிவு',
+navHome: 'முகப்பு',
+navMembers: 'அல் ஜாமிஈ',
+navDues: 'சந்தா',
+navMenu: 'மெனு',
+santhaTitle: 'சந்தா கணக்கு (ஜனவரி 2027 முதல்)',
+santhaSub: 'பட்டம் பெற்ற வருட அடிப்படையில் சந்தா விவரங்கள்',
+viewerBadge: 'Read-Only (🔐 Admin Edit)',
+adminBadge: '🔐 Admin (Edit Active)',
+viewerLockMsg: 'பார்வையாளர் நிலை: சந்தா கணக்குகளை பார்வையிடலாம். சந்தாவை மாற்ற 🔐 Admin பகுதிக்குச் செல்லவும்.',
+unlockAdminBtn: '🔐 Admin சந்தா எடிட்',
+collected: 'வசூலானது',
+balance: 'மீதம்',
+monthlyShort: 'மாதாந்திர சந்தா',
+paidShort: 'Paid:',
+balShort: 'Bal:',
+alimsListTitle: 'அல் ஜாமிஈக்கள் பட்டியல்',
+alimsGradSub: 'பட்டம் பெற்ற வருட அடிப்படையில் வரிசைப்படுத்தப்பட்டது',
+allYears: 'அனைத்து வருடங்களும்',
+gradYearHeading: 'பட்டம் பெற்ற வருடம்:',
+alimUnitSingle: 'அல் ஜாமிஈ',
+alimUnitPlural: 'அல் ஜாமிஈக்கள்',
+sortAsc: 'வருடம் ↑ (பழையது முதல்)',
+sortDesc: 'வருடம் ↓ (புதியது முதல்)',
+searchPlaceholder: 'பெயர், பட்டம் பெற்ற வருடம், ஊர், தொழில் மூலம் தேடுக...',
+mobileLabel: 'மொபைல்',
+whatsappLabel: 'WhatsApp',
+detailsBtn: 'விவரம்',
+editBtn: 'திருத்து',
+studiesLabel: 'மேல் படிப்புக்கள்',
+extraLabel: 'கூடுதல் தகவல்கள்',
+menuHubTitle: 'மெனு & சேவைகள் | Menu Hub',
+menuHubSub: 'அனைத்துப் பிரிவுகளும் ஒரே இடத்தில்',
+menuSearch: 'அல் ஜாமிஈ தேடல்',
+menuEvents: 'நிகழ்வுகள்',
+menuNotices: 'அறிவிப்புகள்',
+menuGallery: 'கேலரி (Gallery)',
+menuQuickReg: 'விரைவு அல் ஜாமிஈ பதிவு',
+menuAnnualSantha: 'வருடாந்த சந்தா (2027+)',
+menuContact: 'தொடர்பு மையம்',
+menuAdmin: '🔐 Admin / Edit Mode',
+menuSync: 'Sync / Export',
+menuExit: 'வெளியேறு',
+regTitle: 'New Al Jamiee Registration',
+editMemberTitle: 'Edit Al Jamiee Profile',
+regFullName: 'Full Name *',
+regProfilePic: 'Profile Picture',
+regHomeTown: 'Home Town *',
+regPassOutBatch: 'Pass Out Batch, Year *',
+regMobile: 'Mobile *',
+regWhatsapp: "What's up",
+regProfession: 'Profession',
+regHigherStudies: 'Higher Studies',
+regAdditionalNotes: 'Additional Notes',
+regSave: 'Save ✓',
+pinTitle: '🔐 Admin PIN / பாதுகாப்பு நுழைவு',
+pinDesc: 'முதன்மை Admin PIN அல்லது இணைக்கப்பட்ட Admin 2 / Admin 3 PIN உள்ளிடவும்.',
+pinPlaceholder: 'Admin PIN உள்ளிடவும்',
+pinSubmit: '🔐 Admin திறக்கவும் ✓',
+adminPanelTitle: '🔐 Admin கட்டுப்பாட்டு மையம்',
+adminPanelSub: 'O.B.A, பதவி தாங்குனர்கள், Admin-கள், சந்தா & Sync',
+switchViewer: 'Viewer க்கு மாறு',
+admBrand: '🔐 O.B.A, பதவிகள் & Admin-கள்',
+admSantha: '🔐 சந்தா & நிதி',
+admMembers: '🔐 அல் ஜாமிஈக்கள்',
+admContent: '🔐 நிகழ்வுகள் & கேலரி',
+admSync: '🔐 பேக்கப் & Sync',
+admHosting: '🌐 Android App & Cloud',
+installBtn: '📲 Install App',
+installTitle: '📲 Android App நிறுவல் (Install App)',
+installSub: 'போனில் தனி App போல நிறுவ அல்லது APK உருவாக்க',
+onlineState: 'Online',
+offlineState: 'Offline (Cache)',
+},
+en: {
+localSync: 'Smart Sync',
+loginHeading: 'Member Login | உறுப்பினர் உள்நுழைவு',
+loginSub: 'Enter your name and phone number to sign in',
+nameLabel: 'Full Name *',
+namePlaceholder: '',
+phoneLabel: 'Phone Number *',
+phonePlaceholder: '',
+loginBtn: 'Login ✓',
+quickViewer: 'Viewer Login →',
+quickAdmin: '🔐 Admin Login',
+sharePrompt: 'Share in WhatsApp groups to connect all Al Jamiee graduates:',
+copyLink: 'Copy Link',
+shareWa: 'Share WhatsApp',
+logout: 'Logout',
+onlineNow: 'Online Now',
+overviewTitle: 'Overview | நிர்வாகச் சுருக்கம்',
+syncBtn: 'Sync',
+totalAlims: 'Total Al Jamiee',
+registeredMembers: 'Registered Members',
+registeredSantha: 'Recorded Santha',
+remaining: 'Balance:',
+welfareAid: 'Welfare Aid',
+welfareFund: 'Welfare Fund',
+monthlySantha: 'Monthly Santha',
+annualSantha: 'Annual Santha:',
+obaTitle: 'Rawlathul Al Jamiee O.B.A Account',
+obaSub: 'Official Old Boys Association Bank Account',
+obaAcctNoLabel: 'Account Number',
+obaCopyBtn: 'Copy',
+obaEditBtn: '🔐 Edit O.B.A',
+rawlaStructTitle: 'Rawla Administration Structure',
+rawlaStructModalBtn: 'Chart ↗',
+rawlaAddBearerBtn: '+ Role / Name',
+rawlaBearersHeading: 'Office Bearers Connection',
+rawlaBearersSub: 'Select any committee to add, edit, or remove Role / Name and Member Name.',
+rawlaGroupLabel: 'Select Committee',
+rawlaRoleLabel: 'Role / Title',
+rawlaRolePlaceholder: 'Example: Moulavi',
+rawlaMemberNameLabel: 'Member Name',
+rawlaMemberNamePlaceholder: 'Example: Moulavi',
+rawlaSaveBearerBtn: '+ Add Office Bearer',
+rawlaUpdateBearerBtn: '💾 Save Changes',
+rawlaCancelEditBtn: 'Cancel',
+extraAdminsHeading: 'Additional Admins (2 Extra Admin Slots)',
+extraAdminsSub: 'Configure 2 additional Admin names and PINs alongside the main Admin PIN.',
+extraAdmin1Name: 'Admin 2 Name',
+extraAdmin1Pin: 'Admin 2 PIN',
+extraAdmin2Name: 'Admin 3 Name',
+extraAdmin2Pin: 'Admin 3 PIN',
+quickModules: 'Quick Modules',
+quickNewReg: 'New Al Jamiee Reg',
+quickAnnualSantha: 'Annual Santha',
+quickSearch: 'Search Al Jamiee',
+quickMenu: 'Menu & Services',
+announcementsEvents: 'Announcements & Events',
+menuArrow: 'Menu →',
+contactCenter: 'Contact Hub',
+contactDescMid: 'Graduate Students Association (P.P.A) — Al Jamieethul Islamiyya,',
+callPpa: 'Call P.P.A',
+quickReg: 'Quick Al Jamiee Reg',
+navHome: 'Home',
+navMembers: 'Al Jamiee',
+navDues: 'Santha',
+navMenu: 'Menu',
+santhaTitle: 'Santha Account (From Jan 2027)',
+santhaSub: 'Grouped & sorted by Graduation Year (Batch)',
+viewerBadge: 'Read-Only (🔐 Admin Edit)',
+adminBadge: '🔐 Admin (Edit Active)',
+viewerLockMsg: 'Viewer Mode: You can view Santha records. Unlock 🔐 Admin to edit Santha or rates.',
+unlockAdminBtn: '🔐 Admin Santha Edit',
+collected: 'Collected',
+balance: 'Balance',
+monthlyShort: 'Monthly Santha',
+paidShort: 'Paid:',
+balShort: 'Bal:',
+alimsListTitle: 'Al Jamiee Directory',
+alimsGradSub: 'Grouped & sorted by Graduation Year',
+allYears: 'All Years',
+gradYearHeading: 'Graduation Year:',
+alimUnitSingle: 'Al Jamiee',
+alimUnitPlural: 'Al Jamiee',
+sortAsc: 'Year ↑ (Oldest)',
+sortDesc: 'Year ↓ (Newest)',
+searchPlaceholder: 'Search by name, graduation year, town, profession...',
+mobileLabel: 'Mobile',
+whatsappLabel: "What's up",
+detailsBtn: 'Details',
+editBtn: 'Edit',
+studiesLabel: 'Higher Studies',
+extraLabel: 'Additional Notes',
+menuHubTitle: 'Menu Hub | மெனு & சேவைகள்',
+menuHubSub: 'All sections in one place',
+menuSearch: 'Al Jamiee Search',
+menuEvents: 'Events',
+menuNotices: 'Announcements',
+menuGallery: 'Gallery',
+menuQuickReg: 'Quick Al Jamiee Reg',
+menuAnnualSantha: 'Annual Santha (2027+)',
+menuContact: 'Contact Hub',
+menuAdmin: '🔐 Admin / Edit Mode',
+menuSync: 'Sync / Export',
+menuExit: 'Logout',
+regTitle: 'New Al Jamiee Registration',
+editMemberTitle: 'Edit Al Jamiee Profile',
+regFullName: 'Full Name *',
+regProfilePic: 'Profile Picture',
+regHomeTown: 'Home Town *',
+regPassOutBatch: 'Pass Out Batch, Year *',
+regMobile: 'Mobile *',
+regWhatsapp: "What's up",
+regProfession: 'Profession',
+regHigherStudies: 'Higher Studies',
+regAdditionalNotes: 'Additional Notes',
+regSave: 'Save ✓',
+pinTitle: '🔐 Admin PIN / Security Lock',
+pinDesc: 'Enter Main Admin PIN or Admin 2 / Admin 3 PIN to unlock Admin controls.',
+pinPlaceholder: 'Enter Admin PIN',
+pinSubmit: '🔐 Unlock Admin ✓',
+adminPanelTitle: '🔐 Admin Control Center',
+adminPanelSub: 'O.B.A, Bearers, Extra Admins, Santha & Sync',
+switchViewer: 'Switch to Viewer',
+admBrand: '🔐 O.B.A, Roles & Admins',
+admSantha: '🔐 Santha & Finance',
+admMembers: '🔐 Al Jamiee',
+admContent: '🔐 Events & Gallery',
+admSync: '🔐 Backup & Sync',
+admHosting: '🌐 Android App & Cloud',
+installBtn: '📲 Install App',
+installTitle: '📲 Install Android App (PWA / APK)',
+installSub: 'Install directly as an Android app or build an APK',
+onlineState: 'Online',
+offlineState: 'Offline (Cache)',
+},
+ar: {
+localSync: 'مزامنة ذكية',
+loginHeading: 'دخول الأعضاء | Member Login',
+loginSub: 'أدخل اسمك ورقم الهاتف لتسجيل الدخول',
+nameLabel: 'الاسم الكامل *',
+namePlaceholder: '',
+phoneLabel: 'رقم الهاتف *',
+phonePlaceholder: '',
+loginBtn: 'دخول ✓',
+quickViewer: 'دخول مشاهد ←',
+quickAdmin: '🔐 دخول مشرف',
+sharePrompt: 'شارك في مجموعات واتساب لجمع كافة الخريجين الجامعيين:',
+copyLink: 'نسخ الرابط',
+shareWa: 'مشاركة واتساب',
+logout: 'خروج',
+onlineNow: 'متصل الآن',
+overviewTitle: 'الملخص الإداري | Overview',
+syncBtn: 'مزامنة',
+totalAlims: 'إجمالي الجامعيين',
+registeredMembers: 'الأعضاء المسجلون',
+registeredSantha: 'الاشتراكات المسجلة',
+remaining: 'المتبقي:',
+welfareAid: 'المساعدات المقدمة',
+welfareFund: 'صندوق التكافل',
+monthlySantha: 'الاشتراك الشهري',
+annualSantha: 'الاشتراك السنوي:',
+obaTitle: 'حساب رابطة الخريجين O.B.A',
+obaSub: 'الحساب البنكي الرسمي لرابطة روضة الجامعة',
+obaAcctNoLabel: 'رقم الحساب (Account No)',
+obaCopyBtn: 'نسخ',
+obaEditBtn: '🔐 تعديل الحساب',
+rawlaStructTitle: 'الهيكل الإداري لروضة الجامعة',
+rawlaStructModalBtn: 'المخطط ↗',
+rawlaAddBearerBtn: '+ منصب / اسم',
+rawlaBearersHeading: 'ربط أصحاب المناصب',
+rawlaBearersSub: 'اختر أي لجنة لإضافة أو تعديل أو حذف المنصب / الاسم واسم العضو.',
+rawlaGroupLabel: 'اختر اللجنة',
+rawlaRoleLabel: 'المنصب / الصفة',
+rawlaRolePlaceholder: 'مثال: مولوي',
+rawlaMemberNameLabel: 'اسم العضو',
+rawlaMemberNamePlaceholder: 'مثال: مولوي',
+rawlaSaveBearerBtn: '+ إضافة صاحب منصب',
+rawlaUpdateBearerBtn: '💾 حفظ التعديل',
+rawlaCancelEditBtn: 'إلغاء',
+extraAdminsHeading: 'مشرفون إضافيون (إضافة ٢ مشرف)',
+extraAdminsSub: 'أضف اسم ورمز PIN لمشرفين إضافيين بجانب المشرف الرئيسي.',
+extraAdmin1Name: 'اسم المشرف ٢',
+extraAdmin1Pin: 'رمز PIN للمشرف ٢',
+extraAdmin2Name: 'اسم المشرف ٣',
+extraAdmin2Pin: 'رمز PIN للمشرف ٣',
+quickModules: 'الوصول السريع | Quick Modules',
+quickNewReg: 'تسجيل جامعي جديد',
+quickAnnualSantha: 'الاشتراك السنوي',
+quickSearch: 'بحث الجامعيين',
+quickMenu: 'القائمة والخدمات',
+announcementsEvents: 'الإعلانات والفعاليات',
+menuArrow: 'القائمة ←',
+contactCenter: 'مركز التواصل',
+contactDescMid: 'رابطة خريجي روضة الجامعة (P.P.A) — الجامعة الإسلامية،',
+callPpa: 'اتصال بالرابطة',
+quickReg: 'تسجيل سريع للخريجين',
+navHome: 'الرئيسية',
+navMembers: 'الجامعيون',
+navDues: 'الاشتراك',
+navMenu: 'القائمة',
+santhaTitle: 'كشف الاشتراكات (من يناير ٢٠٢٧)',
+santhaSub: 'مرتب حسب سنة التخرج (الدفعة)',
+viewerBadge: 'قراءة فقط (🔐 تعديل المشرف)',
+adminBadge: '🔐 مشرف (تعديل نشط)',
+viewerLockMsg: 'وضع المشاهد: يمكنك الاطلاع على الاشتراكات. افتح 🔐 وضع المشرف للتعديل.',
+unlockAdminBtn: '🔐 تعديل الاشتراك',
+collected: 'المحصل',
+balance: 'المتبقي',
+monthlyShort: 'الاشتراك الشهري',
+paidShort: 'المدفوع:',
+balShort: 'المتبقي:',
+alimsListTitle: 'قائمة الجامعيين',
+alimsGradSub: 'مرتب ومصنف حسب سنة التخرج',
+allYears: 'جميع السنوات',
+gradYearHeading: 'سنة التخرج:',
+alimUnitSingle: 'جامعي',
+alimUnitPlural: 'جامعيون',
+sortAsc: 'السنة ↑ (الأقدم)',
+sortDesc: 'السنة ↓ (الأحدث)',
+searchPlaceholder: 'ابحث بالاسم، سنة التخرج، المدينة، المهنة...',
+mobileLabel: 'الجوال',
+whatsappLabel: 'واتساب',
+detailsBtn: 'التفاصيل',
+editBtn: 'تعديل',
+studiesLabel: 'الدراسات العليا',
+extraLabel: 'معلومات إضافية',
+menuHubTitle: 'القائمة والخدمات | Menu Hub',
+menuHubSub: 'جميع الأقسام في مكان واحد',
+menuSearch: 'بحث الجامعيين',
+menuEvents: 'الفعاليات',
+menuNotices: 'الإعلانات',
+menuGallery: 'المعرض (Gallery)',
+menuQuickReg: 'تسجيل سريع',
+menuAnnualSantha: 'الاشتراك السنوي (٢٠٢٧+)',
+menuContact: 'مركز التواصل',
+menuAdmin: '🔐 لوحة تحكم المشرف',
+menuSync: 'نسخ ومزامنة سحابية',
+menuExit: 'خروج',
+regTitle: 'New Al Jamiee Registration',
+editMemberTitle: 'Edit Al Jamiee Profile',
+regFullName: 'Full Name *',
+regProfilePic: 'Profile Picture',
+regHomeTown: 'Home Town *',
+regPassOutBatch: 'Pass Out Batch, Year *',
+regMobile: 'Mobile *',
+regWhatsapp: "What's up",
+regProfession: 'Profession',
+regHigherStudies: 'Higher Studies',
+regAdditionalNotes: 'Additional Notes',
+regSave: 'Save ✓',
+pinTitle: '🔐 رمز دخول المشرف (PIN)',
+pinDesc: 'أدخل رمز المشرف الرئيسي أو رمز المشرف ٢ / ٣ للدخول.',
+pinPlaceholder: 'أدخل رمز المشرف',
+pinSubmit: '🔐 دخول المشرف ✓',
+adminPanelTitle: '🔐 لوحة تحكم المشرف',
+adminPanelSub: 'حساب O.B.A، المناصب، المشرفون، الاشتراكات والمزامنة',
+switchViewer: 'وضع المشاهد',
+admBrand: '🔐 O.B.A والمناصب والمشرفون',
+admSantha: '🔐 الاشتراكات والمالية',
+admMembers: '🔐 الجامعيون',
+admContent: '🔐 الفعاليات والمعرض',
+admSync: '🔐 النسخ والمزامنة',
+admHosting: '🌐 تطبيق أندرويد والسحابة',
+installBtn: '📲 تثبيت التطبيق',
+installTitle: '📲 تثبيت كتطبيق أندرويد (Install App)',
+installSub: 'ثبّت التطبيق مباشرة على هاتفك أو أنشئ ملف APK',
+onlineState: 'متصل',
+offlineState: 'غير متصل (ذاكرة)',
+},
+};
+
+const TRANSLIT_MAP = [
+{ ta: 'மௌலவி', en: 'Moulavi', ar: 'مولوي' },
+{ ta: 'மெளலவி', en: 'Moulavi', ar: 'مولوي' },
+{ ta: 'அல் ஜாமிஈ', en: 'Al Jamiee', ar: 'الجامعي' },
+{ ta: 'அல் ஜாமிஆ', en: 'Al Jamiee', ar: 'الجامعي' },
+{ ta: 'அப்துர் ரஹ்மான்', en: 'Abdur Rahman', ar: 'عبد الرحمن' },
+{ ta: 'அப்துல் காதர்', en: 'Abdul Kadar', ar: 'عبد القادر' },
+{ ta: 'அப்துல் காதிர்', en: 'Abdul Qadir', ar: 'عبد القادر' },
+{ ta: 'ரியாஸ்', en: 'Riyas', ar: 'رياض' },
+{ ta: 'நஸ்மி', en: 'Nasmy', ar: 'نسمي' },
+{ ta: 'முஹம்மது', en: 'Mohamed', ar: 'محمد' },
+{ ta: 'நாவலப்பிட்டி', en: 'Nawalapitiya', ar: 'نابولابيتيا' },
+{ ta: 'கண்டி', en: 'Kandy', ar: 'كاندي' },
+{ ta: 'கம்பளை', en: 'Gampola', ar: 'جامبولا' },
+{ ta: 'கொழும்பு', en: 'Colombo', ar: 'كولومبو' },
+{ ta: 'ஆசிரியர் & இமாம்', en: 'Teacher & Imam', ar: 'معلم وإمام' },
+{ ta: 'விரிவுரையாளர்', en: 'Lecturer', ar: 'محاضر' },
+{ ta: 'கல்விப் பிரிவு', en: 'Education Wing', ar: 'قسم التعليم' },
+ ];
+
+function cloneDefault() {
+return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+function normalizeGradYear(m) {
+const raw = String((m && (m.gradYear || m.batch)) || '').replace(/[^\d]/g, '');
+return raw.length === 4 ? raw : '2024';
+}
+
+function ensureTamilAlJamiee(name) {
+const clean = applyTextRules(String(name || '').trim());
+if (!clean) return 'மௌலவி அல் ஜாமிஈ';
+let out = clean.replace(/அல்\s*ஜாமிஆ/g, 'அல் ஜாமிஈ');
+if (!out.includes('அல் ஜாமிஈ')) out = ``${out} அல் ஜாமிஈ`;
+return out;
+}
+
+function ensureEnglishAlJamiee(name) {
+const clean = applyTextRules(String(name || '').trim());
+if (!clean) return 'Moulavi Al Jamiee';
+return /\bal\s*jamiee\b/i.test(clean) ? clean : ${clean} Al Jamiee`;
+}
+
+function ensureArabicAlJamiee(name) {
+const clean = applyTextRules(String(name || '').trim());
+if (!clean) return 'مولوي الجامعي';
+return clean.includes('الجامعي') ? clean : ``${clean} الجامعي`;
+}
+
+function autoLocalize(rawText, targetLang, explicitVal, isPersonName) {
+if (explicitVal && String(explicitVal).trim()) {
+const val = applyTextRules(String(explicitVal).trim());
+if (!isPersonName) return val;
+return targetLang === 'ta' ? ensureTamilAlJamiee(val) : targetLang === 'en' ? ensureEnglishAlJamiee(val) : ensureArabicAlJamiee(val);
+}
+const raw = applyTextRules(String(rawText || '').trim());
+if (!raw) return '';
+let out = raw;
+for (const item of TRANSLIT_MAP) {
+if (out.includes(item.ta)) {
+out = out.split(item.ta).join(targetLang === 'en' ? item.en : targetLang === 'ar' ? item.ar : item.ta);
+}
+if (targetLang !== 'en' && new RegExp(\\b${item.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\b, 'i').test(out)) { out = out.replace(new RegExp(\b${item.en.replace(/[.*+?^${}()|[]\]/g, '\$&')}\\b, 'gi'), targetLang === 'ar' ? item.ar : item.ta);
+}
+}
+if (!isPersonName) return applyTextRules(out).trim();
+return targetLang === 'ta' ? ensureTamilAlJamiee(out) : targetLang === 'en' ? ensureEnglishAlJamiee(out) : ensureArabicAlJamiee(out);
+}
+
+function isDeviceOnline() {
+if (typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean') {
+return navigator.onLine;
+}
+return Boolean(state && state.isOnline);
+}
+
+function markPendingCloudSync(pending) {
+try {
+writeStorage(PENDING_SYNC_QUEUE_KEY, pending ? '1' : '0');
+} catch (_e) {}
+}
+
+function hasPendingCloudSync() {
+try {
+return readStorage(PENDING_SYNC_QUEUE_KEY) === '1';
+} catch (_e) {
+return false;
+}
+}
+
+function loadState() {
+try {
+const raw = readStorage(STORAGE_KEY) || readStorage(LEGACY_STORAGE_KEY);
+if (!raw) {
+const base = cloneDefault();
+base.rawlaStructure = loadRawlaStructure(base);
+return base;
+}
+const parsed = JSON.parse(raw);
+if (!parsed || typeof parsed !== 'object') {
+const base = cloneDefault();
+base.rawlaStructure = loadRawlaStructure(base);
+return base;
+}
+const base = cloneDefault();
+const mergedMembers = (Array.isArray(parsed.members) && parsed.members.length ? parsed.members : base.members).map((m) => {
+const yr = normalizeGradYear(m);
+return {
+...m,
+nameTa: applyTextRules(m.nameTa || ''),
+nameEn: applyTextRules(m.nameEn || ''),
+nameAr: applyTextRules(m.nameAr || ''),
+professionTa: applyTextRules(m.professionTa || ''),
+professionEn: applyTextRules(m.professionEn || ''),
+gradYear: yr,
+batch: Batch ${yr}`,
+};
+});
+const mergedSync = { ...base.syncConfig, ...(parsed.syncConfig || {}) };
+if (!mergedSync.firebaseDbUrl) {
+mergedSync.firebaseDbUrl = DEFAULT_FIREBASE_DB_URL;
+}
+if (!mergedSync.firebasePath) {
+mergedSync.firebasePath = DEFAULT_FIREBASE_PATH;
+}
+const mergedBranding = { ...base.branding, ...(parsed.branding || {}) };
+mergedBranding.orgNameTa = applyTextRules(mergedBranding.orgNameTa);
+mergedBranding.orgNameEn = applyTextRules(mergedBranding.orgNameEn);
+mergedBranding.orgSubTa = applyTextRules(mergedBranding.orgSubTa);
+mergedBranding.orgSubEn = applyTextRules(mergedBranding.orgSubEn);
+
+const mergedOba = { ...base.obaAccount, ...(parsed.obaAccount || {}) };
+mergedOba.accountHolderTa = applyTextRules(mergedOba.accountHolderTa);
+mergedOba.accountHolderEn = applyTextRules(mergedOba.accountHolderEn);
+
+const onlineNow = typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean' ? navigator.onLine : true;
+
+const mergedState = {
+...base,
+...parsed,
+isOnline: onlineNow,
+activeAdminLabel: applyTextRules(parsed.activeAdminLabel || base.activeAdminLabel),
+extraAdmins: sanitizeExtraAdmins(parsed.extraAdmins),
+currentUser: { ...base.currentUser, ...(parsed.currentUser || {}) },
+branding: mergedBranding,
+obaAccount: mergedOba,
+features: { ...base.features, ...(parsed.features || {}) },
+santhaConfig: { ...base.santhaConfig, ...(parsed.santhaConfig || {}) },
+syncConfig: mergedSync,
+members: mergedMembers,
+events: Array.isArray(parsed.events) ? parsed.events : base.events,
+announcements: Array.isArray(parsed.announcements) ? parsed.announcements : base.announcements,
+gallery: Array.isArray(parsed.gallery) ? parsed.gallery : base.gallery,
+};
+mergedState.rawlaStructure = loadRawlaStructure(mergedState);
+return mergedState;
+} catch (_err) {
+const base = cloneDefault();
+base.rawlaStructure = loadRawlaStructure(base);
+return base;
+}
+}
+
+let state = loadState();
+saveRawlaStructureToStorage(state.rawlaStructure);
+let toastTimer = null;
+let isPushingCloud = false;
+let isPullingCloud = false;
+let lastAutoPullTs = 0;
+
+function getSharedSnapshot() {
+return {
+branding: state.branding,
+obaAccount: state.obaAccount,
+rawlaStructure: sanitizeRawlaStructure(state.rawlaStructure),
+extraAdmins: sanitizeExtraAdmins(state.extraAdmins),
+features: state.features,
+santhaConfig: state.santhaConfig,
+members: state.members,
+events: state.events,
+announcements: state.announcements,
+gallery: state.gallery,
+lastSyncedAt: state.lastSyncedAt,
+};
+}
+
+function persistState(syncCloud) {
+try {
+const cleanStruct = sanitizeRawlaStructure(state.rawlaStructure);
+state.rawlaStructure = cleanStruct;
+state.extraAdmins = sanitizeExtraAdmins(state.extraAdmins);
+writeStorage(RAWLA_STRUCTURE_STORAGE_KEY, JSON.stringify(cleanStruct));
+writeStorage(STORAGE_KEY, JSON.stringify(state));
+} catch (_err) {}
+
+if (syncCloud) {
+markPendingCloudSync(true);
+if (!isDeviceOnline() || typeof fetch !== 'function') {
+state.syncConfig.cloudStatus = 'Offline Queue';
+try {
+writeStorage(STORAGE_KEY, JSON.stringify(state));
+} catch (_e) {}
+return;
+}
+
+const dbUrl = ((state.syncConfig && state.syncConfig.firebaseDbUrl) || DEFAULT_FIREBASE_DB_URL).trim().replace(//+$/, ''); const nodePath = ((state.syncConfig && state.syncConfig.firebasePath) || DEFAULT_FIREBASE_PATH).trim().replace(/^\/+|\/+$/g, '');
+if (dbUrl && nodePath) {
+isPushingCloud = true;
+const stamp = new Date().toISOString();
+fetch(``${dbUrl}/{Date.now()}`, {
+method: 'PUT',
+cache: 'no-store',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ updatedAt: stamp, state: getSharedSnapshot() }),
+})
+.then((res) => {
+if (res.ok) {
+markPendingCloudSync(false);
+state.syncConfig.cloudStatus = 'Smart Sync Live';
+state.syncConfig.lastRemoteUpdatedAt = stamp;
+state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
+writeStorage(STORAGE_KEY, JSON.stringify(state));
+render();
+} else {
+state.syncConfig.cloudStatus = 'Firebase Limit / Rule';
+render();
+}
+})
+.catch(() => {
+state.syncConfig.cloudStatus = 'Offline Queue';
+try {
+writeStorage(STORAGE_KEY, JSON.stringify(state));
+} catch (_e) {}
+})
+.finally(() => {
+isPushingCloud = false;
+});
+}
+
+if (state.syncConfig && state.syncConfig.supabaseUrl && state.syncConfig.supabaseKey) {
+window.appActions.pushToSupabase(true);
+}
+}
+}
+
+function showToast(msg) {
+const el = document.getElementById('toast');
+if (!el) return;
+el.textContent = applyTextRules(String(msg || ''));
+el.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function t(key) {
+const raw = (I18N[state.lang] && I18N[state.lang][key]) || I18N.ta[key] || key;
+return applyTextRules(raw);
+}
+
+function formatLKR(val) {
+return 'LKR ' + (Number(val) || 0).toLocaleString('en-US');
+}
+
+function getObaView() {
+const o = state.obaAccount || DEFAULT_STATE.obaAccount;
+const bankName = applyTextRules(state.lang === 'en' ? o.bankNameEn || o.bankNameTa : state.lang === 'ar' ? o.bankNameAr || o.bankNameTa : o.bankNameTa || o.bankNameEn);
+const branch = applyTextRules(state.lang === 'en' ? o.branchEn || o.branchTa : state.lang === 'ar' ? o.branchAr || o.branchTa : o.branchTa || o.branchEn);
+const holder = applyTextRules(state.lang === 'en' ? o.accountHolderEn || o.accountHolderTa : state.lang === 'ar' ? o.accountHolderAr || o.accountHolderTa : o.accountHolderTa || o.accountHolderEn);
+const note = applyTextRules(state.lang === 'en' ? o.noteEn || o.noteTa : state.lang === 'ar' ? o.noteAr || o.noteTa : o.noteTa || o.noteEn);
+const accountNumber = (o.accountNumber || '').trim() || '—';
+return { bankName, branch, holder, note, accountNumber };
+}
+
+function renderObaAccountCard(compact) {
+const oba = getObaView();
+const isAdmin = state.role === 'Admin';
+return &lt;div class="oba-card"&gt; &lt;div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;"&gt; &lt;div&gt; &lt;div style="font-size:13px;font-weight:800;color:var(--jamia-deep);display:flex;align-items:center;gap:6px;"&gt; &lt;span&gt;🏦&lt;/span&gt;&lt;span&gt;${escapeAttr(t('obaTitle'))}</span>
+</div>
+<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeAttr(t('obaSub'))}&lt;/div&gt; &lt;/div&gt; &lt;button type="button" class="btn" style="padding:5px 9px;border-radius:10px;background:${isAdmin ? 'var(--jamia-gold-light)' : 'var(--jamia-soft)'};color:${isAdmin ? '#654705' : 'var(--jamia-deep)'};font-size:10.5px;font-weight:800;white-space:nowrap;" onclick="window.appActions.openAdminGate('brand')"&gt; ${escapeAttr(t('obaEditBtn'))}
+</button>
+</div>
+
+<div class="oba-acct-pill">
+<div style="min-width:0;">
+<div style="font-size:10px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">${escapeAttr(t('obaAcctNoLabel'))}&lt;/div&gt; &lt;div class="oba-acct-num"&gt;${escapeAttr(oba.accountNumber)}</div>
+</div>
+<button type="button" class="btn" style="padding:7px 11px;border-radius:10px;background:var(--jamia-dark);color:#ffffff;font-size:11px;font-weight:800;flex-shrink:0;" onclick="window.appActions.copyText('${escapeAttr(oba.accountNumber)}', '${escapeAttr(t('obaAcctNoLabel'))} ✓')">
+📋 `${escapeAttr(t('obaCopyBtn'))}
+</button>
+</div>
+
+<div style="font-size:11.5px;color:#1e352a;line-height:1.45;display:flex;flex-direction:column;gap:2px;">
+<div><strong>{escapeAttr(oba.bankName)}latex
+{oba.branch ? ` • 
+
+{escapeAttr(oba.branch)}: ''}&lt;/div&gt; ${!compact && oba.note ? <div style="font-size:11px;color:var(--text-muted);margin-top:2px;"&gt;${escapeAttr(oba.note)}</div>: ''} &lt;/div&gt; &lt;/div&gt;;
+}
+
+function renderBearerManagerCard() {
+const s = sanitizeRawlaStructure(state.rawlaStructure);
+const isAdmin = state.role === 'Admin';
+const groupOptions = [
+{ key: 'executive', label: applyTextRules(s.executive) },
+{ key: 'shura', label: applyTextRules(s.shura) },
+...s.subCommittees.map((sub, idx) => ({
+key: sub_${idx}, label: ``${applyTextRules(s.subCommitteesLabel)} · ${applyTextRules(sub.name)}`,
+})),
+ ];
+
+const activeGroup = groupOptions.some((g) => g.key === state.selectedBearerGroup)
+? state.selectedBearerGroup
+: 'executive';
+const list = (s.groupMembers && s.groupMembers[activeGroup]) || [];
+const editingItem = state.editingBearerId
+? list.find((item) => item.id === state.editingBearerId)
+: null;
+
+return &lt;div id="oba-bearer-manager" class="card"&gt; &lt;div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;"&gt; &lt;div&gt; &lt;div style="font-size:14px;font-weight:800;color:var(--jamia-deep);display:flex;align-items:center;gap:6px;"&gt; &lt;span&gt;👔&lt;/span&gt;&lt;span&gt;${escapeAttr(t('rawlaBearersHeading'))}</span>
+</div>
+<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">{isAdmin ? '' : 'background:var(--jamia-gold-light);color:#654705;'}">
+$`{escapeAttr(isAdmin ? '🔓 Admin Active' : '🔐 Admin PIN')}
+</span>
+</div>
+
+${ !isAdmin ?
+<div style="padding:10px 11px;border-radius:14px;background:#fffbeb;border:1px solid #fde68a;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+<span style="font-size:11px;font-weight:700;color:#78350f;line-height:1.35;">
+பதவி தாங்குனர்களைச் சேர்க்க, திருத்த மற்றும் நீக்க Admin PIN உள்ளிடவும்.
+</span>
+<button type="button" class="btn" style="padding:7px 10px;border-radius:10px;background:var(--jamia-dark);color:#fff;font-size:11px;font-weight:800;white-space:nowrap;" onclick="window.appActions.openAdminGate('brand')">
+🔓 Admin PIN
+</button>
+</div>
+:
+<div style="display:flex;flex-direction:column;gap:8px;">
+<div>
+<label class="lbl" for="bearer-group-select">latex
+{escapeAttr(t('rawlaGroupLabel'))}&lt;/label&gt; &lt;select id="bearer-group-select" class="inp" style="background:#fff;font-weight:700;" onchange="window.appActions.setBearerGroup(this.value)"&gt; 
+
+{groupOptions
+.map((g) => <option value="${escapeAttr(g.key)}" ${g.key === activeGroup ? 'selected' : ''}&gt;${escapeAttr(g.label)}</option>`)
+.join('')}
+</select>
+</div>
+
+<div class="g2">
+<div>
+<label class="lbl" for="bearer-name-input">${escapeAttr(t('rawlaMemberNameLabel'))}&lt;/label&gt; &lt;input id="bearer-name-input" class="inp" style="background:#fff;" type="text" value="${escapeAttr(editingItem ? editingItem.name : '')}" placeholder="${escapeAttr(t('rawlaMemberNamePlaceholder'))}" /&gt; &lt;/div&gt; &lt;div&gt; &lt;label class="lbl" for="bearer-role-input"&gt;${escapeAttr(t('rawlaRoleLabel'))}</label>
+<input id="bearer-role-input" class="inp" style="background:#fff;" type="text" value="${escapeAttr(editingItem ? editingItem.role : '')}" placeholder="${escapeAttr(t('rawlaRolePlaceholder'))}" />
+</div>
+</div>
+
+<div class="${editingItem ? 'g2' : ''}" style="display:grid;gap:8px;"&gt; &lt;button type="button" class="btn btn-primary-gold" style="padding:9px 12px;" onclick="window.appActions.saveBearerItem()"&gt; ${escapeAttr(editingItem ? t('rawlaUpdateBearerBtn') : t('rawlaSaveBearerBtn'))}
+</button>
+${ editingItem ?<button type="button" class="btn" style="padding:9px 12px;border-radius:12px;background:var(--jamia-soft);color:var(--jamia-deep);font-size:12px;font-weight:800;" onclick="window.appActions.cancelBearerEdit()">${escapeAttr(t('rawlaCancelEditBtn'))}&lt;/button>
+: ''
+}
+</div>
+
+<div style="margin-top:4px;">
+${ list.length ? list .map( (item) =&gt;
+<div class="assigned-member-row">
+<span>👤 {escapeAttr(item.id)}')">✏️</button>
+<button type="button" class="btn" style="padding:5px 8px;border-radius:9px;background:var(--jamia-rose);color:var(--jamia-rose-text);font-size:11px;font-weight:800;" onclick="window.appActions.deleteBearerItem('${escapeAttr(item.id)}')"&gt;✕&lt;/button&gt; &lt;/div&gt; &lt;/div&gt;
+)
+.join('')
+: <div style="font-size:11px;color:var(--text-muted);"&gt;இந்தக் குழுவில் இன்னும் பதவி தாங்குனர்கள் சேர்க்கப்படவில்லை.&lt;/div>
+}
+</div>
+</div>
+} &lt;/div&gt;;
+}
+
+function renderStructureModal() {
+if (!state.structureModalOpen) return '';
+const s = sanitizeRawlaStructure(state.rawlaStructure);
+return &lt;div id="structure-modal" class="overlay" onclick="if(event.target.id==='structure-modal') window.appActions.closeStructureModal()"&gt; &lt;div class="modal-box"&gt; &lt;div class="modal-header"&gt; &lt;div style="font-size:13.5px;font-weight:800;"&gt;🏛️${escapeAttr(applyTextRules(s.title) || t('rawlaStructTitle'))}</div>
+<div style="display:flex;align-items:center;gap:6px;">
+<button type="button" class="btn" style="padding:5px 9px;border-radius:9px;background:var(--jamia-gold);color:#0d1c14;font-size:10.5px;font-weight:800;" onclick="window.appActions.closeStructureModal(); window.appActions.jumpToBearerManager();">latex
+{escapeAttr(t('rawlaAddBearerBtn'))}&lt;/button&gt; &lt;button type="button" class="btn" style="width:28px;height:28px;border-radius:999px;background:rgba(0,0,0,0.25);color:#fff;font-size:12px;font-weight:800;" onclick="window.appActions.closeStructureModal()"&gt;✕&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class="modal-body"&gt; 
+
+{renderRawlaStructureTreeHtml('modal-rawla-tree')}
+<button type="button" class="btn" style="padding:10px;border-radius:12px;background:var(--jamia-dark);color:#fff;font-size:12px;font-weight:800;" onclick="window.appActions.closeStructureModal()">சரி / Done ✓</button>
+</div>
+</div>
+</div>
+`;
+}
+
+function getMemberView(m, lang) {
+const l = lang || state.lang || 'ta';
+const sourceName = applyTextRules(m.nameEn || m.nameTa || m.nameAr || 'Moulavi Al Jamiee');
+const nameEn = autoLocalize(sourceName, 'en', m.nameEn, true);
+const nameTa = autoLocalize(sourceName, 'ta', '', true);
+const nameAr = autoLocalize(sourceName, 'ar', '', true);
+const name = l === 'en' ? nameEn : l === 'ar' ? nameAr : nameTa;
+
+const gradYear = normalizeGradYear(m);
+const batch = l === 'en' ? Batch ${gradYear}: l === 'ar' ?دفعة ${gradYear} : பட்டம் ${gradYear} (Batch ${gradYear});
+
+const sourceCity = applyTextRules(m.cityEn || m.cityTa || m.cityAr || '');
+const city =
+l === 'en'
+? autoLocalize(sourceCity, 'en', m.cityEn, false)
+: l === 'ar'
+? autoLocalize(sourceCity, 'ar', '', false)
+: autoLocalize(sourceCity, 'ta', '', false);
+
+const sourceProf = applyTextRules(m.professionEn || m.professionTa || m.professionAr || 'Al Jamiee');
+const profession =
+l === 'en'
+? autoLocalize(sourceProf, 'en', m.professionEn, false)
+: l === 'ar'
+? autoLocalize(sourceProf, 'ar', '', false)
+: autoLocalize(sourceProf, 'ta', '', false) || 'அல் ஜாமிஈ';
+
+const sourceStudies = applyTextRules(m.higherStudiesEn || m.higherStudiesTa || m.higherStudiesAr || '');
+const higherStudies =
+l === 'en'
+? autoLocalize(sourceStudies, 'en', m.higherStudiesEn, false)
+: l === 'ar'
+? autoLocalize(sourceStudies, 'ar', '', false)
+: autoLocalize(sourceStudies, 'ta', '', false);
+
+const sourceExtra = applyTextRules(m.extraInfoEn || m.extraInfoTa || m.extraInfoAr || '');
+const extraInfo =
+l === 'en'
+? autoLocalize(sourceExtra, 'en', m.extraInfoEn, false)
+: l === 'ar'
+? autoLocalize(sourceExtra, 'ar', '', false)
+: autoLocalize(sourceExtra, 'ta', '', false);
+
+const searchable = [
+nameTa,
+nameEn,
+nameAr,
+gradYear,
+m.batch,
+batch,
+sourceCity,
+city,
+sourceProf,
+profession,
+sourceStudies,
+higherStudies,
+sourceExtra,
+extraInfo,
+m.phone,
+m.whatsapp,
+ ]
+.filter(Boolean)
+.join(' ')
+.toLowerCase();
+
+return { name, nameTa, nameEn, nameAr, gradYear, batch, city, profession, higherStudies, extraInfo, searchable };
+}
+
+function getSortedMembers(membersList) {
+const dir = state.yearSortOrder === 'desc' ? -1 : 1;
+return [...membersList].sort((a, b) => {
+const ya = Number(normalizeGradYear(a)) || 0;
+const yb = Number(normalizeGradYear(b)) || 0;
+if (ya !== yb) return (ya - yb) * dir;
+return getMemberView(a, state.lang).name.localeCompare(getMemberView(b, state.lang).name);
+});
+}
+
+function getAvailableYears() {
+const set = new Set(state.members.map((m) => normalizeGradYear(m)));
+const dir = state.yearSortOrder === 'desc' ? -1 : 1;
+return Array.from(set).sort((a, b) => (Number(a) - Number(b)) * dir);
+}
+
+function groupMembersByYear(membersList) {
+const sorted = getSortedMembers(membersList);
+const groups = [];
+const map = new Map();
+for (const m of sorted) {
+const yr = normalizeGradYear(m);
+if (!map.has(yr)) {
+const grp = { year: yr, items: [] };
+map.set(yr, grp);
+groups.push(grp);
+}
+map.get(yr).items.push(m);
+}
+return groups;
+}
+
+function renderYearGroupHeader(year, count) {
+const unit = count === 1 ? t('alimUnitSingle') : t('alimUnitPlural');
+return &lt;div class="year-group-header"&gt; &lt;div class="year-group-title"&gt; &lt;span&gt;🎓&lt;/span&gt; &lt;span&gt;${escapeAttr(t('gradYearHeading'))} ${escapeAttr(year)} (Batch ${escapeAttr(year)})</span>
+</div>
+<span class="year-group-count">${count} ${escapeAttr(unit)}</span>
+</div>
+`;
+}
+
+function renderYearFilterControls() {
+const years = getAvailableYears();
+const activeYear = state.selectedYearFilter || 'ALL';
+const sortLabel = state.yearSortOrder === 'desc' ? t('sortDesc') : t('sortAsc');
+
+return &lt;div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;"&gt; &lt;span style="font-size:11px;font-weight:700;color:var(--text-muted);"&gt;${escapeAttr(t('alimsGradSub'))}</span>
+<button type="button" class="btn sort-btn" onclick="window.appActions.toggleYearSort()">
+<span>⇅</span><span>{activeYear === 'ALL' ? 'active' : ''}" onclick="window.appActions.setYearFilter('ALL')">
+{state.members.length})
+</button>
+latex
+{years .map((yr) =&gt; { const cnt = state.members.filter((m) =&gt; normalizeGradYear(m) === yr).length; return `<button type="button" class="btn year-chip 
+
+{activeYear === yr ? 'active' : ''}" onclick="window.appActions.setYearFilter('{escapeAttr(yr)} (${cnt})&lt;/button>;
+})
+.join('')}
+</div>
+`;
+}
+
+function computeFinance() {
+const monthlyFee = Math.max(1, Number(state.santhaConfig.monthlyFee) || 500);
+const annualFee = Math.max(monthlyFee, Number(state.santhaConfig.annualFee) || 6000);
+const startYear = String(state.santhaConfig.startYear || '2027').trim() || '2027';
+const memberCount = state.members.length;
+let collected = 0;
+for (const m of state.members) {
+const paidList = Array.isArray(m.paidMonths) ? m.paidMonths : [];
+collected += paidList.length * monthlyFee;
+}
+const expected = memberCount * annualFee;
+const balance = Math.max(0, expected - collected);
+return { monthlyFee, annualFee, startYear, memberCount, collected, expected, balance };
+}
+
+function applyDocumentProps() {
+try {
+document.documentElement.lang = state.lang === 'ar' ? 'ar' : state.lang === 'en' ? 'en' : 'ta';
+document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+const customBg = document.getElementById('banner-backdrop-custom');
+if (customBg) {
+const safeUrl = sanitizeImageUrl(state.branding.bannerUrl);
+if (safeUrl) {
+customBg.style.setProperty('--banner-bg-url', url("${safeUrl.replace(/"/g, '%22')}")`);
+customBg.style.display = 'block';
+} else {
+customBg.style.setProperty('--banner-bg-url', 'none');
+customBg.style.display = 'none';
+}
+}
+} catch (_e) {}
+}
+
+function renderLogo() {
+const fallbackSvg = buildLogoSvg();
+const safeUrl = sanitizeImageUrl(state.branding.logoUrl);
+if (safeUrl) {
+const encodedFallback = encodeURIComponent(fallbackSvg);
+return <img src="${escapeAttr(safeUrl)}" alt="Rawlathul Al Jamiee P.P.A Logo" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,${encodedFallback}';" />;
+}
+return fallbackSvg;
+}
+
+function renderBanner(overrideUrl) {
+const safeUrl = sanitizeImageUrl(overrideUrl !== undefined ? overrideUrl : state.branding.bannerUrl);
+if (safeUrl) {
+return <img src="${escapeAttr(safeUrl)}" alt="Rawlathul Al Jamiee Banner" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" /><div style="display:none;width:100%;height:100%;">${buildBannerSvg()}&lt;/div>;
+}
+return buildBannerSvg();
+}
+
+function renderAvatar(m, px) {
+const v = getMemberView(m, state.lang);
+const initials = (v.name || 'AJ').replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase() || 'AJ';
+const safePhoto = sanitizeImageUrl(m.photoUrl);
+if (safePhoto) {
+return <div class="avatar-box" style="width:${px}px;height:${px}px;"&gt;&lt;img src="${escapeAttr(safePhoto)}" alt="${escapeAttr(v.name)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.textContent='${escapeAttr(initials)}'" /></div>; } return<div class="avatar-box" style="width:${px}px;height:${px}px;font-size:${Math.max(12, Math.round(px * 0.34))}px;"&gt;${escapeAttr(initials)}</div>`;
+}
+
+function renderLangButtons() {
+const items = [
+{ id: 'ta', label: 'தமிழ்' },
+{ id: 'en', label: 'EN' },
+{ id: 'ar', label: 'عربي' },
+ ];
+return &lt;div class="lang-pill-group"&gt;${items
+.map(
+(i) => <button type="button" class="btn lang-pill ${state.lang === i.id ? 'active' : ''}" onclick="window.appActions.setLang('${i.id}')"&gt;${i.label}</button>) .join('')} &lt;/div&gt;;
+}
+
+function renderLogin() {
+const sub =
+state.lang === 'en'
+? ${applyTextRules(state.branding.orgSubEn)} ($`{state.branding.estb})` : state.lang === 'ar' ?${applyTextRules(state.branding.orgSubAr)} ({applyTextRules(state.branding.orgSubTa)} (${state.branding.estb});
+
+return &lt;div class="login-view"&gt; &lt;div&gt; &lt;div class="top-bar"&gt; &lt;div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"&gt; &lt;span class="sync-badge"&gt;&lt;span class="dot-live" style="${state.isOnline ? '' : 'background:#facc15;'}"></span>{escapeAttr(t('installBtn'))}</button>
+</div>
+$`{renderLangButtons()}
+</div>
+
+<div style="text-align:center;">
+<div class="login-emblem">${renderLogo()}&lt;/div&gt; &lt;div style="color:var(--jamia-gold);font-size:14px;font-weight:800;"&gt;${escapeAttr(applyTextRules(state.branding.orgNameAr))} • P.P.A</div>
+<div style="font-size:13.5px;font-weight:800;margin-top:2px;">${escapeAttr(applyTextRules(state.branding.orgNameEn))}&lt;/div&gt; &lt;div style="font-size:12px;font-weight:700;color:var(--jamia-soft);margin-top:2px;"&gt;${escapeAttr(applyTextRules(state.branding.orgNameTa))}</div>
+<div style="font-size:11px;color:rgba(255,255,255,0.84);margin-top:2px;">`${escapeAttr(sub)}</div>
+</div>
+
+<div class="login-banner">$`{renderBanner()}</div>
+
+<div class="login-box">
+<div style="font-size:14px;font-weight:800;color:var(--jamia-deep);">${escapeAttr(t('loginHeading'))}&lt;/div&gt; &lt;div style="font-size:11.5px;color:var(--text-muted);margin:3px 0 11px;"&gt;${escapeAttr(t('loginSub'))}</div>
+
+<form onsubmit="window.appActions.submitLogin(event)">
+<div style="margin-bottom:10px;">
+<label class="lbl" for="in-name">${escapeAttr(t('nameLabel'))}&lt;/label&gt; &lt;input id="in-name" class="inp" type="text" value="" placeholder="" /&gt; &lt;/div&gt; &lt;div style="margin-bottom:11px;"&gt; &lt;label class="lbl" for="in-phone"&gt;${escapeAttr(t('phoneLabel'))}</label>
+<input id="in-phone" class="inp" type="tel" value="" placeholder="" />
+</div>
+<button type="submit" class="btn btn-primary-gold">`${escapeAttr(t('loginBtn'))}</button>
+</form>
+
+<div class="g2" style="margin-top:9px;">
+<button type="button" class="btn" style="padding:9px;border-radius:12px;background:var(--jamia-soft);color:var(--jamia-deep);font-size:11.5px;font-weight:800;" onclick="window.appActions.demoLogin('Viewer')">latex
+{escapeAttr(t('quickViewer'))}&lt;/button&gt; &lt;button type="button" class="btn" style="padding:9px;border-radius:12px;background:var(--jamia-gold-light);color:#654705;font-size:11.5px;font-weight:800;" onclick="window.appActions.demoLogin('Admin')"&gt;
+
+{escapeAttr(t('quickAdmin'))}</button>
+</div>
+</div>
+</div>
+
+<div style="margin-top:12px;text-align:center;">
+<div style="font-size:11px;color:rgba(255,255,255,0.86);margin-bottom:8px;">latex
+{escapeAttr(t('sharePrompt'))}&lt;/div&gt; &lt;div class="g2"&gt; &lt;button type="button" class="btn" style="padding:10px;border-radius:14px;background:#144935;color:#fff;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,0.16);" onclick="window.appActions.copyAppLink()"&gt;📋 
+
+{escapeAttr(t('copyLink'))}</button>
+<button type="button" class="btn" style="padding:10px;border-radius:14px;background:#25d366;color:#0b1e14;font-size:12px;font-weight:800;" onclick="window.appActions.shareWhatsApp()">💬 ${escapeAttr(t('shareWa'))}&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;;
+}
+
+function renderHeader() {
+const orgTitle = applyTextRules(
+state.lang === 'en' ? state.branding.orgNameEn : state.lang === 'ar' ? state.branding.orgNameAr : state.branding.orgNameTa
+);
+const orgSub = applyTextRules(
+state.lang === 'en' ? state.branding.orgSubEn : state.lang === 'ar' ? state.branding.orgSubAr : state.branding.orgSubTa
+);
+const sortedOnline = getSortedMembers(state.members);
+const netLabel = state.isOnline ? t('onlineState') : t('offlineState');
+const roleText = state.role === 'Admin' && state.activeAdminLabel && state.activeAdminLabel !== 'Admin' ? state.activeAdminLabel : state.role;
+
+return &lt;header class="header"&gt; &lt;div class="header-watermark" aria-hidden="true"&gt;${renderBanner()}</div>
+<div class="header-content">
+<div class="top-bar">
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+<span class="sync-badge"><span class="dot-live" style="latex
+{state.isOnline ? '' : 'background:#facc15;'}"&gt;&lt;/span&gt;
+
+{escapeAttr(netLabel)} • {escapeAttr(t('installBtn'))}</button>
+</div>
+$`{renderLangButtons()}
+</div>
+
+<div class="brand-bar">
+<div class="brand-info">
+<div class="logo-ring">${renderLogo()}&lt;/div&gt; &lt;div style="min-width:0;"&gt; &lt;div class="brand-name"&gt;${escapeAttr(orgTitle)}</div>
+<div class="brand-sub">`${escapeAttr(orgSub)}</div>
+</div>
+</div>
+
+<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+<button type="button" class="btn role-chip {escapeAttr(roleText)}</span>
+</button>
+<button type="button" class="btn exit-chip" onclick="window.appActions.logout()">$`{escapeAttr(t('logout'))}</button>
+</div>
+</div>
+
+<div class="online-bar no-scrollbar">
+<span style="display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--jamia-soft);flex-shrink:0;">
+<span class="dot-live"></span>${escapeAttr(t('onlineNow'))} &lt;/span&gt; ${sortedOnline
+.map((m) => {
+const v = getMemberView(m, state.lang);
+return <button type="button" class="btn online-pill" onclick="window.appActions.openMemberDetail('${escapeAttr(m.id)}')"><span class="dot-live"></span><span>{escapeAttr(v.gradYear)})</span></button>; }) .join('')} &lt;/div&gt; &lt;/div&gt; &lt;/header&gt;;
+}
+
+function renderHome() {
+const { monthlyFee, annualFee, memberCount, collected, balance } = computeFinance();
+const orgTitle = applyTextRules(
+state.lang === 'en' ? state.branding.orgNameEn : state.lang === 'ar' ? state.branding.orgNameAr : state.branding.orgNameTa
+);
+const town = applyTextRules(
+state.lang === 'en' ? state.branding.townEn : state.lang === 'ar' ? state.branding.townAr : state.branding.townTa
+);
+const telHref = 'tel:' + (state.branding.contactPhone || '+94772104401').replace(/[^\d+]/g, '');
+
+return &lt;div class="card"&gt; &lt;div style="font-size:14px;font-weight:800;color:var(--jamia-deep);margin-bottom:10px;"&gt;${escapeAttr(t('quickModules'))}</div>
+<div class="g2">
+${ state.features.allowPublicRegistration || state.role === 'Admin' ?
+<button type="button" class="btn quick-tile" onclick="window.appActions.openMemberModal(null)">
+<span style="font-size:16px;font-weight:800;">+</span>
+<span>latex
+{escapeAttr(t('quickNewReg'))}&lt;/span&gt; &lt;/button&gt; ` : '' } &lt;button type="button" class="btn quick-tile" style="background:#d4f3e5;" onclick="window.appActions.setTab('dues')"&gt; &lt;span style="font-size:16px;"&gt;💰&lt;/span&gt; &lt;span&gt;
+
+{escapeAttr(t('quickAnnualSantha'))}</span>
+</button>
+<button type="button" class="btn quick-tile" onclick="window.appActions.setTab('members')">
+<span style="font-size:16px;">🎓</span>
+<span>{escapeAttr(t('quickMenu'))}</span>
+</button>
+</div>
+</div>
+
+<div class="card">
+<div class="install-banner">
+<div style="min-width:0;">
+<div style="font-size:12px;font-weight:800;color:var(--jamia-deep);">{escapeAttr(t('installSub'))}</div>
+</div>
+<button type="button" class="btn" style="padding:7px 11px;border-radius:11px;background:var(--jamia-dark);color:#fff;font-size:11px;font-weight:800;white-space:nowrap;" onclick="window.appActions.triggerInstall()">$`{escapeAttr(t('installBtn'))}</button>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;">
+<div style="font-size:14px;font-weight:800;color:var(--jamia-deep);">🏠 ${escapeAttr(t('overviewTitle'))}&lt;/div&gt; &lt;button type="button" class="btn" style="padding:6px 11px;border-radius:11px;background:var(--jamia-soft);color:var(--jamia-deep);font-size:11.5px;font-weight:700;" onclick="window.appActions.syncNow()"&gt;🔄 ${escapeAttr(t('syncBtn'))}</button>
+</div>
+
+<div class="g2" style="margin-bottom:11px;">
+<div class="kpi-box">
+<div style="font-size:11.5px;font-weight:700;color:#273b31;">${escapeAttr(t('totalAlims'))}&lt;/div&gt; &lt;div style="font-size:22px;font-weight:800;color:var(--jamia-deep);margin-top:3px;"&gt;${memberCount}</div>
+<div style="font-size:11px;font-weight:700;color:var(--jamia-mid);margin-top:2px;">${escapeAttr(t('registeredMembers'))}&lt;/div&gt; &lt;/div&gt; &lt;div class="kpi-box"&gt; &lt;div style="font-size:11.5px;font-weight:700;color:#273b31;"&gt;${escapeAttr(t('registeredSantha'))}</div>
+<div style="font-size:17px;font-weight:800;color:var(--jamia-deep);margin-top:3px;">${formatLKR(collected)}&lt;/div&gt; &lt;div style="font-size:11px;font-weight:700;color:var(--jamia-rose-text);margin-top:2px;"&gt;${escapeAttr(t('remaining'))} ${formatLKR(balance)}&lt;/div&gt; &lt;/div&gt; ${
+state.features.showWelfareFund
+? &lt;div class="kpi-box"&gt; &lt;div style="font-size:11.5px;font-weight:700;color:#273b31;"&gt;${escapeAttr(t('welfareAid'))}</div>
+<div style="font-size:17px;font-weight:800;color:#b45309;margin-top:3px;">latex
+{formatLKR(state.santhaConfig.welfareAidTotal)}&lt;/div&gt; &lt;div style="font-size:11px;font-weight:700;color:#92400e;margin-top:2px;"&gt;
+
+{escapeAttr(t('welfareFund'))}</div>
+</div>
+: '' } &lt;div class="kpi-box" style="${state.features.showWelfareFund ? '' : 'grid-column:span 2;'}">
+<div style="font-size:11.5px;font-weight:700;color:#273b31;">${escapeAttr(t('monthlySantha'))}&lt;/div&gt; &lt;div style="font-size:17px;font-weight:800;color:var(--jamia-deep);margin-top:3px;"&gt;${formatLKR(monthlyFee)}</div>
+<div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-top:2px;">${escapeAttr(t('annualSantha'))} ${formatLKR(annualFee)}</div>
+</div>
+</div>
+
+`${renderObaAccountCard(false)}
+</div>
+
+<div class="card">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+<div style="font-size:14px;font-weight:800;color:var(--jamia-deep);">📢 {escapeAttr(t('menuArrow'))}</button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:9px;">
+latex
+{state.announcements .map((an) =&gt; { const title = applyTextRules(state.lang === 'en' ? an.titleEn || an.titleTa : state.lang === 'ar' ? an.titleAr || an.titleTa : an.titleTa); const desc = applyTextRules(state.lang === 'en' ? an.descEn || an.descTa : state.lang === 'ar' ? an.descAr || an.descTa : an.descTa); return ` &lt;div class="notice-card"&gt; &lt;div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;"&gt; &lt;div style="font-size:12.5px;font-weight:800;color:var(--jamia-deep);"&gt;
+
+{escapeAttr(title)}</div>
+<span style="font-size:11px;color:var(--text-muted);font-weight:600;white-space:nowrap;">latex
+{escapeAttr(an.date)}&lt;/span&gt; &lt;/div&gt; &lt;div style="font-size:12px;color:#21372d;margin-top:4px;line-height:1.45;"&gt;
+
+{escapeAttr(desc)}</div>
+</div>
+`;
+})
+.join('')}
+
+latex
+{state.events .map((ev) =&gt; { const title = applyTextRules(state.lang === 'en' ? ev.titleEn || ev.titleTa : state.lang === 'ar' ? ev.titleAr || ev.titleTa : ev.titleTa); const desc = applyTextRules(state.lang === 'en' ? ev.descEn || ev.descTa : state.lang === 'ar' ? ev.descAr || ev.descTa : ev.descTa); return ` &lt;div class="notice-card"&gt; &lt;div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;"&gt; &lt;div style="font-size:12.5px;font-weight:800;color:var(--jamia-deep);"&gt;
+
+{escapeAttr(title)}</div>
+<span style="font-size:11px;color:var(--text-muted);font-weight:600;white-space:nowrap;">latex
+{escapeAttr(ev.date)}&lt;/span&gt; &lt;/div&gt; &lt;div style="font-size:12px;color:#21372d;margin-top:4px;line-height:1.45;"&gt;
+
+{escapeAttr(desc)}</div>
+</div>
+`;
+})
+.join('')}
+</div>
+</div>
+
+<div class="card">
+<div style="font-size:14px;font-weight:800;color:var(--jamia-deep);margin-bottom:6px;">{escapeAttr(orgTitle)} {escapeAttr(town)}.
+</div>
+<div class="g2">
+<a href="latex
+{escapeAttr(telHref)}" class="btn" style="text-decoration:none;padding:11px 12px;border-radius:14px;background:var(--jamia-dark);color:#ffffff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;"&gt; &lt;span&gt;📞&lt;/span&gt;&lt;span&gt;
+
+{escapeAttr(t('callPpa'))}</span>
+</a>
+latex
+{ state.features.allowPublicRegistration || state.role === 'Admin' ? `<button type="button" class="btn" style="padding:11px 12px;border-radius:14px;background:#c6f2de;color:var(--jamia-deep);font-size:12px;font-weight:800;" onclick="window.appActions.openMemberModal(null)"&gt;
+
+{escapeAttr(t('quickReg'))}</button>:<a href="${escapeAttr(state.branding.whatsappGroupLink)}" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none;padding:11px 12px;border-radius:14px;background:#c6f2de;color:var(--jamia-deep);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;"&gt;💬 WhatsApp&lt;/a>
+}
+</div>
+</div>
+`;
+}
+
+function renderDues() {
+const { monthlyFee, annualFee, startYear, collected, balance } = computeFinance();
+const isAdmin = state.role === 'Admin';
+const activeYear = state.selectedYearFilter || 'ALL';
+const visibleMembers = state.members.filter((m) => (activeYear === 'ALL' ? true : normalizeGradYear(m) === activeYear));
+const grouped = groupMembersByYear(visibleMembers);
+
+return &lt;div class="card"&gt; &lt;div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;"&gt; &lt;div&gt; &lt;div style="font-size:15px;font-weight:800;color:var(--jamia-deep);"&gt;💰${escapeAttr(t('santhaTitle'))}</div>
+<div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">{isAdmin ? '' : 'background:var(--jamia-gold-light);color:#713f12;'}">$`{escapeAttr(isAdmin ? t('adminBadge') : t('viewerBadge'))}</span>
+</div>
+
+${ !isAdmin ?
+<div style="margin-top:10px;padding:10px 11px;border-radius:14px;background:#fffbeb;border:1px solid #fde68a;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+<span style="font-size:11px;font-weight:700;color:#78350f;line-height:1.35;">latex
+{escapeAttr(t('viewerLockMsg'))}&lt;/span&gt; &lt;button type="button" class="btn" style="padding:7px 10px;border-radius:10px;background:var(--jamia-deep);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;" onclick="window.appActions.openAdminGate('santha')"&gt;
+
+{escapeAttr(t('unlockAdminBtn'))}</button>
+</div>
+`
+: ''
+}
+
+<div class="g3" style="margin-top:11px;text-align:center;">
+<div style="background:var(--jamia-soft);padding:9px 6px;border-radius:14px;">
+<div style="font-size:11px;font-weight:700;color:var(--jamia-deep);">{formatLKR(collected)}</div>
+</div>
+<div style="background:var(--jamia-rose);padding:9px 6px;border-radius:14px;">
+<div style="font-size:11px;font-weight:700;color:var(--jamia-rose-text);">{formatLKR(balance)}</div>
+</div>
+<div style="background:var(--jamia-gold-light);padding:9px 6px;border-radius:14px;">
+<div style="font-size:11px;font-weight:700;color:#713f12;">latex
+{escapeAttr(t('monthlyShort'))}&lt;/div&gt; &lt;div style="font-size:12px;font-weight:800;color:#713f12;margin-top:3px;"&gt;
+
+{formatLKR(monthlyFee)}</div>
+</div>
+</div>
+
+<div style="margin-top:10px;">
+$`{renderObaAccountCard(true)}
+</div>
+
+`${renderYearFilterControls()}
+</div>
+
+latex
+{grouped .map( (grp) =&gt; ` 
+
+{renderYearGroupHeader(grp.year, grp.items.length)}
+$`{grp.items
+.map((m) => {
+const v = getMemberView(m, state.lang);
+const paidArr = Array.isArray(m.paidMonths) ? m.paidMonths : [];
+const mPaid = paidArr.length * monthlyFee;
+const mBal = Math.max(0, annualFee - mPaid);
+
+return &lt;div class="card"&gt; &lt;div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"&gt;${renderAvatar(m, 40)}
+<div style="min-width:0;">
+<div style="font-size:13.5px;font-weight:800;color:var(--text-main);">{escapeAttr(v.batch)} • {formatLKR(mPaid)}</strong> / {formatLKR(mBal)}</strong>
+</div>
+</div>
+</div>
+
+<div class="g4">
+latex
+{MONTHS_2027 .map((mo) =&gt; { const key = `
+
+{startYear}-{mName} {escapeAttr(m.id)}', '{isPaid ? 'paid' : ''} {action}">{escapeAttr(label)}</button>; }) .join('')} &lt;/div&gt; &lt;/div&gt;;
+})
+.join('')}
+) .join('')};
+}
+
+function renderMembersCards() {
+const q = (state.searchQuery || '').trim().toLowerCase();
+const activeYear = state.selectedYearFilter || 'ALL';
+const filtered = state.members.filter((m) => {
+const yearMatch = activeYear === 'ALL' ? true : normalizeGradYear(m) === activeYear;
+const queryMatch = !q ? true : getMemberView(m, state.lang).searchable.includes(q);
+return yearMatch && queryMatch;
+});
+
+if (!filtered.length) {
+return <div class="card" style="text-align:center;color:var(--text-muted);font-size:12px;font-weight:700;"&gt;${
+state.lang === 'en' ? 'No matching Al Jamiee records found.' : state.lang === 'ar' ? 'لا توجد نتائج مطابقة.' : 'தேடலுக்குப் பொருந்தும் விவரங்கள் இல்லை.'
+}</div>`;
+}
+
+const grouped = groupMembersByYear(filtered);
+
+return grouped
+.map(
+(grp) => ${renderYearGroupHeader(grp.year, grp.items.length)}
+$`{grp.items
+.map((m) => {
+const v = getMemberView(m, state.lang);
+const telHref = 'tel:' + (m.phone || '').replace(/[^\d+]/g, '');
+const waHref = 'https://wa.me/' + (m.whatsapp || m.phone || '').replace(/[^\d]/g, '');
+
+return &lt;div class="card" style="display:flex;flex-direction:column;gap:8px;"&gt; &lt;div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;"&gt; &lt;div style="display:flex;align-items:flex-start;gap:10px;min-width:0;"&gt;${renderAvatar(m, 46)}
+<div style="min-width:0;">
+<div style="font-size:13.5px;font-weight:800;color:var(--text-main);line-height:1.3;">{escapeAttr(v.city)} • <strong>{escapeAttr(v.profession)}</span>
+</div>
+
+latex
+{v.higherStudies ? `<div style="font-size:12px;color:#21372d;"&gt;🎓 
+
+{escapeAttr(v.higherStudies)}</div>: ''} ${v.extraInfo ? <div style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"&gt;&lt;span style="background:#dbeafe;color:#1e40af;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:800;"&gt;i&lt;/span&gt;&lt;span&gt;${escapeAttr(v.extraInfo)}</span></div>` : ''}
+
+<div class="g3" style="margin-top:2px;">
+<a href="{escapeAttr(m.phone || '-')}</span>
+</a>
+<a href="latex
+{escapeAttr(waHref)}" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none;padding:8px 6px;border-radius:12px;background:#109662;color:#ffffff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;"&gt; &lt;span&gt;💬&lt;/span&gt;&lt;span&gt;
+
+{escapeAttr(t('whatsappLabel'))}</span>
+</a>
+<button type="button" class="btn" style="padding:8px 6px;border-radius:12px;background:var(--jamia-gold-light);color:#654705;font-size:11px;font-weight:800;border:1px solid rgba(234,179,8,0.35);" onclick="window.appActions.openMemberDetail('{escapeAttr(t('detailsBtn'))}
+</button>
+</div>
+</div>
+; }) .join('')}
+)
+.join('');
+}
+
+function renderMembers() {
+return &lt;div class="card"&gt; &lt;div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;"&gt; &lt;div style="font-size:14px;font-weight:800;color:var(--jamia-deep);"&gt;👥 ${escapeAttr(t('alimsListTitle'))}</div>
+${ state.features.allowPublicRegistration || state.role === 'Admin' ?<button type="button" class="btn" style="padding:8px 12px;border-radius:14px;background:var(--jamia-dark);color:#ffffff;font-size:11.5px;font-weight:700;" onclick="window.appActions.openMemberModal(null)">latex
+{escapeAttr(t('quickReg'))}&lt;/button>` : '' } &lt;/div&gt; &lt;input type="search" class="inp" value="
+
+{escapeAttr(state.searchQuery || '')}"
+placeholder="{renderYearFilterControls()}
+</div>
+<div id="members-feed" style="display:flex;flex-direction:column;gap:10px;">
+${renderMembersCards()} &lt;/div&gt;;
+}
+
+function renderMenu() {
+let subHtml = '';
+if (state.menuSubPanel === 'gallery' && state.features.showGallery) {
+subHtml = &lt;div class="card" style="display:flex;flex-direction:column;gap:10px;"&gt; &lt;div style="display:flex;align-items:center;justify-content:space-between;"&gt; &lt;div style="font-size:14px;font-weight:800;color:var(--jamia-deep);"&gt;🖼️${escapeAttr(t('menuGallery'))}</div>
+<button type="button" class="btn" style="padding:5px 9px;border-radius:9px;background:var(--jamia-soft);color:var(--jamia-deep);font-size:11px;font-weight:800;" onclick="window.appActions.setMenuSub(null)">✕</button>
+</div>
+latex
+{state.gallery .map((g) =&gt; { const title = applyTextRules(state.lang === 'en' ? g.titleEn || g.titleTa : state.lang === 'ar' ? g.titleAr || g.titleTa : g.titleTa); const media = g.kind === 'logo' ? renderLogo() : renderBanner(g.url || ''); return ` &lt;div style="background:var(--jamia-mint);border:1px solid var(--border-soft);border-radius:16px;padding:10px;"&gt; &lt;div style="height:122px;border-radius:12px;overflow:hidden;background:#ffffff;display:flex;align-items:center;justify-content:center;"&gt;
+
+{media}</div>
+<div style="font-size:12px;font-weight:700;color:var(--jamia-deep);text-align:center;margin-top:7px;">{g.date ? • ${escapeAttr(g.date)}: ''}&lt;/div&gt; &lt;/div&gt;;
+})
+.join('')}
+</div>
+; } else if (state.menuSubPanel === 'sync') { subHtml =
+<div class="card" style="display:flex;flex-direction:column;gap:10px;">
+<div style="display:flex;align-items:center;justify-content:space-between;">
+<div style="font-size:14px;font-weight:800;color:var(--jamia-deep);">☁️ ${escapeAttr(t('menuSync'))}&lt;/div&gt; &lt;button type="button" class="btn" style="padding:5px 9px;border-radius:9px;background:var(--jamia-soft);color:var(--jamia-deep);font-size:11px;font-weight:800;" onclick="window.appActions.setMenuSub(null)"&gt;✕&lt;/button&gt; &lt;/div&gt; &lt;div style="font-size:11.5px;color:var(--text-muted);"&gt;Local Sync: &lt;strong&gt;${escapeAttr(state.lastSyncedAt)}</strong> • Cloud: <strong>${escapeAttr(state.syncConfig.cloudStatus || 'Smart Sync')}&lt;/strong&gt;&lt;/div&gt; &lt;div class="g2"&gt; &lt;button type="button" class="btn" style="padding:10px;border-radius:12px;background:var(--jamia-dark);color:#fff;font-size:12px;font-weight:700;" onclick="window.appActions.exportJson()"&gt;⬇️ JSON Backup&lt;/button&gt; &lt;button type="button" class="btn" style="padding:10px;border-radius:12px;background:#109662;color:#fff;font-size:12px;font-weight:700;" onclick="window.appActions.exportCsv()"&gt;📊 CSV Export&lt;/button&gt; &lt;/div&gt; &lt;button type="button" class="btn btn-primary-gold" onclick="window.appActions.openAdminGate('sync')"&gt;🔐 Backup, Restore & Cloud Sync →&lt;/button&gt; &lt;/div&gt;;
+}
+
+const hubTiles = [
+{ icon: '🔍', label: t('menuSearch'), fn: "window.appActions.setTab('members')", bg: 'var(--jamia-soft)', fg: 'var(--jamia-deep)', show: true },
+{ icon: '📅', label: t('menuEvents'), fn: "window.appActions.setTab('home')", bg: 'var(--jamia-soft)', fg: 'var(--jamia-deep)', show: true },
+{ icon: '📢', label: t('menuNotices'), fn: "window.appActions.setTab('home')", bg: 'var(--jamia-soft)', fg: 'var(--jamia-deep)', show: true },
+{ icon: '🖼️', label: t('menuGallery'), fn: "window.appActions.setMenuSub('gallery')", bg: 'var(--jamia-soft)', fg: 'var(--jamia-deep)', show: state.features.showGallery },
+{ icon: '+', label: t('menuQuickReg'), fn: "window.appActions.openMemberModal(null)", bg: 'var(--jamia-soft)', fg: 'var(--jamia-deep)', show: state.features.allowPublicRegistration || state.role === 'Admin' },
+{ icon: '💰', label: t('menuAnnualSantha'), fn: "window.appActions.setTab('dues')", bg: 'var(--jamia-soft)', fg: 'var(--jamia-deep)', show: true },
+{ icon: '📞', label: t('menuContact'), fn: "window.appActions.setTab('home')", bg: 'var(--jamia-soft)', fg: 'var(--jamia-deep)', show: true },
+{ icon: '🔐', label: t('menuAdmin'), fn: "window.appActions.openAdminGate('brand')", bg: 'var(--jamia-gold-light)', fg: '#654705', show: true },
+{ icon: '☁️', label: t('menuSync'), fn: "window.appActions.setMenuSub('sync')", bg: 'var(--jamia-soft)', fg: 'var(--jamia-deep)', show: true },
+{ icon: '📲', label: t('installBtn'), fn: "window.appActions.triggerInstall()", bg: 'var(--jamia-soft)', fg: 'var(--jamia-deep)', show: true },
+{ icon: '🚪', label: t('menuExit'), fn: "window.appActions.logout()", bg: 'var(--jamia-rose)', fg: 'var(--jamia-rose-text)', show: true },
+ ].filter((x) => x.show);
+
+return ${subHtml}
+<div class="card">
+${renderObaAccountCard(true)} &lt;/div&gt; &lt;div class="card"&gt; &lt;div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;"&gt; &lt;div&gt; &lt;div style="font-size:15px;font-weight:800;color:var(--jamia-deep);"&gt;☰ ${escapeAttr(t('menuHubTitle'))}</div>
+<div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${escapeAttr(t('menuHubSub'))}&lt;/div&gt; &lt;/div&gt; &lt;span class="pill-tag" style="background:#f1f5f9;color:#334155;"&gt;🔐 ${escapeAttr(state.role)}</span>
+</div>
+<div class="g2">
+${hubTiles .map( (tile) =&gt;<button type="button" class="btn hub-btn" style="background:{tile.fg};" onclick="{tile.icon}</span><span>${escapeAttr(tile.label)}&lt;/span&gt;&lt;/button>
+)
+.join('')}
+</div>
+</div>
+`;
+}
+
+function renderBottomBar() {
+const tabs = [
+{ id: 'home', icon: '🏠', label: t('navHome') },
+{ id: 'members', icon: '👥', label: t('navMembers') },
+{ id: 'dues', icon: '💰', label: t('navDues') },
+{ id: 'menu', icon: '☰', label: t('navMenu') },
+ ];
+return &lt;nav class="bottom-bar" aria-label="Primary Navigation"&gt;${tabs
+.map(
+(tb) => <button type="button" class="btn tab-btn ${state.activeTab === tb.id && !state.menuSubPanel ? 'active' : ''}" onclick="window.appActions.setTab('${tb.id}')"&gt;&lt;span style="font-size:16px;line-height:1;"&gt;${tb.icon}</span><span>${escapeAttr(tb.label)}&lt;/span&gt;&lt;/button>
+)
+.join('')}
+</nav>
+`;
+}
+
+function renderMemberModal() {
+if (!state.registerModalOpen) return '';
+const target = state.editingMemberId ? state.members.find((m) => m.id === state.editingMemberId) : null;
+return &lt;div id="member-modal" class="overlay" onclick="if(event.target.id==='member-modal') window.appActions.closeMemberModal()"&gt; &lt;div class="modal-box"&gt; &lt;div class="modal-header"&gt; &lt;div style="font-size:14px;font-weight:800;"&gt;${escapeAttr(target ? t('editMemberTitle') : t('regTitle'))}</div>
+<button type="button" class="btn" style="width:28px;height:28px;border-radius:999px;background:rgba(0,0,0,0.25);color:#fff;font-size:12px;font-weight:800;" onclick="window.appActions.closeMemberModal()">✕</button>
+</div>
+<form class="modal-body" onsubmit="window.appActions.saveMember(event)">
+<div>
+<label class="lbl" for="m-full-name">${escapeAttr(t('regFullName'))}&lt;/label&gt; &lt;input id="m-full-name" class="inp" type="text" required value="${escapeAttr(target ? applyTextRules(target.nameEn || target.nameTa || '') : '')}" placeholder="Moulavi Mohamed Al Jamiee" />
+</div>
+
+<div>
+<label class="lbl" for="m-photo">${escapeAttr(t('regProfilePic'))}&lt;/label&gt; &lt;input id="m-photo" class="inp" type="text" value="${escapeAttr(target ? (target.photoUrl || '') : '')}" placeholder="https://... or choose file" style="margin-bottom:5px;" />
+<input type="file" accept="image/*" style="font-size:11px;" onchange="window.appActions.loadImageFile(this, 'm-photo')" />
+</div>
+
+<div class="g2">
+<div>
+<label class="lbl" for="m-home-town">${escapeAttr(t('regHomeTown'))}&lt;/label&gt; &lt;input id="m-home-town" class="inp" type="text" required value="${escapeAttr(target ? applyTextRules(target.cityEn || target.cityTa || '') : '')}" placeholder="Nawalapitiya" />
+</div>
+<div>
+<label class="lbl" for="m-passout-batch">${escapeAttr(t('regPassOutBatch'))}&lt;/label&gt; &lt;input id="m-passout-batch" class="inp" type="text" inputmode="numeric" required value="${escapeAttr(target ? normalizeGradYear(target) : '')}" placeholder="2020" />
+</div>
+</div>
+
+<div class="g2">
+<div>
+<label class="lbl" for="m-phone">${escapeAttr(t('regMobile'))}&lt;/label&gt; &lt;input id="m-phone" class="inp" type="tel" required value="${escapeAttr(target ? (target.phone || '') : '')}" placeholder="+94770000000" />
+</div>
+<div>
+<label class="lbl" for="m-whatsapp">${escapeAttr(t('regWhatsapp'))}&lt;/label&gt; &lt;input id="m-whatsapp" class="inp" type="tel" value="${escapeAttr(target ? (target.whatsapp || '') : '')}" placeholder="+94770000000" />
+</div>
+</div>
+
+<div class="g2">
+<div>
+<label class="lbl" for="m-profession">${escapeAttr(t('regProfession'))}&lt;/label&gt; &lt;input id="m-profession" class="inp" type="text" value="${escapeAttr(target ? applyTextRules(target.professionEn || target.professionTa || '') : '')}" placeholder="Teacher & Imam" />
+</div>
+<div>
+<label class="lbl" for="m-higher-studies">${escapeAttr(t('regHigherStudies'))}&lt;/label&gt; &lt;input id="m-higher-studies" class="inp" type="text" value="${escapeAttr(target ? applyTextRules(target.higherStudiesEn || target.higherStudiesTa || '') : '')}" placeholder="B.A Islamic Studies" />
+</div>
+</div>
+
+<div>
+<label class="lbl" for="m-additional-notes">${escapeAttr(t('regAdditionalNotes'))}&lt;/label&gt; &lt;input id="m-additional-notes" class="inp" type="text" value="${escapeAttr(target ? applyTextRules(target.extraInfoEn || target.extraInfoTa || '') : '')}" placeholder="Association Advisor / Role" />
+</div>
+
+<button type="submit" class="btn btn-primary-gold" style="background:var(--jamia-dark);color:#fff;box-shadow:none;">${escapeAttr(t('regSave'))}&lt;/button&gt; &lt;/form&gt; &lt;/div&gt; &lt;/div&gt;;
+}
+
+function renderDetailModal() {
+if (!state.selectedMemberId) return '';
+const m = state.members.find((x) => x.id === state.selectedMemberId);
+if (!m) return '';
+const v = getMemberView(m, state.lang);
+const { monthlyFee, annualFee } = computeFinance();
+const paidCount = Array.isArray(m.paidMonths) ? m.paidMonths.length : 0;
+const paidAmt = paidCount * monthlyFee;
+const balAmt = Math.max(0, annualFee - paidAmt);
+const telHref = 'tel:' + (m.phone || '').replace(/[^\d+]/g, '');
+const waHref = 'https://wa.me/' + (m.whatsapp || m.phone || '').replace(/[^\d]/g, '');
+
+return &lt;div id="detail-modal" class="overlay" onclick="if(event.target.id==='detail-modal') window.appActions.closeMemberDetail()"&gt; &lt;div class="modal-box"&gt; &lt;div class="modal-header"&gt; &lt;div style="font-size:13.5px;font-weight:800;"&gt;${escapeAttr(v.profession)}</div>
+<button type="button" class="btn" style="width:28px;height:28px;border-radius:999px;background:rgba(0,0,0,0.25);color:#fff;font-size:12px;font-weight:800;" onclick="window.appActions.closeMemberDetail()">✕</button>
+</div>
+<div class="modal-body">
+<div style="display:flex;align-items:center;gap:12px;">
+${renderAvatar(m, 54)} &lt;div&gt; &lt;div style="font-size:14.5px;font-weight:800;color:var(--text-main);"&gt;${escapeAttr(v.name)}</div>
+<div style="font-size:12px;color:var(--text-muted);">${escapeAttr(v.city)} • ${escapeAttr(v.batch)}</div>
+</div>
+</div>
+
+<div style="background:var(--jamia-mint);border:1px solid var(--border-soft);border-radius:16px;padding:11px;font-size:12px;display:flex;flex-direction:column;gap:6px;">
+<div><strong>🎓 ${escapeAttr(t('gradYearHeading'))}&lt;/strong&gt; ${escapeAttr(v.gradYear)}</div>
+<div><strong>${escapeAttr(t('mobileLabel'))}:&lt;/strong&gt; ${escapeAttr(m.phone || '-')}</div>
+<div><strong>${escapeAttr(t('whatsappLabel'))}:&lt;/strong&gt; ${escapeAttr(m.whatsapp || m.phone || '-')}</div>
+${v.higherStudies ?<div><strong>📚 {escapeAttr(v.higherStudies)}</div>: ''} ${v.extraInfo ? <div&gt;&lt;strong&gt;ℹ️${escapeAttr(t('extraLabel'))}:</strong> ${escapeAttr(v.extraInfo)}&lt;/div> : ''}
+</div>
+
+<div style="background:var(--jamia-gold-light);border:1px solid rgba(234,179,8,0.35);border-radius:16px;padding:11px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;">
+<span style="color:var(--jamia-deep);">${escapeAttr(t('paidShort'))} ${formatLKR(paidAmt)}</span>
+<span style="color:var(--jamia-rose-text);">${escapeAttr(t('balShort'))} ${formatLKR(balAmt)}</span>
+</div>
+
+<div class="g2">
+<a href="${escapeAttr(telHref)}" class="btn" style="text-decoration:none;padding:10px;border-radius:13px;background:var(--jamia-dark);color:#fff;font-size:12px;font-weight:700;text-align:center;"&gt;📞 ${escapeAttr(t('mobileLabel'))}</a>
+<a href="${escapeAttr(waHref)}" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none;padding:10px;border-radius:13px;background:#109662;color:#fff;font-size:12px;font-weight:700;text-align:center;"&gt;💬 ${escapeAttr(t('whatsappLabel'))}</a>
+</div>
+
+${ state.role === 'Admin' ?<button type="button" class="btn" style="padding:9px;border-radius:12px;background:var(--jamia-soft);color:var(--jamia-deep);font-size:12px;font-weight:800;" onclick="window.appActions.closeMemberDetail(); window.appActions.openMemberModal('{escapeAttr(t('editBtn'))}</button>: '' } &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;;
+}
+
+function renderPinModal() {
+if (!state.pinModalOpen) return '';
+const extraNames = sanitizeExtraAdmins(state.extraAdmins)
+.filter((a) => a.name)
+.map((a) => a.name);
+
+return &lt;div id="pin-modal" class="overlay" onclick="if(event.target.id==='pin-modal') window.appActions.closePinModal()"&gt; &lt;div class="modal-box" style="max-width:360px;"&gt; &lt;div class="modal-header"&gt; &lt;div style="font-size:13.5px;font-weight:800;"&gt;${escapeAttr(t('pinTitle'))}</div>
+<button type="button" class="btn" style="width:28px;height:28px;border-radius:999px;background:rgba(0,0,0,0.25);color:#fff;font-size:12px;font-weight:800;" onclick="window.appActions.closePinModal()">✕</button>
+</div>
+<form class="modal-body" onsubmit="window.appActions.checkPin(event)">
+<div style="font-size:12px;color:var(--text-muted);line-height:1.45;">${escapeAttr(t('pinDesc'))}&lt;/div&gt; ${extraNames.length ? <div style="font-size:11px;font-weight:700;color:var(--jamia-deep);"&gt;👥 Extra Admins:${escapeAttr(extraNames.join(', '))}</div>: ''} &lt;input id="pin-input" class="inp" type="password" inputmode="numeric" placeholder="${escapeAttr(t('pinPlaceholder'))}" style="text-align:center;font-weight:800;letter-spacing:3px;" />
+<button type="submit" class="btn btn-primary-gold" style="background:var(--jamia-dark);color:#fff;box-shadow:none;">${escapeAttr(t('pinSubmit'))}&lt;/button&gt; &lt;/form&gt; &lt;/div&gt; &lt;/div&gt;;
+}
+
+function renderAdminCenter() {
+if (state.role !== 'Admin' || !state.adminPanelOpen) return '';
+const sec = state.adminSection || 'brand';
+const { monthlyFee, annualFee, startYear, collected, balance } = computeFinance();
+const sortedMembers = getSortedMembers(state.members);
+const groupedMembers = groupMembersByYear(state.members);
+const oba = state.obaAccount || DEFAULT_STATE.obaAccount;
+const extras = sanitizeExtraAdmins(state.extraAdmins);
+
+const tabs = [
+{ id: 'brand', label: t('admBrand') },
+{ id: 'santha', label: t('admSantha') },
+{ id: 'members', label: t('admMembers') },
+{ id: 'content', label: t('admContent') },
+{ id: 'sync', label: t('admSync') },
+{ id: 'hosting', label: t('admHosting') },
+ ];
+
+let bodyHtml = '';
+
+if (sec === 'brand') {
+bodyHtml = ${renderBearerManagerCard()}
+
+<form style="display:flex;flex-direction:column;gap:9px;" onsubmit="window.appActions.saveBranding(event)">
+<div class="notice-card" style="background:#eef8f2;border-color:rgba(10,92,63,0.3);display:flex;flex-direction:column;gap:8px;">
+<div style="font-size:12px;font-weight:800;color:var(--jamia-deep);">👥 ${escapeAttr(t('extraAdminsHeading'))}&lt;/div&gt; &lt;div style="font-size:11px;color:var(--text-muted);"&gt;${escapeAttr(t('extraAdminsSub'))}</div>
+<div class="g2">
+<div>
+<label class="lbl" for="adm-extra-1-name">${escapeAttr(t('extraAdmin1Name'))}&lt;/label&gt; &lt;input id="adm-extra-1-name" class="inp" style="background:#fff;" type="text" value="${escapeAttr(extras[0].name)}" placeholder="Admin 2 Name" />
+</div>
+<div>
+<label class="lbl" for="adm-extra-1-pin">${escapeAttr(t('extraAdmin1Pin'))}&lt;/label&gt; &lt;input id="adm-extra-1-pin" class="inp" style="background:#fff;" type="password" inputmode="numeric" value="${escapeAttr(extras[0].pin)}" placeholder="4+ digits" />
+</div>
+</div>
+<div class="g2">
+<div>
+<label class="lbl" for="adm-extra-2-name">${escapeAttr(t('extraAdmin2Name'))}&lt;/label&gt; &lt;input id="adm-extra-2-name" class="inp" style="background:#fff;" type="text" value="${escapeAttr(extras[1].name)}" placeholder="Admin 3 Name" />
+</div>
+<div>
+<label class="lbl" for="adm-extra-2-pin">${escapeAttr(t('extraAdmin2Pin'))}&lt;/label&gt; &lt;input id="adm-extra-2-pin" class="inp" style="background:#fff;" type="password" inputmode="numeric" value="${escapeAttr(extras[1].pin)}" placeholder="4+ digits" />
+</div>
+</div>
+</div>
+
+<div class="notice-card" style="background:#fffdf2;border-color:rgba(234,179,8,0.45);display:flex;flex-direction:column;gap:8px;">
+<div style="font-size:12px;font-weight:800;color:var(--jamia-deep);">🏦 ${escapeAttr(t('obaTitle'))} (Admin Edit)&lt;/div&gt; &lt;div&gt; &lt;label class="lbl" for="oba-acct-no"&gt;${escapeAttr(t('obaAcctNoLabel'))} *</label>
+<input id="oba-acct-no" class="inp" style="background:#fff;font-weight:800;letter-spacing:0.4px;" type="text" value="${escapeAttr(oba.accountNumber || '')}" placeholder="001-0123456-001" /&gt; &lt;/div&gt; &lt;div class="g2"&gt; &lt;div&gt; &lt;label class="lbl" for="oba-holder-ta"&gt;Account Holder (TA)&lt;/label&gt; &lt;input id="oba-holder-ta" class="inp" style="background:#fff;" type="text" value="${escapeAttr(applyTextRules(oba.accountHolderTa || ''))}" />
+</div>
+<div>
+<label class="lbl" for="oba-holder-en">Account Holder (EN)</label>
+<input id="oba-holder-en" class="inp" style="background:#fff;" type="text" value="${escapeAttr(applyTextRules(oba.accountHolderEn || ''))}" /&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class="g2"&gt; &lt;div&gt; &lt;label class="lbl" for="oba-bank-ta"&gt;Bank Name (TA)&lt;/label&gt; &lt;input id="oba-bank-ta" class="inp" style="background:#fff;" type="text" value="${escapeAttr(applyTextRules(oba.bankNameTa || ''))}" />
+</div>
+<div>
+<label class="lbl" for="oba-bank-en">Bank Name (EN)</label>
+<input id="oba-bank-en" class="inp" style="background:#fff;" type="text" value="${escapeAttr(applyTextRules(oba.bankNameEn || ''))}" /&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class="g2"&gt; &lt;div&gt; &lt;label class="lbl" for="oba-branch-ta"&gt;Branch (TA)&lt;/label&gt; &lt;input id="oba-branch-ta" class="inp" style="background:#fff;" type="text" value="${escapeAttr(applyTextRules(oba.branchTa || ''))}" />
+</div>
+<div>
+<label class="lbl" for="oba-branch-en">Branch (EN)</label>
+<input id="oba-branch-en" class="inp" style="background:#fff;" type="text" value="${escapeAttr(applyTextRules(oba.branchEn || ''))}" /&gt; &lt;/div&gt; &lt;/div&gt; &lt;div&gt; &lt;label class="lbl" for="oba-note-ta"&gt;Payment Note (TA)&lt;/label&gt; &lt;input id="oba-note-ta" class="inp" style="background:#fff;" type="text" value="${escapeAttr(applyTextRules(oba.noteTa || ''))}" />
+</div>
+<div>
+<label class="lbl" for="oba-note-en">Payment Note (EN)</label>
+<input id="oba-note-en" class="inp" style="background:#fff;" type="text" value="`${escapeAttr(applyTextRules(oba.noteEn || ''))}" />
+</div>
+</div>
+
+<div class="notice-card" style="display:flex;flex-direction:column;gap:8px;">
+<div style="font-size:12px;font-weight:800;color:var(--jamia-deep);">Logo & Full-App Banner</div>
+<div class="g2">
+<div style="background:#fff;border:1px solid #d3e2da;border-radius:12px;padding:8px;text-align:center;">
+<div style="width:52px;height:52px;margin:0 auto 5px;">{renderBanner()}</div>
+<input type="file" accept="image/*" style="font-size:10px;width:100%;" onchange="window.appActions.loadImageFile(this, 'b-banner-url')" />
+</div>
+</div>
+<div>
+<label class="lbl" for="b-logo-url">Logo URL</label>
+<input id="b-logo-url" class="inp" type="text" value="{escapeAttr(state.branding.bannerUrl || '')}" placeholder="Leave blank for default Rawlathul Al Jamiee banner" />
+</div>
+<button type="button" class="btn" style="padding:7px;border-radius:10px;background:var(--jamia-gold-light);color:#654705;font-size:11px;font-weight:800;" onclick="window.appActions.resetMediaDefaults()">Reset Logo & Banner to Default</button>
+</div>
+
+<div>
+<label class="lbl" for="b-org-ta">Association Name (Tamil)</label>
+<input id="b-org-ta" class="inp" type="text" value="{escapeAttr(applyTextRules(state.branding.orgNameEn || ''))}" />
+</div>
+<div>
+<label class="lbl" for="b-org-ar">الاسم (عربي)</label>
+<input id="b-org-ar" class="inp" type="text" value="{escapeAttr(applyTextRules(state.branding.orgSubTa || ''))}" />
+</div>
+<div>
+<label class="lbl" for="b-sub-en">Subtitle (English)</label>
+<input id="b-sub-en" class="inp" type="text" value="{escapeAttr(state.branding.estb || '')}" />
+</div>
+<div>
+<label class="lbl" for="b-phone">Call P.P.A</label>
+<input id="b-phone" class="inp" type="text" value="{escapeAttr(state.adminPin || DEFAULT_PIN)}" />
+</div>
+</div>
+<div>
+<label class="lbl" for="b-wa-link">WhatsApp Group Link</label>
+<input id="b-wa-link" class="inp" type="url" value="$`{escapeAttr(state.branding.whatsappGroupLink || '')}" />
+</div>
+
+<div class="toggle-row">
+<span>Public Member Self-Registration</span>
+<input id="f-pub-reg" type="checkbox" ${state.features.allowPublicRegistration ? 'checked' : ''} /&gt; &lt;/div&gt; &lt;div class="toggle-row"&gt; &lt;span&gt;Enable Gallery Section&lt;/span&gt; &lt;input id="f-gallery" type="checkbox" ${state.features.showGallery ? 'checked' : ''} />
+</div>
+<div class="toggle-row">
+<span>Show Welfare Fund Card</span>
+<input id="f-welfare" type="checkbox" `${state.features.showWelfareFund ? 'checked' : ''} />
+</div>
+
+<button type="submit" class="btn btn-primary-gold" style="background:var(--jamia-dark);color:#fff;box-shadow:none;">Save O.B.A, Admins & Branding ✓</button>
+</form>
+`;
+} else if (sec === 'santha') {
+const selId = state.santhaConfig.selectedSanthaMemberId || (sortedMembers[0] && sortedMembers[0].id);
+const activeMember = sortedMembers.find((m) => m.id === selId) || sortedMembers[0];
+const activePaid = Array.isArray(activeMember && activeMember.paidMonths) ? activeMember.paidMonths : [];
+const activePaidAmt = activePaid.length * monthlyFee;
+const activeBalAmt = Math.max(0, annualFee - activePaidAmt);
+
+bodyHtml = &lt;form class="notice-card" style="display:flex;flex-direction:column;gap:8px;" onsubmit="window.appActions.saveSanthaConfig(event)"&gt; &lt;div style="font-size:12px;font-weight:800;color:var(--jamia-deep);"&gt;Santha Rates & Welfare Fund&lt;/div&gt; &lt;div class="g2"&gt; &lt;div&gt; &lt;label class="lbl" for="s-m-fee"&gt;${escapeAttr(t('monthlyShort'))} (LKR)</label>
+<input id="s-m-fee" class="inp" type="number" min="1" value="${monthlyFee}" /&gt; &lt;/div&gt; &lt;div&gt; &lt;label class="lbl" for="s-a-fee"&gt;${escapeAttr(t('annualSantha').replace(':',''))} (LKR)</label>
+<input id="s-a-fee" class="inp" type="number" min="1" value="${annualFee}" /&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class="g2"&gt; &lt;div&gt; &lt;label class="lbl" for="s-year"&gt;Santha Year&lt;/label&gt; &lt;input id="s-year" class="inp" type="text" value="${escapeAttr(startYear)}" />
+</div>
+<div>
+<label class="lbl" for="s-welfare">${escapeAttr(t('welfareAid'))} (LKR)&lt;/label&gt; &lt;input id="s-welfare" class="inp" type="number" min="0" value="${Number(state.santhaConfig.welfareAidTotal) || 0}" />
+</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;">
+<span style="color:var(--jamia-deep);">${escapeAttr(t('collected'))}: ${formatLKR(collected)}</span>
+<span style="color:var(--jamia-rose-text);">${escapeAttr(t('balance'))}: ${formatLKR(balance)}</span>
+<button type="submit" class="btn" style="padding:6px 12px;border-radius:10px;background:var(--jamia-dark);color:#fff;font-size:11px;font-weight:800;">Save ✓</button>
+</div>
+</form>
+
+${ activeMember ?
+<div style="background:#fff;border:1px solid #d3e2da;border-radius:16px;padding:11px;display:flex;flex-direction:column;gap:9px;">
+<div>
+<label class="lbl" for="s-member-pick">Select Al Jamiee Member ({groupedMembers
+.map(
+(grp) => &lt;optgroup label="🎓 ${escapeAttr(t('gradYearHeading'))} ${escapeAttr(grp.year)} (Batch ${escapeAttr(grp.year)})">
+${grp.items .map((m) =&gt; { const v = getMemberView(m, state.lang); return<option value="{m.id === activeMember.id ? 'selected' : ''}>[{escapeAttr(v.name)}</option>; }) .join('')} &lt;/optgroup&gt;
+)
+.join('')}
+</select>
+</div>
+
+<div style="font-size:11.5px;color:var(--text-muted);">
+{formatLKR(activePaidAmt)}</strong> / {formatLKR(activeBalAmt)}</strong>
+</div>
+
+<div class="g4">
+latex
+{MONTHS_2027 .map((mo) =&gt; { const key = `
+
+{startYear}-{paid ? 'paid' : ''}" onclick="window.appActions.toggleMonth('{escapeAttr(key)}')">{escapeAttr(mName)} ${escapeAttr(startYear)}&lt;/button>;
+})
+.join('')}
+</div>
+
+<div class="g2">
+<button type="button" class="btn" style="padding:8px;border-radius:11px;background:var(--jamia-soft);color:var(--jamia-deep);font-size:11.5px;font-weight:800;" onclick="window.appActions.setYearStatus('${escapeAttr(activeMember.id)}', true)"&gt;Mark Full Year Paid ✓&lt;/button&gt; &lt;button type="button" class="btn" style="padding:8px;border-radius:11px;background:var(--jamia-rose);color:var(--jamia-rose-text);font-size:11.5px;font-weight:800;" onclick="window.appActions.setYearStatus('${escapeAttr(activeMember.id)}', false)">Reset Year</button>
+</div>
+</div>
+: '' };
+} else if (sec === 'members') {
+bodyHtml = &lt;div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"&gt; &lt;button type="button" class="btn" style="flex:1;padding:10px;border-radius:14px;background:var(--jamia-dark);color:#fff;font-size:12px;font-weight:800;" onclick="window.appActions.openMemberModal(null)"&gt;+${escapeAttr(t('quickNewReg'))}</button>
+<button type="button" class="btn sort-btn" style="padding:10px 12px;border-radius:14px;" onclick="window.appActions.toggleYearSort()">⇅ {groupedMembers
+.map(
+(grp) => ${renderYearGroupHeader(grp.year, grp.items.length)}
+${grp.items .map((m) =&gt; { const v = getMemberView(m, state.lang); return
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #d3e2da;border-radius:15px;padding:10px;">
+<div style="display:flex;align-items:center;gap:9px;min-width:0;">
+{escapeAttr(v.name)}</div>
+<div style="font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🎓 {escapeAttr(v.city)} • {escapeAttr(m.id)}')">✏️</button>
+<button type="button" class="btn" style="padding:6px 9px;border-radius:10px;background:var(--jamia-rose);color:var(--jamia-rose-text);font-size:11px;font-weight:800;" onclick="window.appActions.deleteMember('latex
+{escapeAttr(m.id)}')"&gt;✕&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; `; }) .join('')} ` ) .join('')} `; } else if (sec === 'content') { const ed = state.editingContent; bodyHtml = ` &lt;div class="notice-card" style="background:var(--jamia-gold-light);border-color:rgba(234,179,8,0.35);display:flex;flex-direction:column;gap:7px;"&gt; &lt;div style="font-size:12px;font-weight:800;color:var(--jamia-deep);"&gt;
+
+{ed && ed.type === 'event' ? 'Edit Event' : '+ ' + escapeAttr(t('menuEvents'))}</div>
+<div class="g3">
+<input id="c-ev-ta" class="inp" style="grid-column:span 2;background:#fff;padding:8px;" type="text" value="latex
+{escapeAttr(ed && ed.type === 'event' ? applyTextRules(ed.titleTa) : '')}" placeholder="Title (Tamil)" /&gt; &lt;input id="c-ev-date" class="inp" style="background:#fff;padding:8px;font-size:11px;" type="date" value="
+
+{escapeAttr(ed && ed.type === 'event' ? ed.date : '2026-12-20')}" />
+</div>
+<div class="g2">
+<input id="c-ev-en" class="inp" style="background:#fff;padding:8px;" type="text" value="latex
+{escapeAttr(ed && ed.type === 'event' ? applyTextRules(ed.titleEn) : '')}" placeholder="Title (English)" /&gt; &lt;input id="c-ev-ar" class="inp" style="background:#fff;padding:8px;" type="text" value="
+
+{escapeAttr(ed && ed.type === 'event' ? applyTextRules(ed.titleAr) : '')}" placeholder="العنوان (عربي)" />
+</div>
+<input id="c-ev-desc-ta" class="inp" style="background:#fff;padding:8px;" type="text" value="latex
+{escapeAttr(ed && ed.type === 'event' ? applyTextRules(ed.descTa) : '')}" placeholder="Description (Tamil)" /&gt; &lt;input id="c-ev-desc-en" class="inp" style="background:#fff;padding:8px;" type="text" value="
+
+{escapeAttr(ed && ed.type === 'event' ? applyTextRules(ed.descEn) : '')}" placeholder="Description (English)" />
+<button type="button" class="btn" style="padding:8px;border-radius:11px;background:var(--jamia-dark);color:#fff;font-size:12px;font-weight:700;" onclick="window.appActions.saveContentItem('event')">Save Event ✓</button>
+</div>
+
+<div class="notice-card" style="display:flex;flex-direction:column;gap:7px;">
+<div style="font-size:12px;font-weight:800;color:var(--jamia-deep);">latex
+{ed && ed.type === 'notice' ? 'Edit Notice' : '+ ' + escapeAttr(t('menuNotices'))}&lt;/div&gt; &lt;div class="g3"&gt; &lt;input id="c-an-ta" class="inp" style="grid-column:span 2;background:#fff;padding:8px;" type="text" value="
+
+{escapeAttr(ed && ed.type === 'notice' ? applyTextRules(ed.titleTa) : '')}" placeholder="Notice Title (Tamil)" />
+<input id="c-an-date" class="inp" style="background:#fff;padding:8px;font-size:11px;" type="date" value="latex
+{escapeAttr(ed && ed.type === 'notice' ? ed.date : '2026-11-27')}" /&gt; &lt;/div&gt; &lt;div class="g2"&gt; &lt;input id="c-an-en" class="inp" style="background:#fff;padding:8px;" type="text" value="
+
+{escapeAttr(ed && ed.type === 'notice' ? applyTextRules(ed.titleEn) : '')}" placeholder="Title (English)" />
+<input id="c-an-ar" class="inp" style="background:#fff;padding:8px;" type="text" value="latex
+{escapeAttr(ed && ed.type === 'notice' ? applyTextRules(ed.titleAr) : '')}" placeholder="العنوان (عربي)" /&gt; &lt;/div&gt; &lt;input id="c-an-desc-ta" class="inp" style="background:#fff;padding:8px;" type="text" value="
+
+{escapeAttr(ed && ed.type === 'notice' ? applyTextRules(ed.descTa) : '')}" placeholder="Details (Tamil)" />
+<input id="c-an-desc-en" class="inp" style="background:#fff;padding:8px;" type="text" value="$`{escapeAttr(ed && ed.type === 'notice' ? applyTextRules(ed.descEn) : '')}" placeholder="Details (English)" />
+<button type="button" class="btn" style="padding:8px;border-radius:11px;background:var(--jamia-dark);color:#fff;font-size:12px;font-weight:700;" onclick="window.appActions.saveContentItem('notice')">Save Notice ✓</button>
+</div>
+
+<div class="notice-card" style="display:flex;flex-direction:column;gap:7px;">
+<div style="font-size:12px;font-weight:800;color:var(--jamia-deep);">${ed && ed.type === 'gallery' ? 'Edit Gallery Photo' : '+ ' + escapeAttr(t('menuGallery'))}&lt;/div&gt; &lt;div class="g3"&gt; &lt;input id="c-gal-ta" class="inp" style="grid-column:span 2;background:#fff;padding:8px;" type="text" value="${escapeAttr(ed && ed.type === 'gallery' ? applyTextRules(ed.titleTa) : '')}" placeholder="Caption (Tamil)" />
+<input id="c-gal-date" class="inp" style="background:#fff;padding:8px;font-size:11px;" type="date" value="${escapeAttr(ed && ed.type === 'gallery' ? ed.date : '2026-11-28')}" /&gt; &lt;/div&gt; &lt;div class="g2"&gt; &lt;input id="c-gal-en" class="inp" style="background:#fff;padding:8px;" type="text" value="${escapeAttr(ed && ed.type === 'gallery' ? applyTextRules(ed.titleEn) : '')}" placeholder="Caption (English)" />
+<input id="c-gal-ar" class="inp" style="background:#fff;padding:8px;" type="text" value="${escapeAttr(ed && ed.type === 'gallery' ? applyTextRules(ed.titleAr) : '')}" placeholder="الوصف (عربي)" /&gt; &lt;/div&gt; &lt;div class="g2"&gt; &lt;input id="c-gal-url" class="inp" style="background:#fff;padding:8px;" type="text" value="${escapeAttr(ed && ed.type === 'gallery' ? ed.url : '')}" placeholder="Image URL" />
+<input type="file" accept="image/*" style="font-size:11px;" onchange="window.appActions.loadImageFile(this, 'c-gal-url')" />
+</div>
+<button type="button" class="btn" style="padding:8px;border-radius:11px;background:var(--jamia-dark);color:#fff;font-size:12px;font-weight:700;" onclick="window.appActions.saveContentItem('gallery')">Save Photo ✓</button>
+</div>
+
+${state.events .map( (ev) =&gt;<div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #d3e2da;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700;"><span>📅 {escapeAttr(ev.id)}')">✏️</button><button type="button" class="btn" style="background:none;color:var(--jamia-rose-text);font-weight:800;" onclick="window.appActions.deleteContentItem('events','latex
+{escapeAttr(ev.id)}')"&gt;✕&lt;/button&gt;&lt;/div&gt;&lt;/div>` ) .join('')} 
+
+{state.announcements
+.map(
+(an) => <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #d3e2da;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700;"&gt;&lt;span&gt;📢 ${escapeAttr(applyTextRules(an.titleTa))}</span><div style="display:flex;gap:6px;"><button type="button" class="btn" style="background:none;color:var(--jamia-deep);font-weight:800;" onclick="window.appActions.editContentItem('notice','${escapeAttr(an.id)}')"&gt;✏️&lt;/button&gt;&lt;button type="button" class="btn" style="background:none;color:var(--jamia-rose-text);font-weight:800;" onclick="window.appActions.deleteContentItem('announcements','${escapeAttr(an.id)}')">✕</button></div></div>) .join('')}${state.gallery
+.map(
+(g) => <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #d3e2da;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700;"&gt;&lt;span&gt;🖼️ ${escapeAttr(applyTextRules(g.titleTa))}</span><div style="display:flex;gap:6px;"><button type="button" class="btn" style="background:none;color:var(--jamia-deep);font-weight:800;" onclick="window.appActions.editContentItem('gallery','${escapeAttr(g.id)}')"&gt;✏️&lt;/button&gt;&lt;button type="button" class="btn" style="background:none;color:var(--jamia-rose-text);font-weight:800;" onclick="window.appActions.deleteContentItem('gallery','${escapeAttr(g.id)}')">✕</button></div></div>) .join('')};
+} else if (sec === 'sync') {
+bodyHtml = &lt;div class="notice-card" style="display:flex;flex-direction:column;gap:8px;"&gt; &lt;div style="display:flex;align-items:center;justify-content:space-between;"&gt; &lt;span style="font-size:12px;font-weight:800;color:var(--jamia-deep);"&gt;Backup, CSV & Google Sheets TSV&lt;/span&gt; &lt;span class="pill-tag"&gt;${escapeAttr(state.syncConfig.cloudStatus || 'Smart Sync')}</span>
+</div>
+<div class="g2">
+<button type="button" class="btn" style="padding:9px 6px;border-radius:11px;background:var(--jamia-dark);color:#fff;font-size:11px;font-weight:700;" onclick="window.appActions.exportJson()">⬇️ JSON Backup</button>
+<label class="btn" style="padding:9px 6px;border-radius:11px;background:var(--jamia-soft);color:var(--jamia-deep);font-size:11px;font-weight:700;text-align:center;">
+⬆️ Restore JSON
+<input type="file" accept="application/json" style="display:none;" onchange="window.appActions.importJson(this)" />
+</label>
+<button type="button" class="btn" style="padding:9px 6px;border-radius:11px;background:#109662;color:#fff;font-size:11px;font-weight:700;" onclick="window.appActions.exportCsv()">📊 CSV Export</button>
+<button type="button" class="btn" style="padding:9px 6px;border-radius:11px;background:var(--jamia-gold-light);color:#654705;font-size:11px;font-weight:800;" onclick="window.appActions.copySheetsTsv()">📋 Copy Sheets TSV</button>
+</div>
+</div>
+
+<form style="background:#fff;border:1px solid #d3e2da;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;" onsubmit="window.appActions.saveSyncSettings(event)">
+<div style="font-size:12px;font-weight:800;color:var(--jamia-deep);">Google Sheets & Supabase Cloud Sync</div>
+<div>
+<label class="lbl" for="sy-gsheet">Google Sheets Web App Webhook URL</label>
+<input id="sy-gsheet" class="inp" type="url" value="{escapeAttr(state.syncConfig.supabaseUrl || '')}" placeholder="https://xyz.supabase.co" />
+</div>
+<div class="g2">
+<div>
+<label class="lbl" for="sy-sb-key">Supabase Anon Key</label>
+<input id="sy-sb-key" class="inp" type="password" value="{escapeAttr(state.syncConfig.supabaseTable || 'ppa_app_state')}" />
+</div>
+</div>
+<button type="submit" class="btn" style="padding:9px;border-radius:12px;background:var(--jamia-dark);color:#fff;font-size:12px;font-weight:700;">Save Cloud Config ✓</button>
+</form>
+
+<div class="g3">
+<button type="button" class="btn" style="padding:9px 6px;border-radius:12px;background:var(--jamia-soft);color:var(--jamia-deep);font-size:11px;font-weight:800;" onclick="window.appActions.pushSheets()">Sheets Push</button>
+<button type="button" class="btn" style="padding:9px 6px;border-radius:12px;background:var(--jamia-gold);color:#0d1c14;font-size:11px;font-weight:800;" onclick="window.appActions.pushToSupabase(false)">SB Push</button>
+<button type="button" class="btn" style="padding:9px 6px;border-radius:12px;background:var(--jamia-soft);color:var(--jamia-deep);font-size:11px;font-weight:800;" onclick="window.appActions.pullFromSupabase()">SB Pull</button>
+</div>
+
+<div style="background:var(--jamia-rose);border:1px solid #fecdd3;border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+<span style="font-size:11px;font-weight:800;color:var(--jamia-rose-text);">Reset All Data to Default</span>
+<button type="button" class="btn" style="padding:6px 11px;border-radius:10px;background:var(--jamia-rose-text);color:#fff;font-size:11px;font-weight:800;" onclick="window.appActions.resetFactory()">Reset</button>
+</div>
+; } else if (sec === 'hosting') { bodyHtml =
+<div class="step-card">
+<div style="font-size:12.5px;font-weight:800;color:var(--jamia-deep);margin-bottom:4px;">1. Android App (PWA) & Free APK Builder</div>
+<div>This app includes built-in PWA Manifest & Offline Service Worker. Open your GitHub Pages link in Android Chrome and tap <strong>Install App</strong>, or enter the link at <strong>pwabuilder.com</strong> to generate a free <strong>.apk</strong> file for WhatsApp sharing.</div>
+</div>
+
+<form class="step-card" style="background:#fff;display:flex;flex-direction:column;gap:8px;" onsubmit="window.appActions.saveFirebaseConfig(event)">
+<div style="font-size:12.5px;font-weight:800;color:var(--jamia-deep);">2. Smart Bandwidth-Saving Firebase Sync</div>
+<div style="font-size:11px;color:var(--text-muted);">Syncs on app start, data save, or manual Sync button (prevents free-tier limit exhaustion).</div>
+<div>
+<label class="lbl" for="fb-db-url">Firebase Realtime Database URL</label>
+<input id="fb-db-url" class="inp" type="url" value="{escapeAttr(DEFAULT_FIREBASE_DB_URL)}" />
+</div>
+<div>
+<label class="lbl" for="fb-path">Database Node Path</label>
+<input id="fb-path" class="inp" type="text" value="${escapeAttr(state.syncConfig.firebasePath || DEFAULT_FIREBASE_PATH)}" /&gt; &lt;/div&gt; &lt;button type="submit" class="btn" style="padding:8px;border-radius:11px;background:var(--jamia-dark);color:#fff;font-size:11.5px;font-weight:800;"&gt;Save Firebase Config ✓&lt;/button&gt; &lt;div class="g2"&gt; &lt;button type="button" class="btn" style="padding:8px;border-radius:11px;background:var(--jamia-gold);color:#0d1c14;font-size:11.5px;font-weight:800;" onclick="window.appActions.pushToFirebase()"&gt;Firebase Push&lt;/button&gt; &lt;button type="button" class="btn" style="padding:8px;border-radius:11px;background:var(--jamia-soft);color:var(--jamia-deep);font-size:11.5px;font-weight:800;" onclick="window.appActions.pullFromFirebase(false)"&gt;Firebase Pull&lt;/button&gt; &lt;/div&gt; &lt;/form&gt;;
+}
+
+return &lt;div id="admin-modal" class="overlay" onclick="if(event.target.id==='admin-modal') window.appActions.closeAdminPanel()"&gt; &lt;div class="modal-box"&gt; &lt;div class="modal-header"&gt; &lt;div&gt; &lt;div style="font-size:14px;font-weight:800;"&gt;${escapeAttr(t('adminPanelTitle'))}</div>
+<div style="font-size:10.5px;color:rgba(255,255,255,0.84);">latex
+{escapeAttr(t('adminPanelSub'))}&lt;/div&gt; &lt;/div&gt; &lt;div style="display:flex;align-items:center;gap:6px;"&gt; &lt;button type="button" class="btn" style="padding:5px 9px;border-radius:9px;background:var(--jamia-gold);color:#0d1c14;font-size:10.5px;font-weight:800;" onclick="window.appActions.switchToViewer()"&gt;
+
+{escapeAttr(t('switchViewer'))}</button>
+<button type="button" class="btn" style="width:28px;height:28px;border-radius:999px;background:rgba(0,0,0,0.25);color:#fff;font-size:12px;font-weight:800;" onclick="window.appActions.closeAdminPanel()">✕</button>
+</div>
+</div>
+
+<div class="admin-tab-strip no-scrollbar">
+latex
+{tabs .map( (tb) =&gt; `<button type="button" class="btn admin-tab 
+
+{sec === tb.id ? 'active' : ''}" onclick="window.appActions.setAdminSection('{escapeAttr(tb.label)}</button>`
+)
+.join('')}
+</div>
+
+<div class="modal-body">${bodyHtml}&lt;/div&gt; &lt;/div&gt; &lt;/div&gt;;
+}
+
+function renderInstallModal() {
+if (!state.installModalOpen) return '';
+const currentUrl = (typeof window !== 'undefined' && window.location && window.location.href) || 'https://nasmyh.github.io/Rawlathul-jamiah-OBA/';
+return &lt;div id="install-modal" class="overlay" onclick="if(event.target.id==='install-modal') window.appActions.closeInstallModal()"&gt; &lt;div class="modal-box" style="max-width:410px;"&gt; &lt;div class="modal-header"&gt; &lt;div style="font-size:13.5px;font-weight:800;"&gt;${escapeAttr(t('installTitle'))}</div>
+<button type="button" class="btn" style="width:28px;height:28px;border-radius:999px;background:rgba(0,0,0,0.25);color:#fff;font-size:12px;font-weight:800;" onclick="window.appActions.closeInstallModal()">✕</button>
+</div>
+<div class="modal-body">
+{escapeAttr(currentUrl)}</span>
+</div>
+<div class="g2">
+<button type="button" class="btn" style="padding:10px;border-radius:12px;background:var(--jamia-dark);color:#fff;font-size:12px;font-weight:700;" onclick="window.appActions.copyAppLink()">📋 latex
+{escapeAttr(t('copyLink'))}&lt;/button&gt; &lt;button type="button" class="btn" style="padding:10px;border-radius:12px;background:#25d366;color:#0b1e14;font-size:12px;font-weight:800;" onclick="window.appActions.shareWhatsApp()"&gt;💬 
+
+{escapeAttr(t('shareWa'))}</button>
+</div>
+</div>
+</div>
+</div>
+`;
+}
+
+window.appActions = {
+setLang(lang) {
+state.lang = lang;
+persistState(false);
+render();
+},
+triggerInstall() {
+if (deferredInstallPrompt) {
+window.appActions.installPromptNow();
+return;
+}
+state.installModalOpen = true;
+render();
+},
+installPromptNow() {
+if (!deferredInstallPrompt) {
+state.installModalOpen = true;
+render();
+return;
+}
+deferredInstallPrompt.prompt();
+deferredInstallPrompt.userChoice
+.then(() => {
+deferredInstallPrompt = null;
+state.installModalOpen = false;
+render();
+})
+.catch(() => {
+state.installModalOpen = true;
+render();
+});
+},
+copyText(text, successMsg) {
+if (!text) return;
+try {
+if (typeof document !== 'undefined' && document.body) {
+const ta = document.createElement('textarea');
+ta.value = text;
+document.body.appendChild(ta);
+ta.select();
+document.execCommand('copy');
+document.body.removeChild(ta);
+}
+} catch (_e) {}
+showToast(successMsg || (state.lang === 'en' ? 'Copied ✓' : 'நகலெடுக்கப்பட்டது ✓'));
+},
+openStructureModal() {
+state.structureModalOpen = true;
+render();
+},
+closeStructureModal() {
+state.structureModalOpen = false;
+render();
+},
+jumpToBearerManager() {
+state.activeTab = 'home';
+state.menuSubPanel = null;
+if (state.role !== 'Admin') {
+window.appActions.openAdminGate('brand');
+return;
+}
+state.adminSection = 'brand';
+state.adminPanelOpen = true;
+render();
+setTimeout(() => {
+const box = document.getElementById('oba-bearer-manager');
+if (box && typeof box.scrollIntoView === 'function') {
+box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+}, 80);
+},
+setBearerGroup(groupKey) {
+state.selectedBearerGroup = groupKey || 'executive';
+state.editingBearerId = null;
+render();
+},
+saveBearerItem() {
+if (state.role !== 'Admin') {
+window.appActions.openAdminGate('brand');
+return;
+}
+const groupSelect = document.getElementById('bearer-group-select');
+const nameInput = document.getElementById('bearer-name-input');
+const roleInput = document.getElementById('bearer-role-input');
+
+const groupKey = (groupSelect && groupSelect.value) || state.selectedBearerGroup || 'executive';
+const memberName = applyTextRules(((nameInput && nameInput.value) || '').trim());
+const roleTitle = applyTextRules(((roleInput && roleInput.value) || '').trim());
+
+if (!memberName && !roleTitle) {
+showToast('பதவி / பெயர் அல்லது உறுப்பினர் பெயரை உள்ளிடவும்.');
+return;
+}
+
+const cleanStruct = sanitizeRawlaStructure(state.rawlaStructure);
+if (!Array.isArray(cleanStruct.groupMembers[groupKey])) {
+cleanStruct.groupMembers[groupKey] = [];
+}
+
+if (state.editingBearerId) {
+cleanStruct.groupMembers[groupKey] = cleanStruct.groupMembers[groupKey].map((item) =>
+item.id === state.editingBearerId
+? { ...item, name: memberName, role: roleTitle }
+: item
+);
+showToast('பதவி தாங்குனர் புதுப்பிக்கப்பட்டது ✓');
+} else {
+cleanStruct.groupMembers[groupKey].push({
+id: bearer_${Date.now()}_${Math.floor(Math.random() * 1000)},
+name: memberName,
+role: roleTitle,
+});
+showToast('பதவி தாங்குனர் சேர்க்கப்பட்டது ✓');
+}
+
+state.selectedBearerGroup = groupKey;
+state.editingBearerId = null;
+state.rawlaStructure = saveRawlaStructureToStorage(cleanStruct);
+persistState(true);
+render();
+},
+editBearerItem(itemId) {
+if (state.role !== 'Admin') {
+window.appActions.openAdminGate('brand');
+return;
+}
+const groupKey = state.selectedBearerGroup || 'executive';
+const s = sanitizeRawlaStructure(state.rawlaStructure);
+const list = s.groupMembers[groupKey] || [];
+if (!list.some((x) => x.id === itemId)) return;
+state.editingBearerId = itemId;
+render();
+},
+cancelBearerEdit() {
+state.editingBearerId = null;
+render();
+},
+deleteBearerItem(itemId) {
+if (state.role !== 'Admin') {
+window.appActions.openAdminGate('brand');
+return;
+}
+const groupKey = state.selectedBearerGroup || 'executive';
+const cleanStruct = sanitizeRawlaStructure(state.rawlaStructure);
+cleanStruct.groupMembers[groupKey] = (cleanStruct.groupMembers[groupKey] || []).filter((x) => x.id !== itemId);
+if (state.editingBearerId === itemId) {
+state.editingBearerId = null;
+}
+state.rawlaStructure = saveRawlaStructureToStorage(cleanStruct);
+persistState(true);
+render();
+showToast('நீக்கப்பட்டது ✓');
+},
+setYearFilter(year) {
+state.selectedYearFilter = year || 'ALL';
+render();
+},
+toggleYearSort() {
+state.yearSortOrder = state.yearSortOrder === 'desc' ? 'asc' : 'desc';
+persistState(false);
+render();
+},
+submitLogin(e) {
+if (e && typeof e.preventDefault === 'function') e.preventDefault();
+const nameEl = document.getElementById('in-name');
+const phoneEl = document.getElementById('in-phone');
+const name = (nameEl && nameEl.value ? nameEl.value : '').trim();
+const phone = (phoneEl && phoneEl.value ? phoneEl.value : '').trim();
+if (!name || !phone) {
+showToast(state.lang === 'en' ? 'Enter name and phone number.' : 'பெயர் மற்றும் தொலைபேசி எண்ணை உள்ளிடவும்.');
+return;
+}
+state.currentUser = { name: ensureTamilAlJamiee(name), phone };
+state.isAuthenticated = true;
+state.activeTab = 'home';
+state.menuSubPanel = null;
+persistState(false);
+render();
+showToast('✓');
+},
+demoLogin(role) {
+state.currentUser = { name: '', phone: '' };
+state.isAuthenticated = true;
+state.activeTab = 'home';
+state.menuSubPanel = null;
+state.role = role === 'Admin' ? 'Admin' : 'Viewer';
+state.activeAdminLabel = 'Admin';
+state.adminPanelOpen = false;
+persistState(false);
+render();
+},
+logout() {
+state.isAuthenticated = false;
+state.adminPanelOpen = false;
+state.structureModalOpen = false;
+state.selectedMemberId = null;
+state.menuSubPanel = null;
+persistState(false);
+render();
+},
+copyAppLink() {
+const url = (typeof window !== 'undefined' && window.location && window.location.href) || 'https://nasmyh.github.io/Rawlathul-jamiah-OBA/';
+window.appActions.copyText(url, state.lang === 'en' ? 'Link copied ✓' : 'லிங்க் நகலெடுக்கப்பட்டது ✓');
+},
+shareWhatsApp() {
+const link = state.branding.whatsappGroupLink || ((typeof window !== 'undefined' && window.location && window.location.href) || '');
+const title = applyTextRules(state.lang === 'en' ? state.branding.orgNameEn : state.lang === 'ar' ? state.branding.orgNameAr : state.branding.orgNameTa);
+try {
+window.open(https://wa.me/?text=${encodeURIComponent(``${title} — ${link})}`, '_blank', 'noopener,noreferrer');
+} catch (_e) {}
+},
+setTab(tab) {
+state.activeTab = tab;
+state.menuSubPanel = null;
+persistState(false);
+render();
+},
+setMenuSub(panel) {
+state.activeTab = 'menu';
+state.menuSubPanel = panel;
+render();
+},
+openInstallModal() {
+state.installModalOpen = true;
+render();
+},
+closeInstallModal() {
+state.installModalOpen = false;
+render();
+},
+openMemberModal(id) {
+state.editingMemberId = id || null;
+state.registerModalOpen = true;
+render();
+},
+closeMemberModal() {
+state.registerModalOpen = false;
+state.editingMemberId = null;
+render();
+},
+openMemberDetail(id) {
+state.selectedMemberId = id;
+render();
+},
+closeMemberDetail() {
+state.selectedMemberId = null;
+render();
+},
+searchMembers(val) {
+state.searchQuery = val || '';
+const feed = document.getElementById('members-feed');
+if (feed) {
+feed.innerHTML = renderMembersCards();
+} else {
+render();
+}
+},
+saveMember(e) {
+if (e && typeof e.preventDefault === 'function') e.preventDefault();
+const fullNameRaw = applyTextRules(((document.getElementById('m-full-name') && document.getElementById('m-full-name').value) || '').trim());
+const photoUrl = ((document.getElementById('m-photo') && document.getElementById('m-photo').value) || '').trim();
+const homeTownRaw = applyTextRules(((document.getElementById('m-home-town') && document.getElementById('m-home-town').value) || '').trim());
+const batchRaw = ((document.getElementById('m-passout-batch') && document.getElementById('m-passout-batch').value) || '').trim();
+const phone = ((document.getElementById('m-phone') && document.getElementById('m-phone').value) || '').trim();
+const whatsapp = ((document.getElementById('m-whatsapp') && document.getElementById('m-whatsapp').value) || '').trim() || phone;
+const profRaw = applyTextRules(((document.getElementById('m-profession') && document.getElementById('m-profession').value) || '').trim());
+const studRaw = applyTextRules(((document.getElementById('m-higher-studies') && document.getElementById('m-higher-studies').value) || '').trim());
+const extraRaw = applyTextRules(((document.getElementById('m-additional-notes') && document.getElementById('m-additional-notes').value) || '').trim());
+
+const gradYear = normalizeGradYear({ gradYear: batchRaw, batch: batchRaw });
+if (!fullNameRaw || !homeTownRaw || !phone) {
+showToast(state.lang === 'en' ? 'Fill required fields.' : 'தேவையான விவரங்களை நிரப்பவும்.');
+return;
+}
+
+const nameEn = ensureEnglishAlJamiee(fullNameRaw);
+const nameTa = autoLocalize(nameEn, 'ta', '', true);
+const nameAr = autoLocalize(nameEn, 'ar', '', true);
+
+const cityEn = homeTownRaw;
+const cityTa = autoLocalize(cityEn, 'ta', '', false);
+const cityAr = autoLocalize(cityEn, 'ar', '', false);
+
+const professionEn = profRaw || 'Al Jamiee';
+const professionTa = autoLocalize(professionEn, 'ta', '', false) || 'அல் ஜாமிஈ';
+const professionAr = autoLocalize(professionEn, 'ar', '', false);
+
+const higherStudiesEn = studRaw;
+const higherStudiesTa = autoLocalize(studRaw, 'ta', '', false);
+const higherStudiesAr = autoLocalize(studRaw, 'ar', '', false);
+
+const extraInfoEn = extraRaw;
+const extraInfoTa = autoLocalize(extraRaw, 'ta', '', false);
+const extraInfoAr = autoLocalize(extraRaw, 'ar', '', false);
+
+if (state.editingMemberId) {
+const idx = state.members.findIndex((m) => m.id === state.editingMemberId);
+if (idx !== -1) {
+state.members[idx] = {
+...state.members[idx],
+nameTa,
+nameEn,
+nameAr,
+gradYear,
+batch: Batch${gradYear}, cityTa, cityEn, cityAr, phone, whatsapp, photoUrl, professionTa, professionEn, professionAr, higherStudiesTa, higherStudiesEn, higherStudiesAr, extraInfoTa, extraInfoEn, extraInfoAr, }; } } else { const newId = 'alim-' + Date.now(); state.members.push({ id: newId, nameTa, nameEn, nameAr, gradYear, batch:Batch ${gradYear},
+cityTa,
+cityEn,
+cityAr,
+phone,
+whatsapp,
+photoUrl,
+professionTa,
+professionEn,
+professionAr,
+higherStudiesTa,
+higherStudiesEn,
+higherStudiesAr,
+extraInfoTa,
+extraInfoEn,
+extraInfoAr,
+paidMonths: [],
+});
+state.santhaConfig.selectedSanthaMemberId = newId;
+}
+
+state.registerModalOpen = false;
+state.editingMemberId = null;
+persistState(true);
+render();
+showToast(state.lang === 'en' ? 'Saved & Synced ✓' : 'சேமிக்கப்பட்டு Sync செய்யப்பட்டது ✓');
+},
+deleteMember(id) {
+if (state.role !== 'Admin') return;
+state.members = state.members.filter((m) => m.id !== id);
+if (state.santhaConfig.selectedSanthaMemberId === id) {
+state.santhaConfig.selectedSanthaMemberId = (state.members[0] && state.members[0].id) || '';
+}
+persistState(true);
+render();
+showToast('Deleted ✓');
+},
+openAdminGate(section) {
+const targetSec = section || state.adminSection || 'brand';
+if (state.role === 'Admin') {
+state.adminSection = targetSec;
+state.adminPanelOpen = true;
+render();
+return;
+}
+state.pendingAdminSection = targetSec;
+state.pinModalOpen = true;
+render();
+},
+closePinModal() {
+state.pinModalOpen = false;
+state.pendingAdminSection = null;
+render();
+},
+checkPin(e) {
+if (e && typeof e.preventDefault === 'function') e.preventDefault();
+const inputEl = document.getElementById('pin-input');
+const entered = (inputEl && inputEl.value ? inputEl.value : '').trim();
+const expectedMain = String(state.adminPin || DEFAULT_PIN).trim();
+const extras = sanitizeExtraAdmins(state.extraAdmins);
+const matchedExtra = extras.find((a) => a.pin && entered === a.pin);
+
+if (entered === expectedMain || matchedExtra) {
+state.role = 'Admin';
+state.activeAdminLabel = matchedExtra && matchedExtra.name ? matchedExtra.name : 'Admin';
+state.adminSection = state.pendingAdminSection || state.adminSection || 'brand';
+state.adminPanelOpen = true;
+state.pinModalOpen = false;
+state.pendingAdminSection = null;
+persistState(false);
+render();
+showToast(🔐${state.activeAdminLabel} Unlocked); } else if (entered === BEARER_ADMIN_PIN) { state.role = 'Admin'; state.activeAdminLabel = 'Admin'; state.adminSection = 'brand'; state.adminPanelOpen = false; state.pinModalOpen = false; state.pendingAdminSection = null; persistState(false); render(); showToast('🔐 Admin Unlocked'); } else { showToast(state.lang === 'en' ? 'Incorrect PIN.' : 'தவறான Admin PIN.'); } }, switchToViewer() { state.role = 'Viewer'; state.activeAdminLabel = 'Admin'; state.adminPanelOpen = false; state.editingContent = null; state.editingBearerId = null; persistState(false); render(); showToast('Viewer Mode'); }, closeAdminPanel() { state.adminPanelOpen = false; state.editingContent = null; render(); }, setAdminSection(sec) { if (state.role !== 'Admin') return; state.adminSection = sec; state.editingContent = null; render(); }, selectSanthaMember(memberId) { if (state.role !== 'Admin') return; state.santhaConfig.selectedSanthaMemberId = memberId; persistState(false); render(); }, toggleMonth(memberId, monthKey) { if (state.role !== 'Admin') { window.appActions.openAdminGate('santha'); return; } const m = state.members.find((x) =&gt; x.id === memberId); if (!m) return; const list = Array.isArray(m.paidMonths) ? [...m.paidMonths] : []; const idx = list.indexOf(monthKey); if (idx &gt;= 0) list.splice(idx, 1); else list.push(monthKey); m.paidMonths = list.sort(); persistState(true); render(); showToast('✓'); }, setYearStatus(memberId, paidAll) { if (state.role !== 'Admin') { window.appActions.openAdminGate('santha'); return; } const m = state.members.find((x) =&gt; x.id === memberId); if (!m) return; const yr = String(state.santhaConfig.startYear || '2027').trim() || '2027'; m.paidMonths = paidAll ? MONTHS_2027.map((mo) =&gt;{mo.idx}`) : [];
+persistState(true);
+render();
+showToast('✓');
+},
+saveSanthaConfig(e) {
+if (e && typeof e.preventDefault === 'function') e.preventDefault();
+if (state.role !== 'Admin') return;
+const mFee = Math.max(1, Number((document.getElementById('s-m-fee') && document.getElementById('s-m-fee').value) || 500) || 500);
+const aFee = Math.max(mFee, Number((document.getElementById('s-a-fee') && document.getElementById('s-a-fee').value) || 6000) || 6000);
+const yr = (((document.getElementById('s-year') && document.getElementById('s-year').value) || '2027').trim()) || '2027';
+const welfare = Math.max(0, Number((document.getElementById('s-welfare') && document.getElementById('s-welfare').value) || 0) || 0);
+state.santhaConfig.monthlyFee = mFee;
+state.santhaConfig.annualFee = aFee;
+state.santhaConfig.startYear = yr;
+state.santhaConfig.welfareAidTotal = welfare;
+persistState(true);
+render();
+showToast('Saved ✓');
+},
+loadImageFile(inputEl, targetInputId) {
+const file = inputEl && inputEl.files && inputEl.files[0];
+if (!file || typeof FileReader === 'undefined') return;
+const reader = new FileReader();
+reader.onload = function () {
+const target = document.getElementById(targetInputId);
+if (target && typeof reader.result === 'string') {
+target.value = reader.result;
+}
+};
+reader.readAsDataURL(file);
+},
+resetMediaDefaults() {
+if (state.role !== 'Admin') return;
+state.branding.logoUrl = '';
+state.branding.bannerUrl = '';
+const logoIn = document.getElementById('b-logo-url');
+const banIn = document.getElementById('b-banner-url');
+if (logoIn) logoIn.value = '';
+if (banIn) banIn.value = '';
+persistState(true);
+render();
+showToast('Default P.P.A Logo & Banner restored ✓');
+},
+saveBranding(e) {
+if (e && typeof e.preventDefault === 'function') e.preventDefault();
+if (state.role !== 'Admin') return;
+
+const ex1Name = applyTextRules(((document.getElementById('adm-extra-1-name') && document.getElementById('adm-extra-1-name').value) || '').trim());
+const ex1Pin = (((document.getElementById('adm-extra-1-pin') && document.getElementById('adm-extra-1-pin').value) || '').trim());
+const ex2Name = applyTextRules(((document.getElementById('adm-extra-2-name') && document.getElementById('adm-extra-2-name').value) || '').trim());
+const ex2Pin = (((document.getElementById('adm-extra-2-pin') && document.getElementById('adm-extra-2-pin').value) || '').trim());
+
+if (ex1Pin && ex1Pin.length < 4) {
+showToast('Admin 2 PIN must be at least 4 digits.');
+return;
+}
+if (ex2Pin && ex2Pin.length < 4) {
+showToast('Admin 3 PIN must be at least 4 digits.');
+return;
+}
+
+state.extraAdmins = sanitizeExtraAdmins([
+{ id: 'extra_admin_1', name: ex1Name, pin: ex1Pin },
+{ id: 'extra_admin_2', name: ex2Name, pin: ex2Pin },
+ ]);
+
+const acctNo = (((document.getElementById('oba-acct-no') && document.getElementById('oba-acct-no').value) || state.obaAccount.accountNumber) || '').trim();
+state.obaAccount = {
+...state.obaAccount,
+accountNumber: acctNo || '001-0123456-001',
+accountHolderTa: applyTextRules((((document.getElementById('oba-holder-ta') && document.getElementById('oba-holder-ta').value) || state.obaAccount.accountHolderTa) || '').trim()),
+accountHolderEn: applyTextRules((((document.getElementById('oba-holder-en') && document.getElementById('oba-holder-en').value) || state.obaAccount.accountHolderEn) || '').trim()),
+bankNameTa: applyTextRules((((document.getElementById('oba-bank-ta') && document.getElementById('oba-bank-ta').value) || state.obaAccount.bankNameTa) || '').trim()),
+bankNameEn: applyTextRules((((document.getElementById('oba-bank-en') && document.getElementById('oba-bank-en').value) || state.obaAccount.bankNameEn) || '').trim()),
+branchTa: applyTextRules((((document.getElementById('oba-branch-ta') && document.getElementById('oba-branch-ta').value) || state.obaAccount.branchTa) || '').trim()),
+branchEn: applyTextRules((((document.getElementById('oba-branch-en') && document.getElementById('oba-branch-en').value) || state.obaAccount.branchEn) || '').trim()),
+noteTa: applyTextRules((((document.getElementById('oba-note-ta') && document.getElementById('oba-note-ta').value) || state.obaAccount.noteTa) || '').trim()),
+noteEn: applyTextRules((((document.getElementById('oba-note-en') && document.getElementById('oba-note-en').value) || state.obaAccount.noteEn) || '').trim()),
+};
+
+const newPin = (((document.getElementById('b-pin') && document.getElementById('b-pin').value) || '').trim());
+if (newPin.length >= 4) state.adminPin = newPin;
+
+state.branding = {
+...state.branding,
+logoUrl: (((document.getElementById('b-logo-url') && document.getElementById('b-logo-url').value) || '')).trim(),
+bannerUrl: (((document.getElementById('b-banner-url') && document.getElementById('b-banner-url').value) || '')).trim(),
+orgNameTa: applyTextRules((((document.getElementById('b-org-ta') && document.getElementById('b-org-ta').value) || state.branding.orgNameTa) || '').trim()),
+orgNameEn: applyTextRules((((document.getElementById('b-org-en') && document.getElementById('b-org-en').value) || state.branding.orgNameEn) || '').trim()),
+orgNameAr: applyTextRules((((document.getElementById('b-org-ar') && document.getElementById('b-org-ar').value) || state.branding.orgNameAr) || '').trim()),
+orgSubTa: applyTextRules((((document.getElementById('b-sub-ta') && document.getElementById('b-sub-ta').value) || state.branding.orgSubTa) || '').trim()),
+orgSubEn: applyTextRules((((document.getElementById('b-sub-en') && document.getElementById('b-sub-en').value) || state.branding.orgSubEn) || '').trim()),
+estb: (((document.getElementById('b-estb') && document.getElementById('b-estb').value) || state.branding.estb) || '').trim(),
+contactPhone: (((document.getElementById('b-phone') && document.getElementById('b-phone').value) || state.branding.contactPhone) || '').trim(),
+whatsappGroupLink: (((document.getElementById('b-wa-link') && document.getElementById('b-wa-link').value) || state.branding.whatsappGroupLink) || '').trim(),
+};
+state.features = {
+allowPublicRegistration: Boolean(document.getElementById('f-pub-reg') && document.getElementById('f-pub-reg').checked),
+showGallery: Boolean(document.getElementById('f-gallery') && document.getElementById('f-gallery').checked),
+showWelfareFund: Boolean(document.getElementById('f-welfare') && document.getElementById('f-welfare').checked),
+};
+persistState(true);
+render();
+showToast('O.B.A, Admins & Branding Saved ✓');
+},
+editContentItem(type, id) {
+if (state.role !== 'Admin') return;
+const list = type === 'event' ? state.events : type === 'notice' ? state.announcements : state.gallery;
+const found = list.find((x) => x.id === id);
+if (!found) return;
+state.editingContent = { ...found, type };
+render();
+},
+saveContentItem(type) {
+if (state.role !== 'Admin') return;
+const ed = state.editingContent && state.editingContent.type === type ? state.editingContent : null;
+if (type === 'event') {
+const titleTa = applyTextRules(((document.getElementById('c-ev-ta') && document.getElementById('c-ev-ta').value) || '').trim());
+const titleEn = applyTextRules(((document.getElementById('c-ev-en') && document.getElementById('c-ev-en').value) || '').trim()) || titleTa;
+const titleAr = applyTextRules(((document.getElementById('c-ev-ar') && document.getElementById('c-ev-ar').value) || '').trim()) || titleTa;
+const date = (((document.getElementById('c-ev-date') && document.getElementById('c-ev-date').value) || '2026-12-20')).trim();
+const descTa = applyTextRules(((document.getElementById('c-ev-desc-ta') && document.getElementById('c-ev-desc-ta').value) || '').trim());
+const descEn = applyTextRules(((document.getElementById('c-ev-desc-en') && document.getElementById('c-ev-desc-en').value) || '').trim()) || descTa;
+if (!titleTa && !titleEn) return;
+const item = { id: ed ? ed.id : 'ev-' + Date.now(), date, titleTa: titleTa || titleEn, titleEn, titleAr, descTa: descTa || descEn, descEn, descAr: descTa || descEn };
+if (ed) state.events = state.events.map((x) => (x.id === ed.id ? item : x));
+else state.events.unshift(item);
+} else if (type === 'notice') {
+const titleTa = applyTextRules(((document.getElementById('c-an-ta') && document.getElementById('c-an-ta').value) || '').trim());
+const titleEn = applyTextRules(((document.getElementById('c-an-en') && document.getElementById('c-an-en').value) || '').trim()) || titleTa;
+const titleAr = applyTextRules(((document.getElementById('c-an-ar') && document.getElementById('c-an-ar').value) || '').trim()) || titleTa;
+const date = (((document.getElementById('c-an-date') && document.getElementById('c-an-date').value) || '2026-11-27')).trim();
+const descTa = applyTextRules(((document.getElementById('c-an-desc-ta') && document.getElementById('c-an-desc-ta').value) || '').trim());
+const descEn = applyTextRules(((document.getElementById('c-an-desc-en') && document.getElementById('c-an-desc-en').value) || '').trim()) || descTa;
+if (!titleTa && !titleEn) return;
+const item = { id: ed ? ed.id : 'an-' + Date.now(), date, titleTa: titleTa || titleEn, titleEn, titleAr, descTa: descTa || descEn, descEn, descAr: descTa || descEn };
+if (ed) state.announcements = state.announcements.map((x) => (x.id === ed.id ? item : x));
+else state.announcements.unshift(item);
+} else if (type === 'gallery') {
+const titleTa = applyTextRules(((document.getElementById('c-gal-ta') && document.getElementById('c-gal-ta').value) || '').trim());
+const titleEn = applyTextRules(((document.getElementById('c-gal-en') && document.getElementById('c-gal-en').value) || '').trim()) || titleTa;
+const titleAr = applyTextRules(((document.getElementById('c-gal-ar') && document.getElementById('c-gal-ar').value) || '').trim()) || titleTa;
+const date = (((document.getElementById('c-gal-date') && document.getElementById('c-gal-date').value) || '2026-11-28')).trim();
+const url = (((document.getElementById('c-gal-url') && document.getElementById('c-gal-url').value) || '')).trim();
+if (!titleTa && !titleEn && !url) return;
+const item = { id: ed ? ed.id : 'gal-' + Date.now(), date, titleTa: titleTa || titleEn || 'Photo', titleEn: titleEn || titleTa || 'Photo', titleAr: titleAr || titleTa || 'صورة', url, kind: 'custom' };
+if (ed) state.gallery = state.gallery.map((x) => (x.id === ed.id ? item : x));
+else state.gallery.unshift(item);
+}
+state.editingContent = null;
+persistState(true);
+render();
+showToast('Saved ✓');
+},
+deleteContentItem(collectionKey, id) {
+if (state.role !== 'Admin') return;
+state[collectionKey] = (state[collectionKey] || []).filter((x) => x.id !== id);
+persistState(true);
+render();
+showToast('Deleted ✓');
+},
+saveSyncSettings(e) {
+if (e && typeof e.preventDefault === 'function') e.preventDefault();
+if (state.role !== 'Admin') return;
+state.syncConfig.googleSheetsUrl = (((document.getElementById('sy-gsheet') && document.getElementById('sy-gsheet').value) || '')).trim();
+state.syncConfig.supabaseUrl = (((document.getElementById('sy-sb-url') && document.getElementById('sy-sb-url').value) || '')).trim();
+state.syncConfig.supabaseKey = (((document.getElementById('sy-sb-key') && document.getElementById('sy-sb-key').value) || '')).trim();
+state.syncConfig.supabaseTable = (((document.getElementById('sy-sb-tbl') && document.getElementById('sy-sb-tbl').value) || 'ppa_app_state')).trim()) || 'ppa_app_state';
+persistState(false);
+render();
+showToast('Cloud Config Saved ✓');
+},
+saveFirebaseConfig(e) {
+if (e && typeof e.preventDefault === 'function') e.preventDefault();
+if (state.role !== 'Admin') return;
+const dbUrl = (((document.getElementById('fb-db-url') && document.getElementById('fb-db-url').value) || '')).trim().replace(//+latex
+/, ''); const nodePath = (((document.getElementById('fb-path') && document.getElementById('fb-path').value) || DEFAULT_FIREBASE_PATH)).trim().replace(/^\/+|\/+
+
+/g, '');
+state.syncConfig.firebaseDbUrl = dbUrl || DEFAULT_FIREBASE_DB_URL;
+state.syncConfig.firebasePath = nodePath || DEFAULT_FIREBASE_PATH;
+persistState(false);
+window.appActions.pushToFirebase();
+},
+pushToFirebase() {
+if (!isDeviceOnline() || typeof fetch !== 'function') {
+markPendingCloudSync(true);
+state.syncConfig.cloudStatus = 'Offline Queue';
+showToast('Offline: Saved locally, will sync when online.');
+render();
+return;
+}
+const dbUrl = ((state.syncConfig && state.syncConfig.firebaseDbUrl) || DEFAULT_FIREBASE_DB_URL).trim().replace(//+latex
+/, ''); const nodePath = ((state.syncConfig && state.syncConfig.firebasePath) || DEFAULT_FIREBASE_PATH).trim().replace(/^\/+|\/+
+
+/g, '');
+if (!dbUrl || !nodePath) {
+showToast('Enter Firebase Database URL first.');
+return;
+}
+const stamp = new Date().toISOString();
+fetch(${dbUrl}/${nodePath}.json?t=${Date.now()}, { method: 'PUT', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ updatedAt: stamp, state: getSharedSnapshot() }), }) .then((res) =&gt; { if (!res.ok) throw new Error('HTTP ' + res.status); markPendingCloudSync(false); state.syncConfig.cloudStatus = 'Smart Sync Live'; state.syncConfig.lastRemoteUpdatedAt = stamp; state.syncConfig.lastCloudSync = new Date().toLocaleTimeString(); persistState(false); render(); showToast('Firebase Synced ✓'); }) .catch(() =&gt; { markPendingCloudSync(true); state.syncConfig.cloudStatus = 'Offline Queue'; showToast('Firebase sync failed or offline.'); render(); }); }, pullFromFirebase(silent) { if (isPullingCloud || isPushingCloud) return; if (!isDeviceOnline() || typeof fetch !== 'function') { if (!silent) showToast('Offline: Showing local saved data.'); return; } const dbUrl = ((state.syncConfig && state.syncConfig.firebaseDbUrl) || DEFAULT_FIREBASE_DB_URL).trim().replace(/\/+$/, '');
+const nodePath = ((state.syncConfig && state.syncConfig.firebasePath) || DEFAULT_FIREBASE_PATH).trim().replace(/^/+|/+$`/g, '');
+if (!dbUrl || !nodePath) return;
+
+if (silent && Date.now() - lastAutoPullTs < MIN_AUTO_PULL_GAP_MS) {
+return;
+}
+lastAutoPullTs = Date.now();
+isPullingCloud = true;
+
+fetch(${dbUrl}/$`{nodePath}.json?t=`${Date.now()}`, { cache: 'no-store' }) .then((res) =&gt; { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); }) .then((data) =&gt; { const remoteState = data && data.state ? data.state : data; if (!remoteState || typeof remoteState !== 'object') { if (!silent) showToast('No data found in Firebase.'); return; } const remoteUpdatedAt = (data && data.updatedAt) || ''; if (silent && remoteUpdatedAt && state.syncConfig.lastRemoteUpdatedAt === remoteUpdatedAt) { state.syncConfig.cloudStatus = 'Smart Sync Live'; return; } if (Array.isArray(remoteState.members)) state.members = remoteState.members; if (Array.isArray(remoteState.events)) state.events = remoteState.events; if (Array.isArray(remoteState.announcements)) state.announcements = remoteState.announcements; if (Array.isArray(remoteState.gallery)) state.gallery = remoteState.gallery; if (remoteState.branding) state.branding = { ...state.branding, ...remoteState.branding }; if (remoteState.obaAccount) state.obaAccount = { ...state.obaAccount, ...remoteState.obaAccount }; if (remoteState.rawlaStructure) { state.rawlaStructure = saveRawlaStructureToStorage(remoteState.rawlaStructure); } if (remoteState.extraAdmins) { state.extraAdmins = sanitizeExtraAdmins(remoteState.extraAdmins); } if (remoteState.features) state.features = { ...state.features, ...remoteState.features }; if (remoteState.santhaConfig) state.santhaConfig = { ...state.santhaConfig, ...remoteState.santhaConfig }; state.syncConfig.lastRemoteUpdatedAt = remoteUpdatedAt || new Date().toISOString(); state.syncConfig.cloudStatus = 'Smart Sync Live'; state.syncConfig.lastCloudSync = new Date().toLocaleTimeString(); markPendingCloudSync(false); persistState(false); render(); if (!silent) showToast('Pulled from Firebase ✓'); }) .catch(() =&gt; { if (!silent) showToast('Firebase pull failed.'); }) .finally(() =&gt; { isPullingCloud = false; }); }, syncNow() { state.isOnline = isDeviceOnline(); state.lastSyncedAt = new Date().toISOString().slice(0, 16).replace('T', ' '); persistState(false); if (!state.isOnline) { render(); showToast('Offline Mode: Local cache active ✓'); return; } if (hasPendingCloudSync()) { window.appActions.pushToFirebase(); } else { lastAutoPullTs = 0; window.appActions.pullFromFirebase(false); } render(); }, pushSheets() { const url = (state.syncConfig.googleSheetsUrl || '').trim(); if (!url || typeof fetch !== 'function') { showToast('Enter Google Sheets Webhook URL first.'); return; } fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ syncedAt: new Date().toISOString(), state: getSharedSnapshot() }), }) .then(() =&gt; { state.syncConfig.lastCloudSync = new Date().toLocaleTimeString(); persistState(false); render(); showToast('Pushed to Google Sheets ✓'); }) .catch(() =&gt; showToast('Sheets push failed.')); }, pushToSupabase(silent) { const baseUrl = (state.syncConfig.supabaseUrl || '').trim().replace(/\/+$`/, ''); const apiKey = (state.syncConfig.supabaseKey || '').trim(); const table = (state.syncConfig.supabaseTable || 'ppa_app_state').trim() || 'ppa_app_state'; if (!baseUrl || !apiKey || typeof fetch !== 'function') { if (!silent) showToast('Enter Supabase URL & Anon Key.'); return; } fetch(${baseUrl}/rest/v1/latex
+{encodeURIComponent(table)}?id=eq.rawlathul_jamia_ppa_v1`, { method: 'PATCH', headers: { apikey: apiKey, Authorization: `Bearer 
+
+{apiKey}, 'Content-Type': 'application/json', Prefer: 'return=minimal', }, body: JSON.stringify({ payload: getSharedSnapshot(), updated_at: new Date().toISOString() }), }) .then((res) =&gt; { if (res.status === 404 || res.status === 400) { return fetch({encodeURIComponent(table)}, { method: 'POST', headers: { apikey: apiKey, Authorization:Bearer latex
+{apiKey}`, 'Content-Type': 'application/json', Prefer: 'return=minimal', }, body: JSON.stringify({ id: 'rawlathul_jamia_ppa_v1', payload: getSharedSnapshot(), updated_at: new Date().toISOString() }), }); } return res; }) .then((res) =&gt; { if (!res || !res.ok) throw new Error('Supabase HTTP error'); state.syncConfig.lastCloudSync = new Date().toLocaleTimeString(); persistState(false); render(); if (!silent) showToast('Pushed to Supabase ✓'); }) .catch(() =&gt; { if (!silent) showToast('Supabase push failed.'); }); }, pullFromSupabase() { const baseUrl = (state.syncConfig.supabaseUrl || '').trim().replace(/\/+
+
+/, '');
+const apiKey = (state.syncConfig.supabaseKey || '').trim();
+const table = (state.syncConfig.supabaseTable || 'ppa_app_state').trim() || 'ppa_app_state';
+if (!baseUrl || !apiKey || typeof fetch !== 'function') {
+showToast('Enter Supabase URL & Anon Key.');
+return;
+}
+fetch(${baseUrl}/rest/v1/${encodeURIComponent(table)}?id=eq.rawlathul_jamia_ppa_v1&select=payload, {
+headers: { apikey: apiKey, Authorization: Bearer ${apiKey}}, }) .then((res) =&gt; res.json()) .then((rows) =&gt; { const remote = rows && rows[0] && rows[0].payload; if (!remote || typeof remote !== 'object') { showToast('No remote state found.'); return; } if (Array.isArray(remote.members)) state.members = remote.members; if (Array.isArray(remote.events)) state.events = remote.events; if (Array.isArray(remote.announcements)) state.announcements = remote.announcements; if (Array.isArray(remote.gallery)) state.gallery = remote.gallery; if (remote.branding) state.branding = { ...state.branding, ...remote.branding }; if (remote.obaAccount) state.obaAccount = { ...state.obaAccount, ...remote.obaAccount }; if (remote.rawlaStructure) { state.rawlaStructure = saveRawlaStructureToStorage(remote.rawlaStructure); } if (remote.extraAdmins) { state.extraAdmins = sanitizeExtraAdmins(remote.extraAdmins); } if (remote.features) state.features = { ...state.features, ...remote.features }; if (remote.santhaConfig) state.santhaConfig = { ...state.santhaConfig, ...remote.santhaConfig }; state.syncConfig.lastCloudSync = new Date().toLocaleTimeString(); persistState(false); render(); showToast('Pulled from Supabase ✓'); }) .catch(() =&gt; showToast('Supabase pull failed.')); }, exportJson() { try { const blob = new Blob([JSON.stringify(getSharedSnapshot(), null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download =rawlathul-al-jamiee-ppa-${new Date().toISOString().slice(0, 10)}.json;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+showToast('JSON Backup Downloaded ✓');
+} catch (_e) {
+showToast('Export failed.');
+}
+},
+importJson(inputEl) {
+const file = inputEl && inputEl.files && inputEl.files[0];
+if (!file || typeof FileReader === 'undefined') return;
+const reader = new FileReader();
+reader.onload = function () {
+try {
+const parsed = JSON.parse(String(reader.result || '{}'));
+const src = parsed && parsed.state ? parsed.state : parsed;
+if (!src || typeof src !== 'object') return;
+if (Array.isArray(src.members)) state.members = src.members;
+if (Array.isArray(src.events)) state.events = src.events;
+if (Array.isArray(src.announcements)) state.announcements = src.announcements;
+if (Array.isArray(src.gallery)) state.gallery = src.gallery;
+if (src.branding) state.branding = { ...state.branding, ...src.branding };
+if (src.obaAccount) state.obaAccount = { ...state.obaAccount, ...src.obaAccount };
+if (src.rawlaStructure) {
+state.rawlaStructure = saveRawlaStructureToStorage(src.rawlaStructure);
+}
+if (src.extraAdmins) {
+state.extraAdmins = sanitizeExtraAdmins(src.extraAdmins);
+}
+if (src.features) state.features = { ...state.features, ...src.features };
+if (src.santhaConfig) state.santhaConfig = { ...state.santhaConfig, ...src.santhaConfig };
+persistState(true);
+render();
+showToast('JSON Restored ✓');
+} catch (_err) {
+showToast('Invalid JSON file.');
+}
+};
+reader.readAsText(file);
+},
+buildDelimitedRows(sep) {
+const { monthlyFee, annualFee } = computeFinance();
+const headers = ['ID', 'Name (Tamil)', 'Name (English)', 'Graduation Year', 'Batch', 'City', 'Phone', 'WhatsApp', 'Profession', 'Higher Studies', 'Paid Months Count', 'Paid LKR', 'Balance LKR'];
+const rows = getSortedMembers(state.members).map((m) => {
+const v = getMemberView(m, 'en');
+const paidCnt = Array.isArray(m.paidMonths) ? m.paidMonths.length : 0;
+const paidAmt = paidCnt * monthlyFee;
+const balAmt = Math.max(0, annualFee - paidAmt);
+return [
+m.id,
+v.nameTa,
+v.nameEn,
+v.gradYear,
+Batch ${v.gradYear}, v.city, m.phone || '', m.whatsapp || '', v.profession, v.higherStudies, paidCnt, paidAmt, balAmt, ].map((cell) =&gt; { const s = String(cell ?? '').replace(/"/g, '""'); return sep === ',' ?"${s}" : s.replace(/\t/g, ' ');
+});
+});
+return [headers.join(sep), ...rows.map((r) => r.join(sep))].join('\n');
+},
+exportCsv() {
+try {
+const csv = window.appActions.buildDelimitedRows(',');
+const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = rawlathul-al-jamiee-members-${new Date().toISOString().slice(0, 10)}.csv`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+showToast('CSV Exported ✓');
+} catch (_e) {
+showToast('CSV export failed.');
+}
+},
+copySheetsTsv() {
+window.appActions.copyText(window.appActions.buildDelimitedRows('\t'), 'Copied for Google Sheets ✓');
+},
+resetFactory() {
+const fresh = cloneDefault();
+fresh.isAuthenticated = true;
+fresh.role = state.role;
+fresh.activeAdminLabel = state.activeAdminLabel;
+fresh.adminPanelOpen = true;
+state = fresh;
+saveRawlaStructureToStorage(state.rawlaStructure);
+persistState(true);
+render();
+showToast('Reset to Default ✓');
+},
+};
+
+function render() {
+applyDocumentProps();
+const shell = document.getElementById('phone-shell');
+if (!shell) return;
+
+if (!state.isAuthenticated) {
+shell.innerHTML = renderLogin() + renderInstallModal();
+return;
+}
+
+let mainContent = '';
+if (state.activeTab === 'members') mainContent = renderMembers();
+else if (state.activeTab === 'dues') mainContent = renderDues();
+else if (state.activeTab === 'menu') mainContent = renderMenu();
+else mainContent = renderHome();
+
+shell.innerHTML =
+renderHeader() +
+<main id="main-scroll-area" class="scroll-area"&gt;${mainContent}</main>` +
+renderBottomBar() +
+renderStructureModal() +
+renderMemberModal() +
+renderDetailModal() +
+renderPinModal() +
+renderAdminCenter() +
+renderInstallModal();
+}
+
+if (typeof window !== 'undefined') {
+window.addEventListener('beforeinstallprompt', function (e) {
+try {
+e.preventDefault();
+} catch (_err) {}
+deferredInstallPrompt = e;
+render();
+});
+
+window.addEventListener('appinstalled', function () {
+deferredInstallPrompt = null;
+state.installModalOpen = false;
+render();
+showToast('App Installed ✓');
+});
+
+window.addEventListener('online', function () {
+state.isOnline = true;
+if (hasPendingCloudSync()) {
+window.appActions.pushToFirebase();
+} else {
+state.syncConfig.cloudStatus = 'Smart Sync Live';
+render();
+}
+});
+
+window.addEventListener('offline', function () {
+state.isOnline = false;
+state.syncConfig.cloudStatus = 'Offline (Cache)';
+render();
+});
+}
+
+setupPwaSupport();
+render();
+if (isDeviceOnline()) {
+setTimeout(() => {
+if (hasPendingCloudSync()) {
+window.appActions.pushToFirebase();
+} else {
+window.appActions.pullFromFirebase(true);
+}
+}, 400);
+}
+})();
+</script>
+</body>
+</html>
