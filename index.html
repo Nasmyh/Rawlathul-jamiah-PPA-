@@ -26,7 +26,8 @@
   --shadow-card: 0 8px 22px -8px rgba(4, 57, 39, 0.18), 0 2px 6px -1px rgba(0, 0, 0, 0.05);
   --shadow-phone: 0 26px 56px -14px rgba(4, 42, 29, 0.44);
   --banner-bg-url: none;
-  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 14px);
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+  --bottom-bar-offset: 0px;
 }
 
 * {
@@ -34,14 +35,20 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
   margin: 0;
   padding: 0;
+  height: 100%;
   min-height: 100dvh;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", "Noto Naskh Arabic", sans-serif;
   color: var(--text-main);
   background-color: #d6ede3;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 html[dir="rtl"] body {
@@ -100,12 +107,13 @@ body.app-wrapper {
   z-index: 1;
   width: 100%;
   max-width: 460px;
-  min-height: 100dvh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: rgba(240, 247, 244, 0.86);
+  background: rgba(240, 247, 244, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
 }
 
 @media (min-width: 640px) {
@@ -142,8 +150,11 @@ body.app-wrapper {
 
 .scroll-area {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 13px 13px calc(104px + var(--safe-bottom));
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding: 13px 13px calc(114px + var(--safe-bottom));
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -175,8 +186,7 @@ body.app-wrapper {
 }
 
 .header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 25;
   background: linear-gradient(135deg, rgba(4, 57, 39, 0.98), rgba(10, 92, 63, 0.97));
   color: #ffffff;
@@ -777,32 +787,36 @@ html[dir="rtl"] .quick-tile {
   border: 1px solid rgba(10, 92, 63, 0.12);
 }
 
-/* Fixed / Sticky Android Safe-Area Bottom Bar */
+/* Always-Locked Fixed Bottom Navigation Bar (Never hides or scrolls away) */
 .bottom-bar {
   position: fixed;
   bottom: 0;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate3d(-50%, var(--bottom-bar-offset), 0);
   width: 100%;
   max-width: 460px;
-  z-index: 45;
+  z-index: 60;
   background: #ffffff;
-  border-top: 1px solid rgba(10, 92, 63, 0.16);
-  box-shadow: 0 -6px 22px rgba(4, 57, 39, 0.12);
-  padding: 8px 6px calc(10px + var(--safe-bottom));
+  border-top: 1.5px solid rgba(10, 92, 63, 0.2);
+  box-shadow: 0 -6px 24px rgba(4, 57, 39, 0.14);
+  padding: 9px 6px calc(11px + var(--safe-bottom));
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 3px;
-  flex-shrink: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  touch-action: manipulation;
 }
 
 @media (min-width: 640px) {
   .bottom-bar {
     position: sticky;
+    bottom: 0;
     left: auto;
     transform: none;
     max-width: none;
-    padding: 8px 8px 10px;
+    padding: 9px 8px 11px;
   }
 }
 
@@ -810,23 +824,31 @@ html[dir="rtl"] .quick-tile {
   padding: 7px 2px;
   border-radius: 15px;
   background: transparent;
-  color: var(--text-muted);
+  color: #263d32;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  font-size: 10.5px;
-  font-weight: 800;
-  line-height: 1.15;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.tab-btn-icon {
+  font-size: 20px;
+  line-height: 1.05;
+  display: block;
+}
+
 .tab-btn.active {
   background: var(--jamia-soft);
-  color: var(--jamia-deep);
+  color: var(--jamia-dark);
+  font-weight: 900;
 }
 
 .overlay {
@@ -834,7 +856,7 @@ html[dir="rtl"] .quick-tile {
   inset: 0;
   background: rgba(3, 24, 16, 0.62);
   backdrop-filter: blur(2px);
-  z-index: 70;
+  z-index: 80;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -916,7 +938,7 @@ html[dir="rtl"] .quick-tile {
 
 .toast {
   position: fixed;
-  bottom: calc(84px + var(--safe-bottom));
+  bottom: calc(92px + var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%) translateY(10px);
   z-index: 95;
@@ -1076,9 +1098,7 @@ html[dir="rtl"] .quick-tile {
       if (typeof localStorage !== 'undefined' && localStorage !== null) {
         localStorage.setItem(key, value);
       }
-    } catch (_e) {
-      /* Fallback remains safe in memoryFallbackStore even if quota is full */
-    }
+    } catch (_e) {}
   }
 
   function getOfflineQueue() {
@@ -1154,6 +1174,28 @@ html[dir="rtl"] .quick-tile {
       const swBlob = new Blob([swCode], { type: 'application/javascript' });
       const swUrl = URL.createObjectURL(swBlob);
       navigator.serviceWorker.register(swUrl).catch(() => {});
+    } catch (_e) {}
+  }
+
+  function syncViewportBottomBarLock() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    try {
+      const vv = window.visualViewport;
+      const shell = document.getElementById('phone-shell');
+      if (vv && window.innerWidth < 640) {
+        const heightDiff = Math.max(0, Math.round(window.innerHeight - (vv.height + vv.offsetTop)));
+        document.documentElement.style.setProperty('--bottom-bar-offset', `${-heightDiff}px`);
+        if (shell) {
+          shell.style.height = `${Math.round(vv.height)}px`;
+        }
+      } else {
+        document.documentElement.style.setProperty('--bottom-bar-offset', '0px');
+        if (shell && window.innerWidth < 640) {
+          shell.style.height = '100dvh';
+        } else if (shell) {
+          shell.style.height = '';
+        }
+      }
     } catch (_e) {}
   }
 
@@ -2891,9 +2933,6 @@ html[dir="rtl"] .quick-tile {
       </header>`;
   }
 
-  /* =========================================================
-     3. HOME TAB (Admin Structure card removed from Home as requested)
-     ========================================================= */
   function renderHome() {
     const { monthlyFee, annualFee, memberCount, collected, balance } = computeFinance();
     const orgTitle = applyTextRules(
@@ -3187,9 +3226,6 @@ html[dir="rtl"] .quick-tile {
       </div>`;
   }
 
-  /* =========================================================
-     4. MENU HUB + DIRECT GALLERY PHOTO UPLOAD
-     ========================================================= */
   function renderMenu() {
     let subHtml = '';
     if (state.menuSubPanel === 'gallery' && state.features.showGallery) {
@@ -3291,7 +3327,7 @@ html[dir="rtl"] .quick-tile {
   }
 
   /* =========================================================
-     5. BOTTOM NAVIGATION BAR (5 TABS: Home -> Admin Structure -> Members -> Santha -> Menu)
+     3. BOTTOM NAVIGATION BAR (Bold Font + Larger Icons + Locked Fixed Position)
      ========================================================= */
   function renderBottomBar() {
     const tabs = [
@@ -3305,7 +3341,7 @@ html[dir="rtl"] .quick-tile {
       <nav class="bottom-bar" aria-label="Primary Navigation">
         ${tabs
           .map(
-            (tb) => `<button type="button" class="btn tab-btn ${state.activeTab === tb.id && !state.menuSubPanel ? 'active' : ''}" onclick="window.appActions.setTab('${tb.id}')"><span style="font-size:16px;line-height:1;">${tb.icon}</span><span>${escapeAttr(tb.label)}</span></button>`
+            (tb) => `<button type="button" class="btn tab-btn ${state.activeTab === tb.id && !state.menuSubPanel ? 'active' : ''}" onclick="window.appActions.setTab('${tb.id}')"><span class="tab-btn-icon">${tb.icon}</span><span>${escapeAttr(tb.label)}</span></button>`
           )
           .join('')}
       </nav>`;
@@ -4445,7 +4481,7 @@ html[dir="rtl"] .quick-tile {
       const extra2Pin = ((document.getElementById('adm-extra-2-pin') && document.getElementById('adm-extra-2-pin').value) || '').trim();
 
       if ((extra1Pin && extra1Pin.length < 4) || (extra2Pin && extra2Pin.length < 4)) {
-        showToast('கூடுதல் Admin PIN குறைந்தது 4 இலக்கங்கள் இருக்க வேண்டும்.');
+        showToast('கூடுதல் Admin PIN குறைந்தது 4 இலக்கங்களில் இருக்க வேண்டும்.');
         return;
       }
 
@@ -4454,42 +4490,52 @@ html[dir="rtl"] .quick-tile {
         { id: 'extra_admin_2', name: extra2Name, pin: extra2Pin },
       ]);
 
-      const obaAcctNo = ((document.getElementById('oba-acct-no') && document.getElementById('oba-acct-no').value) || '').trim();
-      const obaHolderTa = applyTextRules(((document.getElementById('oba-holder-ta') && document.getElementById('oba-holder-ta').value) || '').trim());
-      const obaHolderEn = applyTextRules(((document.getElementById('oba-holder-en') && document.getElementById('oba-holder-en').value) || '').trim());
-      const obaBankTa = applyTextRules(((document.getElementById('oba-bank-ta') && document.getElementById('oba-bank-ta').value) || '').trim());
-      const obaBankEn = applyTextRules(((document.getElementById('oba-bank-en') && document.getElementById('oba-bank-en').value) || '').trim());
-      const obaBranchTa = applyTextRules(((document.getElementById('oba-branch-ta') && document.getElementById('oba-branch-ta').value) || '').trim());
-      const obaBranchEn = applyTextRules(((document.getElementById('oba-branch-en') && document.getElementById('oba-branch-en').value) || '').trim());
-      const obaNoteTa = applyTextRules(((document.getElementById('oba-note-ta') && document.getElementById('oba-note-ta').value) || '').trim());
-      const obaNoteEn = applyTextRules(((document.getElementById('oba-note-en') && document.getElementById('oba-note-en').value) || '').trim());
+      const logoUrl = ((document.getElementById('b-logo-url') && document.getElementById('b-logo-url').value) || '').trim();
+      const bannerUrl = ((document.getElementById('b-banner-url') && document.getElementById('b-banner-url').value) || '').trim();
+      const orgTa = applyTextRules(((document.getElementById('b-org-ta') && document.getElementById('b-org-ta').value) || '').trim());
+      const orgEn = applyTextRules(((document.getElementById('b-org-en') && document.getElementById('b-org-en').value) || '').trim());
+      const orgAr = applyTextRules(((document.getElementById('b-org-ar') && document.getElementById('b-org-ar').value) || '').trim());
+      const subTa = applyTextRules(((document.getElementById('b-sub-ta') && document.getElementById('b-sub-ta').value) || '').trim());
+      const subEn = applyTextRules(((document.getElementById('b-sub-en') && document.getElementById('b-sub-en').value) || '').trim());
+      const estb = (((document.getElementById('b-estb') && document.getElementById('b-estb').value) || '').trim()) || state.branding.estb;
+      const phone = (((document.getElementById('b-phone') && document.getElementById('b-phone').value) || '').trim()) || state.branding.contactPhone;
+      const pin = ((document.getElementById('b-pin') && document.getElementById('b-pin').value) || '').trim();
+      const waLink = ((document.getElementById('b-wa-link') && document.getElementById('b-wa-link').value) || '').trim();
+
+      const acctNo = ((document.getElementById('oba-acct-no') && document.getElementById('oba-acct-no').value) || '').trim();
+      const holderTa = applyTextRules(((document.getElementById('oba-holder-ta') && document.getElementById('oba-holder-ta').value) || '').trim());
+      const holderEn = applyTextRules(((document.getElementById('oba-holder-en') && document.getElementById('oba-holder-en').value) || '').trim());
+      const bankTa = applyTextRules(((document.getElementById('oba-bank-ta') && document.getElementById('oba-bank-ta').value) || '').trim());
+      const bankEn = applyTextRules(((document.getElementById('oba-bank-en') && document.getElementById('oba-bank-en').value) || '').trim());
+      const branchTa = applyTextRules(((document.getElementById('oba-branch-ta') && document.getElementById('oba-branch-ta').value) || '').trim());
+      const branchEn = applyTextRules(((document.getElementById('oba-branch-en') && document.getElementById('oba-branch-en').value) || '').trim());
+      const noteTa = applyTextRules(((document.getElementById('oba-note-ta') && document.getElementById('oba-note-ta').value) || '').trim());
+      const noteEn = applyTextRules(((document.getElementById('oba-note-en') && document.getElementById('oba-note-en').value) || '').trim());
+
+      state.branding.logoUrl = logoUrl;
+      state.branding.bannerUrl = bannerUrl;
+      if (orgTa) state.branding.orgNameTa = orgTa;
+      if (orgEn) state.branding.orgNameEn = orgEn;
+      if (orgAr) state.branding.orgNameAr = orgAr;
+      if (subTa) state.branding.orgSubTa = subTa;
+      if (subEn) state.branding.orgSubEn = subEn;
+      state.branding.estb = estb;
+      state.branding.contactPhone = phone;
+      if (waLink) state.branding.whatsappGroupLink = waLink;
+      if (pin.length >= 4) state.adminPin = pin;
 
       state.obaAccount = {
         ...state.obaAccount,
-        accountNumber: obaAcctNo || state.obaAccount.accountNumber,
-        accountHolderTa: obaHolderTa || state.obaAccount.accountHolderTa,
-        accountHolderEn: obaHolderEn || state.obaAccount.accountHolderEn,
-        bankNameTa: obaBankTa || state.obaAccount.bankNameTa,
-        bankNameEn: obaBankEn || state.obaAccount.bankNameEn,
-        branchTa: obaBranchTa,
-        branchEn: obaBranchEn,
-        noteTa: obaNoteTa,
-        noteEn: obaNoteEn,
+        accountNumber: acctNo || state.obaAccount.accountNumber,
+        accountHolderTa: holderTa || state.obaAccount.accountHolderTa,
+        accountHolderEn: holderEn || state.obaAccount.accountHolderEn,
+        bankNameTa: bankTa || state.obaAccount.bankNameTa,
+        bankNameEn: bankEn || state.obaAccount.bankNameEn,
+        branchTa: branchTa || state.obaAccount.branchTa,
+        branchEn: branchEn || state.obaAccount.branchEn,
+        noteTa: noteTa || state.obaAccount.noteTa,
+        noteEn: noteEn || state.obaAccount.noteEn,
       };
-
-      state.branding.logoUrl = ((document.getElementById('b-logo-url') && document.getElementById('b-logo-url').value) || '').trim();
-      state.branding.bannerUrl = ((document.getElementById('b-banner-url') && document.getElementById('b-banner-url').value) || '').trim();
-      state.branding.orgNameTa = applyTextRules(((document.getElementById('b-org-ta') && document.getElementById('b-org-ta').value) || state.branding.orgNameTa).trim());
-      state.branding.orgNameEn = applyTextRules(((document.getElementById('b-org-en') && document.getElementById('b-org-en').value) || state.branding.orgNameEn).trim());
-      state.branding.orgNameAr = applyTextRules(((document.getElementById('b-org-ar') && document.getElementById('b-org-ar').value) || state.branding.orgNameAr).trim());
-      state.branding.orgSubTa = applyTextRules(((document.getElementById('b-sub-ta') && document.getElementById('b-sub-ta').value) || state.branding.orgSubTa).trim());
-      state.branding.orgSubEn = applyTextRules(((document.getElementById('b-sub-en') && document.getElementById('b-sub-en').value) || state.branding.orgSubEn).trim());
-      state.branding.estb = ((document.getElementById('b-estb') && document.getElementById('b-estb').value) || state.branding.estb).trim();
-      state.branding.contactPhone = ((document.getElementById('b-phone') && document.getElementById('b-phone').value) || state.branding.contactPhone).trim();
-      state.branding.whatsappGroupLink = ((document.getElementById('b-wa-link') && document.getElementById('b-wa-link').value) || state.branding.whatsappGroupLink).trim();
-
-      const newPin = ((document.getElementById('b-pin') && document.getElementById('b-pin').value) || '').trim();
-      if (newPin.length >= 4) state.adminPin = newPin;
 
       state.features.allowPublicRegistration = Boolean(document.getElementById('f-pub-reg') && document.getElementById('f-pub-reg').checked);
       state.features.showGallery = Boolean(document.getElementById('f-gallery') && document.getElementById('f-gallery').checked);
@@ -4497,7 +4543,7 @@ html[dir="rtl"] .quick-tile {
 
       persistState(true);
       render();
-      showToast('O.B.A, Admins & Branding Saved ✓');
+      showToast('O.B.A, Admin & Branding Saved ✓');
     },
     resetMediaDefaults() {
       if (state.role !== 'Admin') return;
@@ -4507,352 +4553,388 @@ html[dir="rtl"] .quick-tile {
       render();
       showToast('Default Logo & Banner Restored ✓');
     },
-    loadImageFile(inputEl, targetInputId) {
-      const file = inputEl && inputEl.files && inputEl.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function () {
-        const resultStr = String(reader.result || '');
-        compressImageDataUrl(resultStr, function (compressedUrl) {
-          const target = document.getElementById(targetInputId);
-          if (target) target.value = compressedUrl;
-          showToast(state.lang === 'en' ? 'Photo ready ✓' : 'போட்டோ தயாரானது ✓');
-        });
-      };
-      reader.readAsDataURL(file);
-    },
     editContentItem(type, id) {
       if (state.role !== 'Admin') return;
       const list = type === 'event' ? state.events : type === 'notice' ? state.announcements : state.gallery;
-      const item = list.find((x) => x.id === id);
-      if (!item) return;
-      state.editingContent = { type, id, ...item };
+      const found = list.find((x) => x.id === id);
+      if (!found) return;
+      state.editingContent = { ...found, type };
+      state.adminSection = 'content';
       render();
     },
     saveContentItem(type) {
       if (state.role !== 'Admin') return;
-      const ed = state.editingContent && state.editingContent.type === type ? state.editingContent : null;
-      if (type === 'event') {
-        const titleTa = applyTextRules(((document.getElementById('c-ev-ta') && document.getElementById('c-ev-ta').value) || '').trim());
-        const titleEn = applyTextRules(((document.getElementById('c-ev-en') && document.getElementById('c-ev-en').value) || '').trim() || titleTa);
-        const titleAr = applyTextRules(((document.getElementById('c-ev-ar') && document.getElementById('c-ev-ar').value) || '').trim() || titleTa);
-        const date = ((document.getElementById('c-ev-date') && document.getElementById('c-ev-date').value) || '2026-12-20').trim();
-        const descTa = applyTextRules(((document.getElementById('c-ev-desc-ta') && document.getElementById('c-ev-desc-ta').value) || '').trim());
-        const descEn = applyTextRules(((document.getElementById('c-ev-desc-en') && document.getElementById('c-ev-desc-en').value) || '').trim() || descTa);
-        if (!titleTa) return;
-        if (ed) {
-          const idx = state.events.findIndex((x) => x.id === ed.id);
-          if (idx >= 0) state.events[idx] = { ...state.events[idx], date, titleTa, titleEn, titleAr, descTa, descEn, descAr: descTa };
-        } else {
-          state.events.unshift({ id: 'ev-' + Date.now(), date, titleTa, titleEn, titleAr, descTa, descEn, descAr: descTa });
-        }
-      } else if (type === 'notice') {
-        const titleTa = applyTextRules(((document.getElementById('c-an-ta') && document.getElementById('c-an-ta').value) || '').trim());
-        const titleEn = applyTextRules(((document.getElementById('c-an-en') && document.getElementById('c-an-en').value) || '').trim() || titleTa);
-        const titleAr = applyTextRules(((document.getElementById('c-an-ar') && document.getElementById('c-an-ar').value) || '').trim() || titleTa);
-        const date = ((document.getElementById('c-an-date') && document.getElementById('c-an-date').value) || '2026-11-27').trim();
-        const descTa = applyTextRules(((document.getElementById('c-an-desc-ta') && document.getElementById('c-an-desc-ta').value) || '').trim());
-        const descEn = applyTextRules(((document.getElementById('c-an-desc-en') && document.getElementById('c-an-desc-en').value) || '').trim() || descTa);
-        if (!titleTa) return;
-        if (ed) {
-          const idx = state.announcements.findIndex((x) => x.id === ed.id);
-          if (idx >= 0) state.announcements[idx] = { ...state.announcements[idx], date, titleTa, titleEn, titleAr, descTa, descEn, descAr: descTa };
-        } else {
-          state.announcements.unshift({ id: 'an-' + Date.now(), date, titleTa, titleEn, titleAr, descTa, descEn, descAr: descTa });
-        }
-      } else if (type === 'gallery') {
-        const titleTa = applyTextRules(((document.getElementById('c-gal-ta') && document.getElementById('c-gal-ta').value) || '').trim());
-        const titleEn = applyTextRules(((document.getElementById('c-gal-en') && document.getElementById('c-gal-en').value) || '').trim() || titleTa);
-        const titleAr = applyTextRules(((document.getElementById('c-gal-ar') && document.getElementById('c-gal-ar').value) || '').trim() || titleTa);
-        const date = ((document.getElementById('c-gal-date') && document.getElementById('c-gal-date').value) || '2026-12-10').trim();
-        const url = ((document.getElementById('c-gal-url') && document.getElementById('c-gal-url').value) || '').trim();
-        if (!titleTa) return;
-        if (ed) {
-          const idx = state.gallery.findIndex((x) => x.id === ed.id);
-          if (idx >= 0) state.gallery[idx] = { ...state.gallery[idx], date, titleTa, titleEn, titleAr, url, kind: url ? 'photo' : state.gallery[idx].kind };
-        } else {
-          state.gallery.unshift({ id: 'gal-' + Date.now(), date, titleTa, titleEn, titleAr, url, kind: url ? 'photo' : 'banner' });
-        }
+      const prefix = type === 'event' ? 'ev' : type === 'notice' ? 'an' : 'gal';
+      const titleTa = applyTextRules(((document.getElementById(`c-${prefix}-ta`) && document.getElementById(`c-${prefix}-ta`).value) || '').trim());
+      const titleEn = applyTextRules(((document.getElementById(`c-${prefix}-en`) && document.getElementById(`c-${prefix}-en`).value) || '').trim()) || titleTa;
+      const titleAr = applyTextRules(((document.getElementById(`c-${prefix}-ar`) && document.getElementById(`c-${prefix}-ar`).value) || '').trim()) || titleTa;
+      const dateVal = (((document.getElementById(`c-${prefix}-date`) && document.getElementById(`c-${prefix}-date`).value) || '').trim()) || '2026-12-10';
+      if (!titleTa && !titleEn) return;
+
+      const list = type === 'event' ? state.events : type === 'notice' ? state.announcements : state.gallery;
+      const existingId = state.editingContent && state.editingContent.type === type ? state.editingContent.id : null;
+
+      if (type === 'gallery') {
+        const urlVal = ((document.getElementById('c-gal-url') && document.getElementById('c-gal-url').value) || '').trim();
+        const itemObj = { id: existingId || 'gal-' + Date.now(), date: dateVal, titleTa: titleTa || titleEn, titleEn, titleAr, url: urlVal, kind: 'photo' };
+        if (existingId) {
+          const i = list.findIndex((x) => x.id === existingId);
+          if (i !== -1) list[i] = itemObj;
+        } else list.unshift(itemObj);
+      } else {
+        const descTa = applyTextRules(((document.getElementById(`c-${prefix}-desc-ta`) && document.getElementById(`c-${prefix}-desc-ta`).value) || '').trim());
+        const descEn = applyTextRules(((document.getElementById(`c-${prefix}-desc-en`) && document.getElementById(`c-${prefix}-desc-en`).value) || '').trim()) || descTa;
+        const itemObj = { id: existingId || `${prefix}-${Date.now()}`, date: dateVal, titleTa: titleTa || titleEn, titleEn, titleAr, descTa: descTa || descEn, descEn, descAr: descTa || descEn };
+        if (existingId) {
+          const i = list.findIndex((x) => x.id === existingId);
+          if (i !== -1) list[i] = itemObj;
+        } else list.unshift(itemObj);
       }
+
       state.editingContent = null;
       persistState(true);
       render();
-      showToast('Saved & Synced ✓');
+      showToast('Saved ✓');
     },
     deleteContentItem(collectionKey, id) {
       if (state.role !== 'Admin') return;
-      if (Array.isArray(state[collectionKey])) {
-        state[collectionKey] = state[collectionKey].filter((x) => x.id !== id);
-        persistState(true);
-        render();
-        showToast('Removed ✓');
-      }
+      state[collectionKey] = (state[collectionKey] || []).filter((x) => x.id !== id);
+      persistState(true);
+      render();
+      showToast('Deleted ✓');
+    },
+    loadImageFile(inputEl, targetInputId) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file || typeof FileReader === 'undefined') return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        compressImageDataUrl(String(reader.result || ''), function (compressedDataUrl) {
+          const target = document.getElementById(targetInputId);
+          if (target) target.value = compressedDataUrl;
+          showToast('Photo ready ✓');
+        });
+      };
+      reader.readAsDataURL(file);
     },
     syncNow() {
-      const now = new Date();
-      state.lastSyncedAt = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      state.lastSyncedAt = new Date().toISOString().replace('T', ' ').slice(0, 16);
       persistState(true);
-      window.appActions.pullFromFirebase(true);
+      window.appActions.pullFromFirebase(false);
       render();
       showToast('Synced ✓');
     },
+    saveFirebaseConfig(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      if (state.role !== 'Admin') return;
+      const dbUrl = ((document.getElementById('fb-db-url') && document.getElementById('fb-db-url').value) || '').trim().replace(/\/+$/, '') || DEFAULT_FIREBASE_DB_URL;
+      const nodePath = ((document.getElementById('fb-path') && document.getElementById('fb-path').value) || '').trim().replace(/^\/+|\/+$/g, '') || DEFAULT_FIREBASE_PATH;
+      state.syncConfig.firebaseDbUrl = dbUrl;
+      state.syncConfig.firebasePath = nodePath;
+      persistState(true);
+      render();
+      showToast('Firebase Config Saved ✓');
+    },
+    pushToFirebase() {
+      const dbUrl = ((state.syncConfig && state.syncConfig.firebaseDbUrl) || DEFAULT_FIREBASE_DB_URL).trim().replace(/\/+$/, '');
+      const nodePath = ((state.syncConfig && state.syncConfig.firebasePath) || DEFAULT_FIREBASE_PATH).trim().replace(/^\/+|\/+$/g, '');
+      if (typeof fetch !== 'function') return;
+      const stamp = new Date().toISOString();
+      fetch(`${dbUrl}/${nodePath}.json`, {
+        method: 'PUT',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ updatedAt: stamp, state: getSharedSnapshot() }),
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          state.syncConfig.cloudStatus = 'Auto Sync Live';
+          state.syncConfig.lastRemoteUpdatedAt = stamp;
+          state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
+          persistState(false);
+          render();
+          showToast('Firebase Pushed ✓');
+        })
+        .catch(() => {
+          state.syncConfig.cloudStatus = 'Firebase Rule Blocked';
+          render();
+          showToast('Firebase Push Failed');
+        });
+    },
+    pullFromFirebase(silent) {
+      if (!state.isOnline || isPushingCloud || isPullingCloud || typeof fetch !== 'function') return;
+      const dbUrl = ((state.syncConfig && state.syncConfig.firebaseDbUrl) || DEFAULT_FIREBASE_DB_URL).trim().replace(/\/+$/, '');
+      const nodePath = ((state.syncConfig && state.syncConfig.firebasePath) || DEFAULT_FIREBASE_PATH).trim().replace(/^\/+|\/+$/g, '');
+      if (!dbUrl || !nodePath) return;
+
+      isPullingCloud = true;
+      fetch(`${dbUrl}/${nodePath}.json?t=${Date.now()}`, { cache: 'no-store' })
+        .then((res) => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then((data) => {
+          if (!data || typeof data !== 'object') {
+            state.syncConfig.cloudStatus = 'Auto Sync Live';
+            return;
+          }
+          const remoteSnap = data.state && typeof data.state === 'object' ? data.state : data;
+          const remoteUpdatedAt = String(data.updatedAt || remoteSnap.lastSyncedAt || '');
+          const localUpdatedAt = String(state.syncConfig.lastRemoteUpdatedAt || '');
+
+          let changed = false;
+          if (remoteUpdatedAt && remoteUpdatedAt !== localUpdatedAt) {
+            if (remoteSnap.branding && typeof remoteSnap.branding === 'object') {
+              state.branding = { ...state.branding, ...remoteSnap.branding };
+            }
+            if (remoteSnap.obaAccount && typeof remoteSnap.obaAccount === 'object') {
+              state.obaAccount = { ...state.obaAccount, ...remoteSnap.obaAccount };
+            }
+            if (remoteSnap.rawlaStructure && typeof remoteSnap.rawlaStructure === 'object') {
+              state.rawlaStructure = saveRawlaStructureToStorage(remoteSnap.rawlaStructure);
+            }
+            if (Array.isArray(remoteSnap.extraAdmins)) {
+              state.extraAdmins = sanitizeExtraAdmins(remoteSnap.extraAdmins);
+            }
+            if (remoteSnap.features && typeof remoteSnap.features === 'object') {
+              state.features = { ...state.features, ...remoteSnap.features };
+            }
+            if (remoteSnap.santhaConfig && typeof remoteSnap.santhaConfig === 'object') {
+              state.santhaConfig = { ...state.santhaConfig, ...remoteSnap.santhaConfig };
+            }
+            if (Array.isArray(remoteSnap.members) && remoteSnap.members.length) {
+              state.members = remoteSnap.members.map((m) => ({
+                ...m,
+                gradYear: normalizeGradYear(m),
+                batch: `Batch ${normalizeGradYear(m)}`,
+              }));
+            }
+            if (Array.isArray(remoteSnap.events)) state.events = remoteSnap.events;
+            if (Array.isArray(remoteSnap.announcements)) state.announcements = remoteSnap.announcements;
+            if (Array.isArray(remoteSnap.gallery)) state.gallery = remoteSnap.gallery;
+            state.syncConfig.lastRemoteUpdatedAt = remoteUpdatedAt;
+            changed = true;
+          }
+
+          state.syncConfig.cloudStatus = 'Auto Sync Live';
+          state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
+          persistState(false);
+          if (changed) {
+            render();
+            if (!silent) showToast('Live Cloud Updated ✓');
+          }
+        })
+        .catch(() => {
+          if (!silent) showToast('Firebase Pull Failed');
+        })
+        .finally(() => {
+          isPullingCloud = false;
+        });
+    },
     exportJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `rawlathul-al-jamiee-ppa-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('JSON Backup Downloaded ✓');
+      try {
+        const blob = new Blob([JSON.stringify(getSharedSnapshot(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `rawlathul-al-jamiee-ppa-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('JSON Downloaded ✓');
+      } catch (_e) {
+        showToast('Export error');
+      }
     },
     importJson(inputEl) {
+      if (state.role !== 'Admin') return;
       const file = inputEl && inputEl.files && inputEl.files[0];
-      if (!file) return;
+      if (!file || typeof FileReader === 'undefined') return;
       const reader = new FileReader();
       reader.onload = function () {
         try {
           const parsed = JSON.parse(String(reader.result || '{}'));
-          if (parsed && Array.isArray(parsed.members)) {
-            state = { ...cloneDefault(), ...parsed, isAuthenticated: true, role: 'Admin', adminPanelOpen: true };
-            state.rawlaStructure = saveRawlaStructureToStorage(parsed.rawlaStructure || DEFAULT_RAWLA_STRUCTURE);
-            state.extraAdmins = sanitizeExtraAdmins(parsed.extraAdmins);
-            persistState(true);
-            render();
-            showToast('Backup Restored ✓');
-          } else {
-            showToast('Invalid Backup File.');
+          const src = parsed.state && typeof parsed.state === 'object' ? parsed.state : parsed;
+          if (Array.isArray(src.members) && src.members.length) {
+            state.members = src.members.map((m) => ({
+              ...m,
+              gradYear: normalizeGradYear(m),
+              batch: `Batch ${normalizeGradYear(m)}`,
+            }));
           }
+          if (src.branding) state.branding = { ...state.branding, ...src.branding };
+          if (src.obaAccount) state.obaAccount = { ...state.obaAccount, ...src.obaAccount };
+          if (src.rawlaStructure) state.rawlaStructure = saveRawlaStructureToStorage(src.rawlaStructure);
+          if (Array.isArray(src.extraAdmins)) state.extraAdmins = sanitizeExtraAdmins(src.extraAdmins);
+          if (src.santhaConfig) state.santhaConfig = { ...state.santhaConfig, ...src.santhaConfig };
+          if (Array.isArray(src.events)) state.events = src.events;
+          if (Array.isArray(src.announcements)) state.announcements = src.announcements;
+          if (Array.isArray(src.gallery)) state.gallery = src.gallery;
+          persistState(true);
+          render();
+          showToast('JSON Restored ✓');
         } catch (_err) {
-          showToast('Invalid JSON.');
+          showToast('Invalid JSON');
         }
       };
       reader.readAsText(file);
     },
     exportCsv() {
       const { monthlyFee, annualFee } = computeFinance();
-      const sorted = getSortedMembers(state.members);
-      const rows = [['Name (Tamil)', 'Name (English)', 'Graduation Year', 'Batch', 'City', 'Mobile', 'WhatsApp', 'Profession', 'Higher Studies', 'Paid Months', 'Paid LKR', 'Balance LKR']];
-      for (const m of sorted) {
+      const header = ['ID', 'Name (TA)', 'Name (EN)', 'Name (AR)', 'Graduation Year', 'Batch', 'City (TA)', 'City (EN)', 'Phone', 'WhatsApp', 'Profession (EN)', 'Paid Months', 'Paid LKR', 'Balance LKR'];
+      const rows = getSortedMembers(state.members).map((m) => {
         const v = getMemberView(m, 'en');
-        const paidCount = Array.isArray(m.paidMonths) ? m.paidMonths.length : 0;
-        const paidLkr = paidCount * monthlyFee;
-        rows.push([v.nameTa, v.nameEn, v.gradYear, v.batch, v.city, m.phone || '', m.whatsapp || '', v.profession, v.higherStudies, paidCount, paidLkr, Math.max(0, annualFee - paidLkr)]);
-      }
-      const csv = '\uFEFF' + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `rawlathul-al-jamiee-ppa-santha-${state.santhaConfig.startYear || '2027'}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('CSV Exported ✓');
+        const vTa = getMemberView(m, 'ta');
+        const vAr = getMemberView(m, 'ar');
+        const paidArr = Array.isArray(m.paidMonths) ? m.paidMonths : [];
+        const paidAmt = paidArr.length * monthlyFee;
+        const balAmt = Math.max(0, annualFee - paidAmt);
+        return [m.id, vTa.name, v.name, vAr.name, v.gradYear, v.batch, vTa.city, v.city, m.phone || '', m.whatsapp || '', v.profession, paidArr.join('|'), paidAmt, balAmt];
+      });
+      const csv = [header, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+      try {
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `al-jamiee-ppa-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('CSV Exported ✓');
+      } catch (_e) {}
     },
     copySheetsTsv() {
       const { monthlyFee, annualFee } = computeFinance();
-      const sorted = getSortedMembers(state.members);
-      const rows = [['Name (Tamil)', 'Name (English)', 'Graduation Year', 'Batch', 'City', 'Mobile', 'Profession', 'Paid LKR', 'Balance LKR']];
-      for (const m of sorted) {
+      const header = ['ID', 'Name (EN)', 'Name (TA)', 'Graduation Year', 'Batch', 'City', 'Phone', 'Paid Months', 'Paid LKR', 'Balance LKR'];
+      const rows = getSortedMembers(state.members).map((m) => {
         const v = getMemberView(m, 'en');
-        const paidLkr = (Array.isArray(m.paidMonths) ? m.paidMonths.length : 0) * monthlyFee;
-        rows.push([v.nameTa, v.nameEn, v.gradYear, v.batch, v.city, m.phone || '', v.profession, paidLkr, Math.max(0, annualFee - paidLkr)]);
-      }
-      const tsv = rows.map((r) => r.join('\t')).join('\n');
-      window.appActions.copyText(tsv, 'Google Sheets TSV Copied ✓');
+        const vTa = getMemberView(m, 'ta');
+        const paidArr = Array.isArray(m.paidMonths) ? m.paidMonths : [];
+        const paidAmt = paidArr.length * monthlyFee;
+        const balAmt = Math.max(0, annualFee - paidAmt);
+        return [m.id, v.name, vTa.name, v.gradYear, v.batch, v.city, m.phone || '', paidArr.join(','), paidAmt, balAmt];
+      });
+      const tsv = [header, ...rows].map((r) => r.join('\t')).join('\n');
+      window.appActions.copyText(tsv, 'Sheets TSV Copied ✓');
     },
     saveSyncSettings(e) {
       if (e && typeof e.preventDefault === 'function') e.preventDefault();
       if (state.role !== 'Admin') return;
       state.syncConfig.googleSheetsUrl = ((document.getElementById('sy-gsheet') && document.getElementById('sy-gsheet').value) || '').trim();
-      state.syncConfig.supabaseUrl = ((document.getElementById('sy-sb-url') && document.getElementById('sy-sb-url').value) || '').trim();
+      state.syncConfig.supabaseUrl = ((document.getElementById('sy-sb-url') && document.getElementById('sy-sb-url').value) || '').trim().replace(/\/+$/, '');
       state.syncConfig.supabaseTable = (((document.getElementById('sy-sb-tbl') && document.getElementById('sy-sb-tbl').value) || 'ppa_app_state').trim()) || 'ppa_app_state';
       state.syncConfig.supabaseKey = ((document.getElementById('sy-sb-key') && document.getElementById('sy-sb-key').value) || '').trim();
       persistState(true);
       render();
       showToast('Cloud Config Saved ✓');
     },
-    saveFirebaseConfig(e) {
-      if (e && typeof e.preventDefault === 'function') e.preventDefault();
-      if (state.role !== 'Admin') return;
-      const url = ((document.getElementById('fb-db-url') && document.getElementById('fb-db-url').value) || DEFAULT_FIREBASE_DB_URL).trim().replace(/\/+$/, '');
-      const path = ((document.getElementById('fb-path') && document.getElementById('fb-path').value) || DEFAULT_FIREBASE_PATH).trim().replace(/^\/+|\/+$/g, '');
-      state.syncConfig.firebaseDbUrl = url || DEFAULT_FIREBASE_DB_URL;
-      state.syncConfig.firebasePath = path || DEFAULT_FIREBASE_PATH;
-      persistState(true);
-      render();
-      showToast('Firebase Config Saved ✓');
-    },
-    pushToFirebase() {
-      persistState(true);
-      showToast('Firebase Push Triggered ✓');
-    },
-    pullFromFirebase(silent) {
-      if (isPushingCloud || isPullingCloud || !state.isOnline) return;
-      const dbUrl = ((state.syncConfig && state.syncConfig.firebaseDbUrl) || DEFAULT_FIREBASE_DB_URL).trim().replace(/\/+$/, '');
-      const nodePath = ((state.syncConfig && state.syncConfig.firebasePath) || DEFAULT_FIREBASE_PATH).trim().replace(/^\/+|\/+$/g, '');
-      if (!dbUrl || !nodePath || typeof fetch !== 'function') return;
-      isPullingCloud = true;
-      fetch(`${dbUrl}/${nodePath}.json`, { method: 'GET', cache: 'no-store' })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!data || typeof data !== 'object' || !data.state) return;
-          const remoteStamp = String(data.updatedAt || '');
-          if (remoteStamp && remoteStamp === state.syncConfig.lastRemoteUpdatedAt) {
-            state.syncConfig.cloudStatus = 'Auto Sync Live';
-            return;
-          }
-          const remoteState = data.state;
-          if (remoteState.branding) {
-            state.branding = {
-              ...state.branding,
-              ...remoteState.branding,
-              orgNameTa: applyTextRules(remoteState.branding.orgNameTa || state.branding.orgNameTa),
-              orgNameEn: applyTextRules(remoteState.branding.orgNameEn || state.branding.orgNameEn),
-            };
-          }
-          if (remoteState.obaAccount) {
-            state.obaAccount = {
-              ...state.obaAccount,
-              ...remoteState.obaAccount,
-              accountHolderTa: applyTextRules(remoteState.obaAccount.accountHolderTa || state.obaAccount.accountHolderTa),
-              accountHolderEn: applyTextRules(remoteState.obaAccount.accountHolderEn || state.obaAccount.accountHolderEn),
-            };
-          }
-          if (remoteState.rawlaStructure) {
-            state.rawlaStructure = saveRawlaStructureToStorage(remoteState.rawlaStructure);
-          }
-          if (remoteState.extraAdmins) {
-            state.extraAdmins = sanitizeExtraAdmins(remoteState.extraAdmins);
-          }
-          if (remoteState.features) state.features = { ...state.features, ...remoteState.features };
-          if (remoteState.santhaConfig) state.santhaConfig = { ...state.santhaConfig, ...remoteState.santhaConfig };
-          if (Array.isArray(remoteState.members) && remoteState.members.length) {
-            state.members = remoteState.members.map((m) => {
-              const yr = normalizeGradYear(m);
-              return {
-                ...m,
-                nameTa: applyTextRules(m.nameTa || ''),
-                nameEn: applyTextRules(m.nameEn || ''),
-                nameAr: applyTextRules(m.nameAr || ''),
-                gradYear: yr,
-                batch: `Batch ${yr}`,
-              };
-            });
-          }
-          if (Array.isArray(remoteState.events)) state.events = remoteState.events;
-          if (Array.isArray(remoteState.announcements)) state.announcements = remoteState.announcements;
-          if (Array.isArray(remoteState.gallery)) state.gallery = remoteState.gallery;
-          state.syncConfig.lastRemoteUpdatedAt = remoteStamp;
-          state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
-          state.syncConfig.cloudStatus = 'Auto Sync Live';
-          persistState(false);
-          render();
-          if (!silent) showToast('Firebase Synced ✓');
-        })
-        .catch(() => {})
-        .finally(() => {
-          isPullingCloud = false;
-        });
-    },
-    async pushSheets() {
+    pushSheets() {
       const url = (state.syncConfig.googleSheetsUrl || '').trim();
       if (!url) {
-        showToast('Enter Google Sheets URL first.');
+        showToast('Enter Google Sheets Webhook URL');
         return;
       }
-      try {
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ association: applyTextRules(state.branding.orgNameEn), syncedAt: new Date().toISOString(), santhaConfig: state.santhaConfig, members: state.members }),
-        });
-        state.syncConfig.cloudStatus = 'Sheets Pushed';
-        persistState(false);
-        render();
-        showToast('Google Sheets Synced ✓');
-      } catch (_err) {
-        showToast('Google Sheets Sync Failed.');
-      }
-    },
-    async pushToSupabase(silent) {
-      const url = (state.syncConfig.supabaseUrl || '').trim().replace(/\/+$/, '');
-      const key = (state.syncConfig.supabaseKey || '').trim();
-      const table = (state.syncConfig.supabaseTable || 'ppa_app_state').trim();
-      if (!url || !key) {
-        if (!silent) showToast('Enter Supabase URL & Key first.');
-        return;
-      }
-      try {
-        const res = await fetch(`${url}/rest/v1/${encodeURIComponent(table)}?on_conflict=id`, {
-          method: 'POST',
-          headers: {
-            apikey: key,
-            Authorization: `Bearer ${key}`,
-            'Content-Type': 'application/json',
-            Prefer: 'resolution=merge-duplicates',
-          },
-          body: JSON.stringify([{ id: 'rawlathul_al_jamiee_ppa_main', updated_at: new Date().toISOString(), payload: getSharedSnapshot() }]),
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        state.syncConfig.cloudStatus = 'Supabase Live';
-        persistState(false);
-        if (!silent) {
+      if (typeof fetch !== 'function') return;
+      fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ syncedAt: new Date().toISOString(), data: getSharedSnapshot() }),
+      })
+        .then(() => {
+          state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
+          persistState(false);
           render();
-          showToast('Supabase Pushed ✓');
-        }
-      } catch (_err) {
-        if (!silent) showToast('Supabase Push Failed.');
-      }
+          showToast('Sent to Google Sheets ✓');
+        })
+        .catch(() => showToast('Sheets error'));
     },
-    async pullFromSupabase() {
-      const url = (state.syncConfig.supabaseUrl || '').trim().replace(/\/+$/, '');
+    pushToSupabase(silent) {
+      const baseUrl = (state.syncConfig.supabaseUrl || '').trim().replace(/\/+$/, '');
       const key = (state.syncConfig.supabaseKey || '').trim();
       const table = (state.syncConfig.supabaseTable || 'ppa_app_state').trim();
-      if (!url || !key) {
-        showToast('Enter Supabase URL & Key first.');
+      if (!baseUrl || !key) {
+        if (!silent) showToast('Enter Supabase URL & Key');
         return;
       }
-      try {
-        const res = await fetch(`${url}/rest/v1/${encodeURIComponent(table)}?id=eq.rawlathul_al_jamiee_ppa_main&select=payload`, {
-          headers: { apikey: key, Authorization: `Bearer ${key}` },
+      if (typeof fetch !== 'function') return;
+      fetch(`${baseUrl}/rest/v1/${table}?on_conflict=id`, {
+        method: 'POST',
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates',
+        },
+        body: JSON.stringify([{ id: 'main_ppa_state', updated_at: new Date().toISOString(), payload: getSharedSnapshot() }]),
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          state.syncConfig.cloudStatus = 'Supabase Synced';
+          state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
+          persistState(false);
+          if (!silent) {
+            render();
+            showToast('Supabase Pushed ✓');
+          }
+        })
+        .catch(() => {
+          if (!silent) showToast('Supabase Push Failed');
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const rows = await res.json();
-        if (Array.isArray(rows) && rows[0] && rows[0].payload) {
-          const pl = rows[0].payload;
-          state = {
-            ...state,
-            ...pl,
-            rawlaStructure: saveRawlaStructureToStorage(pl.rawlaStructure || state.rawlaStructure),
-            extraAdmins: sanitizeExtraAdmins(pl.extraAdmins || state.extraAdmins),
-            isAuthenticated: true,
-            role: 'Admin',
-            adminPanelOpen: true,
-            syncConfig: { ...state.syncConfig, cloudStatus: 'Supabase Pulled' },
-          };
+    },
+    pullFromSupabase() {
+      const baseUrl = (state.syncConfig.supabaseUrl || '').trim().replace(/\/+$/, '');
+      const key = (state.syncConfig.supabaseKey || '').trim();
+      const table = (state.syncConfig.supabaseTable || 'ppa_app_state').trim();
+      if (!baseUrl || !key) {
+        showToast('Enter Supabase URL & Key');
+        return;
+      }
+      if (typeof fetch !== 'function') return;
+      fetch(`${baseUrl}/rest/v1/${table}?id=eq.main_ppa_state&select=payload`, {
+        headers: { apikey: key, Authorization: `Bearer ${key}` },
+      })
+        .then((res) => res.json())
+        .then((rows) => {
+          const pl = rows && rows[0] && rows[0].payload;
+          if (!pl) {
+            showToast('No remote record');
+            return;
+          }
+          if (Array.isArray(pl.members) && pl.members.length) {
+            state.members = pl.members.map((m) => ({
+              ...m,
+              gradYear: normalizeGradYear(m),
+              batch: `Batch ${normalizeGradYear(m)}`,
+            }));
+          }
+          if (pl.branding) state.branding = { ...state.branding, ...pl.branding };
+          if (pl.obaAccount) state.obaAccount = { ...state.obaAccount, ...pl.obaAccount };
+          if (pl.rawlaStructure) state.rawlaStructure = saveRawlaStructureToStorage(pl.rawlaStructure);
+          if (Array.isArray(pl.extraAdmins)) state.extraAdmins = sanitizeExtraAdmins(pl.extraAdmins);
+          if (pl.santhaConfig) state.santhaConfig = { ...state.santhaConfig, ...pl.santhaConfig };
+          if (Array.isArray(pl.events)) state.events = pl.events;
+          if (Array.isArray(pl.announcements)) state.announcements = pl.announcements;
+          if (Array.isArray(pl.gallery)) state.gallery = pl.gallery;
+          state.syncConfig.cloudStatus = 'Supabase Synced';
+          state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
           persistState(false);
           render();
           showToast('Supabase Pulled ✓');
-        } else {
-          showToast('No remote record found.');
-        }
-      } catch (_err) {
-        showToast('Supabase Pull Failed.');
-      }
+        })
+        .catch(() => showToast('Supabase Pull Failed'));
     },
     resetFactory() {
-      const lang = state.lang;
-      state = cloneDefault();
-      state.rawlaStructure = saveRawlaStructureToStorage(DEFAULT_RAWLA_STRUCTURE);
-      state.lang = lang;
-      state.isAuthenticated = true;
-      state.role = 'Admin';
-      state.adminPanelOpen = true;
+      if (state.role !== 'Admin') return;
+      const keepLang = state.lang;
+      const fresh = cloneDefault();
+      state = { ...fresh, isAuthenticated: true, lang: keepLang, role: 'Admin', adminPanelOpen: true };
+      saveRawlaStructureToStorage(state.rawlaStructure);
       persistState(true);
       render();
-      showToast('Factory Default Restored ✓');
+      showToast('Reset Complete ✓');
     },
   };
 
@@ -4863,52 +4945,65 @@ html[dir="rtl"] .quick-tile {
 
     if (!state.isAuthenticated) {
       shell.innerHTML = renderLogin();
+      syncViewportBottomBarLock();
       return;
     }
 
-    let tabHtml = '';
-    if (state.activeTab === 'home') tabHtml = renderHome();
-    else if (state.activeTab === 'structure') tabHtml = renderStructurePage();
-    else if (state.activeTab === 'dues') tabHtml = renderDues();
-    else if (state.activeTab === 'members') tabHtml = renderMembers();
-    else tabHtml = renderMenu();
+    let pageHtml = '';
+    if (state.activeTab === 'home') pageHtml = renderHome();
+    else if (state.activeTab === 'structure') pageHtml = renderStructurePage();
+    else if (state.activeTab === 'members') pageHtml = renderMembers();
+    else if (state.activeTab === 'dues') pageHtml = renderDues();
+    else pageHtml = renderMenu();
 
     shell.innerHTML = `
       ${renderHeader()}
-      <main class="scroll-area">${tabHtml}</main>
+      <main id="main-scroll" class="scroll-area">${pageHtml}</main>
       ${renderBottomBar()}
-      ${renderStructureModal()}
       ${renderMemberModal()}
       ${renderDetailModal()}
+      ${renderStructureModal()}
       ${renderPinModal()}
       ${renderAdminCenter()}
       ${renderInstallModal()}
     `;
-  }
-
-  if (typeof window !== 'undefined') {
-    window.addEventListener('online', () => {
-      state.isOnline = true;
-      flushOfflineSyncQueue();
-      window.appActions.pullFromFirebase(true);
-      render();
-      showToast(state.lang === 'en' ? 'Back Online — Auto Synced ✓' : 'இணையம் இணைக்கப்பட்டது — Auto Sync ✓');
-    });
-    window.addEventListener('offline', () => {
-      state.isOnline = false;
-      render();
-      showToast(state.lang === 'en' ? 'Offline Mode — Changes Saved Locally' : 'இணையம் இல்லை — Offline பாதுகாப்பில் சேமிக்கப்படுகிறது');
-    });
+    syncViewportBottomBarLock();
   }
 
   registerOfflineServiceWorker();
-  render();
-  window.appActions.pullFromFirebase(true);
-  setInterval(() => {
-    if (state.isAuthenticated && state.isOnline && !state.adminPanelOpen && !state.registerModalOpen && !state.structureModalOpen) {
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('online', function () {
+      state.isOnline = true;
+      state.syncConfig.cloudStatus = 'Auto Sync Live';
+      flushOfflineSyncQueue();
       window.appActions.pullFromFirebase(true);
+      render();
+    });
+    window.addEventListener('offline', function () {
+      state.isOnline = false;
+      state.syncConfig.cloudStatus = 'Offline Queued';
+      render();
+    });
+    window.addEventListener('resize', syncViewportBottomBarLock);
+    window.addEventListener('orientationchange', syncViewportBottomBarLock);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncViewportBottomBarLock);
+      window.visualViewport.addEventListener('scroll', syncViewportBottomBarLock);
     }
-  }, AUTO_SYNC_INTERVAL_MS);
+    setInterval(function () {
+      if (state.isOnline && state.isAuthenticated) {
+        flushOfflineSyncQueue();
+        window.appActions.pullFromFirebase(true);
+      }
+    }, AUTO_SYNC_INTERVAL_MS);
+  }
+
+  render();
+  if (state.isOnline) {
+    flushOfflineSyncQueue();
+    window.appActions.pullFromFirebase(true);
+  }
 })();
 </script>
 </body>
