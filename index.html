@@ -4473,15 +4473,12 @@ html[dir="rtl"] .quick-tile {
       render();
       showToast('✓');
     },
-    setYearStatus(memberId, paidAll) {
-      if (state.role !== 'Admin') {
-        window.appActions.openAdminGate('santha');
-        return;
-      }
+    setYearStatus(memberId, markPaid) {
+      if (state.role !== 'Admin') return;
       const m = state.members.find((x) => x.id === memberId);
       if (!m) return;
       const yr = String(state.santhaConfig.startYear || '2027').trim() || '2027';
-      m.paidMonths = paidAll ? MONTHS_2027.map((mo) => `${yr}-${mo.idx}`) : [];
+      m.paidMonths = markPaid ? MONTHS_2027.map((mo) => `${yr}-${mo.idx}`) : [];
       persistState(true);
       render();
       showToast('✓');
@@ -4489,42 +4486,22 @@ html[dir="rtl"] .quick-tile {
     saveSanthaConfig(e) {
       if (e && typeof e.preventDefault === 'function') e.preventDefault();
       if (state.role !== 'Admin') return;
-      const mVal = Number(document.getElementById('s-m-fee') && document.getElementById('s-m-fee').value) || 500;
-      const aVal = Number(document.getElementById('s-a-fee') && document.getElementById('s-a-fee').value) || 6000;
-      const yrVal = ((document.getElementById('s-year') && document.getElementById('s-year').value) || '2027').trim() || '2027';
-      const wVal = Number(document.getElementById('s-welfare') && document.getElementById('s-welfare').value) || 0;
-      state.santhaConfig.monthlyFee = mVal;
-      state.santhaConfig.annualFee = aVal;
-      state.santhaConfig.startYear = yrVal;
-      state.santhaConfig.welfareAidTotal = wVal;
+      const mFee = Math.max(1, Number((document.getElementById('s-m-fee') && document.getElementById('s-m-fee').value) || 500));
+      const aFee = Math.max(mFee, Number((document.getElementById('s-a-fee') && document.getElementById('s-a-fee').value) || 6000));
+      const yr = (((document.getElementById('s-year') && document.getElementById('s-year').value) || '2027').trim()) || '2027';
+      const wAid = Math.max(0, Number((document.getElementById('s-welfare') && document.getElementById('s-welfare').value) || 0));
+      state.santhaConfig.monthlyFee = mFee;
+      state.santhaConfig.annualFee = aFee;
+      state.santhaConfig.startYear = yr;
+      state.santhaConfig.welfareAidTotal = wAid;
       persistState(true);
       render();
-      showToast('Saved ✓');
-    },
-    loadImageFile(input, targetId) {
-      const file = input && input.files && input.files[0];
-      if (!file) return;
-      if (typeof FileReader === 'undefined') return;
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        const rawUrl = ev && ev.target && ev.target.result ? String(ev.target.result) : '';
-        if (!rawUrl) return;
-        compressImageDataUrl(rawUrl, function (finalUrl) {
-          const el = document.getElementById(targetId);
-          if (el) el.value = finalUrl;
-          showToast('Photo Ready ✓');
-        });
-      };
-      reader.readAsDataURL(file);
+      showToast('Saved & Synced ✓');
     },
     resetMediaDefaults() {
       if (state.role !== 'Admin') return;
       state.branding.logoUrl = '';
       state.branding.bannerUrl = '';
-      const logoEl = document.getElementById('b-logo-url');
-      const bannerEl = document.getElementById('b-banner-url');
-      if (logoEl) logoEl.value = '';
-      if (bannerEl) bannerEl.value = '';
       persistState(true);
       render();
       showToast('Default Logo & Banner Restored ✓');
@@ -4532,67 +4509,60 @@ html[dir="rtl"] .quick-tile {
     saveBranding(e) {
       if (e && typeof e.preventDefault === 'function') e.preventDefault();
       if (state.role !== 'Admin') return;
+      const newPin = (((document.getElementById('b-pin') && document.getElementById('b-pin').value) || '').trim());
+      if (newPin.length >= 4) state.adminPin = newPin;
 
-      const e1Name = applyTextRules(((document.getElementById('adm-extra-1-name') && document.getElementById('adm-extra-1-name').value) || '').trim());
-      const e1Pin = ((document.getElementById('adm-extra-1-pin') && document.getElementById('adm-extra-1-pin').value) || '').trim();
-      const e2Name = applyTextRules(((document.getElementById('adm-extra-2-name') && document.getElementById('adm-extra-2-name').value) || '').trim());
-      const e2Pin = ((document.getElementById('adm-extra-2-pin') && document.getElementById('adm-extra-2-pin').value) || '').trim();
+      const ex1Name = (((document.getElementById('adm-extra-1-name') && document.getElementById('adm-extra-1-name').value) || '').trim());
+      const ex1Pin = (((document.getElementById('adm-extra-1-pin') && document.getElementById('adm-extra-1-pin').value) || '').trim());
+      const ex2Name = (((document.getElementById('adm-extra-2-name') && document.getElementById('adm-extra-2-name').value) || '').trim());
+      const ex2Pin = (((document.getElementById('adm-extra-2-pin') && document.getElementById('adm-extra-2-pin').value) || '').trim());
 
       state.extraAdmins = sanitizeExtraAdmins([
-        { id: 'extra_admin_1', name: e1Name, pin: e1Pin },
-        { id: 'extra_admin_2', name: e2Name, pin: e2Pin },
+        { id: 'extra_admin_1', name: ex1Name, pin: ex1Pin },
+        { id: 'extra_admin_2', name: ex2Name, pin: ex2Pin },
       ]);
 
-      const obaAcctNo = ((document.getElementById('oba-acct-no') && document.getElementById('oba-acct-no').value) || '').trim();
-      const obaHolderTa = applyTextRules(((document.getElementById('oba-holder-ta') && document.getElementById('oba-holder-ta').value) || '').trim());
-      const obaHolderEn = applyTextRules(((document.getElementById('oba-holder-en') && document.getElementById('oba-holder-en').value) || '').trim());
-      const obaBankTa = applyTextRules(((document.getElementById('oba-bank-ta') && document.getElementById('oba-bank-ta').value) || '').trim());
-      const obaBankEn = applyTextRules(((document.getElementById('oba-bank-en') && document.getElementById('oba-bank-en').value) || '').trim());
-      const obaBranchTa = applyTextRules(((document.getElementById('oba-branch-ta') && document.getElementById('oba-branch-ta').value) || '').trim());
-      const obaBranchEn = applyTextRules(((document.getElementById('oba-branch-en') && document.getElementById('oba-branch-en').value) || '').trim());
-      const obaNoteTa = applyTextRules(((document.getElementById('oba-note-ta') && document.getElementById('oba-note-ta').value) || '').trim());
-      const obaNoteEn = applyTextRules(((document.getElementById('oba-note-en') && document.getElementById('oba-note-en').value) || '').trim());
+      state.branding.logoUrl = (((document.getElementById('b-logo-url') && document.getElementById('b-logo-url').value) || '').trim());
+      state.branding.bannerUrl = (((document.getElementById('b-banner-url') && document.getElementById('b-banner-url').value) || '').trim());
+      state.branding.orgNameTa = applyTextRules(((document.getElementById('b-org-ta') && document.getElementById('b-org-ta').value) || state.branding.orgNameTa));
+      state.branding.orgNameEn = applyTextRules(((document.getElementById('b-org-en') && document.getElementById('b-org-en').value) || state.branding.orgNameEn));
+      state.branding.orgNameAr = applyTextRules(((document.getElementById('b-org-ar') && document.getElementById('b-org-ar').value) || state.branding.orgNameAr));
+      state.branding.orgSubTa = applyTextRules(((document.getElementById('b-sub-ta') && document.getElementById('b-sub-ta').value) || state.branding.orgSubTa));
+      state.branding.orgSubEn = applyTextRules(((document.getElementById('b-sub-en') && document.getElementById('b-sub-en').value) || state.branding.orgSubEn));
+      state.branding.estb = (((document.getElementById('b-estb') && document.getElementById('b-estb').value) || state.branding.estb));
+      state.branding.contactPhone = (((document.getElementById('b-phone') && document.getElementById('b-phone').value) || state.branding.contactPhone));
+      state.branding.whatsappGroupLink = (((document.getElementById('b-wa-link') && document.getElementById('b-wa-link').value) || state.branding.whatsappGroupLink));
+
+      const acctNo = (((document.getElementById('oba-acct-no') && document.getElementById('oba-acct-no').value) || '').trim());
+      const holderTa = applyTextRules(((document.getElementById('oba-holder-ta') && document.getElementById('oba-holder-ta').value) || '').trim());
+      const holderEn = applyTextRules(((document.getElementById('oba-holder-en') && document.getElementById('oba-holder-en').value) || '').trim());
+      const bankTa = applyTextRules(((document.getElementById('oba-bank-ta') && document.getElementById('oba-bank-ta').value) || '').trim());
+      const bankEn = applyTextRules(((document.getElementById('oba-bank-en') && document.getElementById('oba-bank-en').value) || '').trim());
+      const branchTa = applyTextRules(((document.getElementById('oba-branch-ta') && document.getElementById('oba-branch-ta').value) || '').trim());
+      const branchEn = applyTextRules(((document.getElementById('oba-branch-en') && document.getElementById('oba-branch-en').value) || '').trim());
+      const noteTa = applyTextRules(((document.getElementById('oba-note-ta') && document.getElementById('oba-note-ta').value) || '').trim());
+      const noteEn = applyTextRules(((document.getElementById('oba-note-en') && document.getElementById('oba-note-en').value) || '').trim());
 
       state.obaAccount = {
-        ...DEFAULT_STATE.obaAccount,
         ...state.obaAccount,
-        accountNumber: obaAcctNo || state.obaAccount.accountNumber || '001-0123456-001',
-        accountHolderTa: obaHolderTa || DEFAULT_STATE.obaAccount.accountHolderTa,
-        accountHolderEn: obaHolderEn || DEFAULT_STATE.obaAccount.accountHolderEn,
-        accountHolderAr: obaHolderEn || DEFAULT_STATE.obaAccount.accountHolderAr,
-        bankNameTa: obaBankTa || DEFAULT_STATE.obaAccount.bankNameTa,
-        bankNameEn: obaBankEn || DEFAULT_STATE.obaAccount.bankNameEn,
-        bankNameAr: obaBankEn || DEFAULT_STATE.obaAccount.bankNameAr,
-        branchTa: obaBranchTa || DEFAULT_STATE.obaAccount.branchTa,
-        branchEn: obaBranchEn || DEFAULT_STATE.obaAccount.branchEn,
-        branchAr: obaBranchEn || DEFAULT_STATE.obaAccount.branchAr,
-        noteTa: obaNoteTa || DEFAULT_STATE.obaAccount.noteTa,
-        noteEn: obaNoteEn || DEFAULT_STATE.obaAccount.noteEn,
-        noteAr: obaNoteEn || DEFAULT_STATE.obaAccount.noteAr,
+        accountNumber: acctNo || state.obaAccount.accountNumber,
+        accountHolderTa: holderTa || state.obaAccount.accountHolderTa,
+        accountHolderEn: holderEn || holderTa || state.obaAccount.accountHolderEn,
+        accountHolderAr: holderEn || state.obaAccount.accountHolderAr,
+        bankNameTa: bankTa || state.obaAccount.bankNameTa,
+        bankNameEn: bankEn || bankTa || state.obaAccount.bankNameEn,
+        bankNameAr: bankEn || state.obaAccount.bankNameAr,
+        branchTa: branchTa || state.obaAccount.branchTa,
+        branchEn: branchEn || branchTa || state.obaAccount.branchEn,
+        branchAr: branchEn || state.obaAccount.branchAr,
+        noteTa: noteTa || state.obaAccount.noteTa,
+        noteEn: noteEn || noteTa || state.obaAccount.noteEn,
+        noteAr: noteEn || state.obaAccount.noteAr,
       };
-
-      const logoRaw = ((document.getElementById('b-logo-url') && document.getElementById('b-logo-url').value) || '').trim();
-      const bannerRaw = ((document.getElementById('b-banner-url') && document.getElementById('b-banner-url').value) || '').trim();
-      state.branding.logoUrl = logoRaw ? sanitizeImageUrl(logoRaw) : '';
-      state.branding.bannerUrl = bannerRaw ? sanitizeImageUrl(bannerRaw) : '';
-      state.branding.orgNameTa = applyTextRules(((document.getElementById('b-org-ta') && document.getElementById('b-org-ta').value) || '').trim()) || DEFAULT_STATE.branding.orgNameTa;
-      state.branding.orgNameEn = applyTextRules(((document.getElementById('b-org-en') && document.getElementById('b-org-en').value) || '').trim()) || DEFAULT_STATE.branding.orgNameEn;
-      state.branding.orgNameAr = applyTextRules(((document.getElementById('b-org-ar') && document.getElementById('b-org-ar').value) || '').trim()) || DEFAULT_STATE.branding.orgNameAr;
-      state.branding.orgSubTa = applyTextRules(((document.getElementById('b-sub-ta') && document.getElementById('b-sub-ta').value) || '').trim()) || DEFAULT_STATE.branding.orgSubTa;
-      state.branding.orgSubEn = applyTextRules(((document.getElementById('b-sub-en') && document.getElementById('b-sub-en').value) || '').trim()) || DEFAULT_STATE.branding.orgSubEn;
-      state.branding.estb = ((document.getElementById('b-estb') && document.getElementById('b-estb').value) || '').trim() || DEFAULT_STATE.branding.estb;
-      state.branding.contactPhone = ((document.getElementById('b-phone') && document.getElementById('b-phone').value) || '').trim() || DEFAULT_STATE.branding.contactPhone;
-      state.branding.whatsappGroupLink = ((document.getElementById('b-wa-link') && document.getElementById('b-wa-link').value) || '').trim() || DEFAULT_STATE.branding.whatsappGroupLink;
-
-      const pinEl = document.getElementById('b-pin');
-      const newPin = pinEl && pinEl.value ? pinEl.value.trim() : '';
-      if (newPin.length >= 4) state.adminPin = newPin;
 
       state.features.allowPublicRegistration = Boolean(document.getElementById('f-pub-reg') && document.getElementById('f-pub-reg').checked);
       state.features.showGallery = Boolean(document.getElementById('f-gallery') && document.getElementById('f-gallery').checked);
       state.features.showWelfareFund = Boolean(document.getElementById('f-welfare') && document.getElementById('f-welfare').checked);
-
-      state.rawlaStructure = saveRawlaStructureToStorage(state.rawlaStructure);
       persistState(true);
       render();
       showToast('O.B.A, Admins & Branding Saved ✓');
@@ -4600,179 +4570,183 @@ html[dir="rtl"] .quick-tile {
     editContentItem(type, id) {
       if (state.role !== 'Admin') return;
       const list = type === 'event' ? state.events : type === 'notice' ? state.announcements : state.gallery;
-      const item = list.find((x) => x.id === id);
-      if (!item) return;
-      state.editingContent = { ...item, type };
+      const found = list.find((x) => x.id === id);
+      if (!found) return;
+      state.editingContent = { type, ...found };
       render();
     },
     saveContentItem(type) {
       if (state.role !== 'Admin') return;
-      const prefix = type === 'event' ? 'ev' : type === 'notice' ? 'an' : 'gal';
-      const titleTa = applyTextRules(((document.getElementById(`c-${prefix}-ta`) && document.getElementById(`c-${prefix}-ta`).value) || '').trim());
-      const titleEn = applyTextRules(((document.getElementById(`c-${prefix}-en`) && document.getElementById(`c-${prefix}-en`).value) || '').trim());
-      const titleAr = applyTextRules(((document.getElementById(`c-${prefix}-ar`) && document.getElementById(`c-${prefix}-ar`).value) || '').trim());
-      const date = ((document.getElementById(`c-${prefix}-date`) && document.getElementById(`c-${prefix}-date`).value) || '2026-12-12').trim();
-      const descTa = applyTextRules(((document.getElementById(`c-${prefix}-desc-ta`) && document.getElementById(`c-${prefix}-desc-ta`).value) || '').trim());
-      const descEn = applyTextRules(((document.getElementById(`c-${prefix}-desc-en`) && document.getElementById(`c-${prefix}-desc-en`).value) || '').trim());
-      const urlRaw = ((document.getElementById('c-gal-url') && document.getElementById('c-gal-url').value) || '').trim();
-      const url = sanitizeImageUrl(urlRaw);
-
-      if (!titleTa && !titleEn && !titleAr) {
-        showToast('Enter title.');
-        return;
-      }
-
-      const list = type === 'event' ? state.events : type === 'notice' ? state.announcements : state.gallery;
       const ed = state.editingContent;
-
-      if (ed && ed.type === type && ed.id) {
-        const idx = list.findIndex((x) => x.id === ed.id);
-        if (idx !== -1) {
-          list[idx] = {
-            ...list[idx],
-            date,
-            titleTa: titleTa || titleEn || titleAr,
-            titleEn: titleEn || titleTa || titleAr,
-            titleAr: titleAr || titleEn || titleTa,
-            ...(type === 'gallery' ? { url } : { descTa: descTa || descEn, descEn: descEn || descTa, descAr: descEn || descTa }),
-          };
-        }
-      } else {
-        const newItem = {
-          id: `${prefix}-${Date.now()}`,
-          date,
-          titleTa: titleTa || titleEn || titleAr,
-          titleEn: titleEn || titleTa || titleAr,
-          titleAr: titleAr || titleEn || titleTa,
-          ...(type === 'gallery' ? { url, kind: 'photo' } : { descTa: descTa || descEn, descEn: descEn || descTa, descAr: descEn || descTa }),
-        };
-        list.unshift(newItem);
+      if (type === 'event') {
+        const titleTa = applyTextRules(((document.getElementById('c-ev-ta') && document.getElementById('c-ev-ta').value) || '').trim());
+        const date = (((document.getElementById('c-ev-date') && document.getElementById('c-ev-date').value) || '2026-12-20').trim());
+        const titleEn = applyTextRules(((document.getElementById('c-ev-en') && document.getElementById('c-ev-en').value) || '').trim()) || titleTa;
+        const titleAr = applyTextRules(((document.getElementById('c-ev-ar') && document.getElementById('c-ev-ar').value) || '').trim()) || titleEn;
+        const descTa = applyTextRules(((document.getElementById('c-ev-desc-ta') && document.getElementById('c-ev-desc-ta').value) || '').trim());
+        const descEn = applyTextRules(((document.getElementById('c-ev-desc-en') && document.getElementById('c-ev-desc-en').value) || '').trim()) || descTa;
+        if (!titleTa && !titleEn) return;
+        const item = { id: ed && ed.type === 'event' ? ed.id : 'ev-' + Date.now(), date, titleTa: titleTa || titleEn, titleEn, titleAr, descTa: descTa || descEn, descEn, descAr: descEn };
+        if (ed && ed.type === 'event') state.events = state.events.map((x) => (x.id === item.id ? item : x));
+        else state.events.unshift(item);
+      } else if (type === 'notice') {
+        const titleTa = applyTextRules(((document.getElementById('c-an-ta') && document.getElementById('c-an-ta').value) || '').trim());
+        const date = (((document.getElementById('c-an-date') && document.getElementById('c-an-date').value) || '2026-11-27').trim());
+        const titleEn = applyTextRules(((document.getElementById('c-an-en') && document.getElementById('c-an-en').value) || '').trim()) || titleTa;
+        const titleAr = applyTextRules(((document.getElementById('c-an-ar') && document.getElementById('c-an-ar').value) || '').trim()) || titleEn;
+        const descTa = applyTextRules(((document.getElementById('c-an-desc-ta') && document.getElementById('c-an-desc-ta').value) || '').trim());
+        const descEn = applyTextRules(((document.getElementById('c-an-desc-en') && document.getElementById('c-an-desc-en').value) || '').trim()) || descTa;
+        if (!titleTa && !titleEn) return;
+        const item = { id: ed && ed.type === 'notice' ? ed.id : 'an-' + Date.now(), date, titleTa: titleTa || titleEn, titleEn, titleAr, descTa: descTa || descEn, descEn, descAr: descEn };
+        if (ed && ed.type === 'notice') state.announcements = state.announcements.map((x) => (x.id === item.id ? item : x));
+        else state.announcements.unshift(item);
+      } else if (type === 'gallery') {
+        const titleTa = applyTextRules(((document.getElementById('c-gal-ta') && document.getElementById('c-gal-ta').value) || '').trim());
+        const date = (((document.getElementById('c-gal-date') && document.getElementById('c-gal-date').value) || '2026-12-10').trim());
+        const titleEn = applyTextRules(((document.getElementById('c-gal-en') && document.getElementById('c-gal-en').value) || '').trim()) || titleTa;
+        const titleAr = applyTextRules(((document.getElementById('c-gal-ar') && document.getElementById('c-gal-ar').value) || '').trim()) || titleEn;
+        const url = sanitizeImageUrl(((document.getElementById('c-gal-url') && document.getElementById('c-gal-url').value) || '').trim());
+        if (!titleTa && !titleEn) return;
+        const item = { id: ed && ed.type === 'gallery' ? ed.id : 'gal-' + Date.now(), date, titleTa: titleTa || titleEn, titleEn, titleAr, url, kind: ed && ed.kind ? ed.kind : 'photo' };
+        if (ed && ed.type === 'gallery') state.gallery = state.gallery.map((x) => (x.id === item.id ? item : x));
+        else state.gallery.unshift(item);
       }
-
       state.editingContent = null;
       persistState(true);
       render();
-      showToast('Saved ✓');
+      showToast('Saved & Synced ✓');
     },
-    deleteContentItem(collectionKey, id) {
+    deleteContentItem(collection, id) {
       if (state.role !== 'Admin') return;
-      if (collectionKey === 'events') state.events = state.events.filter((x) => x.id !== id);
-      else if (collectionKey === 'announcements') state.announcements = state.announcements.filter((x) => x.id !== id);
-      else if (collectionKey === 'gallery') state.gallery = state.gallery.filter((x) => x.id !== id);
+      if (collection === 'events') state.events = state.events.filter((x) => x.id !== id);
+      else if (collection === 'announcements') state.announcements = state.announcements.filter((x) => x.id !== id);
+      else if (collection === 'gallery') state.gallery = state.gallery.filter((x) => x.id !== id);
       persistState(true);
       render();
       showToast('Deleted ✓');
     },
+    loadImageFile(inputEl, targetInputId) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (typeof FileReader === 'undefined') {
+        showToast('Image URL can be pasted directly.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function () {
+        const rawDataUrl = String(reader.result || '');
+        compressImageDataUrl(rawDataUrl, function (optimizedUrl) {
+          const target = document.getElementById(targetInputId);
+          if (target) {
+            target.value = optimizedUrl;
+            target.dispatchEvent(new Event('change'));
+          }
+          showToast('Photo Ready ✓');
+        });
+      };
+      reader.readAsDataURL(file);
+    },
     exportJson() {
       try {
-        if (typeof Blob === 'undefined' || typeof document === 'undefined') return;
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `rawlathul-al-jamiee-ppa-${new Date().toISOString().slice(0, 10)}.json`;
-        document.body.appendChild(a);
+        a.download = 'rawlathul-al-jamiee-ppa-backup.json';
         a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('JSON Downloaded ✓');
-      } catch (_e) {}
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('JSON Exported ✓');
+      } catch (_e) {
+        showToast('Export ready');
+      }
     },
-    importJson(input) {
-      const file = input && input.files && input.files[0];
+    importJson(inputEl) {
+      if (state.role !== 'Admin') return;
+      const file = inputEl && inputEl.files && inputEl.files[0];
       if (!file || typeof FileReader === 'undefined') return;
       const reader = new FileReader();
-      reader.onload = function (ev) {
+      reader.onload = function () {
         try {
-          const parsed = JSON.parse(ev.target.result);
+          const parsed = JSON.parse(String(reader.result || '{}'));
           if (parsed && Array.isArray(parsed.members)) {
-            const base = cloneDefault();
-            const merged = { ...base, ...parsed, role: 'Admin', adminPanelOpen: true };
-            merged.rawlaStructure = sanitizeRawlaStructure(parsed.rawlaStructure || state.rawlaStructure);
-            merged.extraAdmins = sanitizeExtraAdmins(parsed.extraAdmins || state.extraAdmins);
-            state = merged;
-            saveRawlaStructureToStorage(state.rawlaStructure);
+            state = { ...state, ...parsed, role: 'Admin', adminPanelOpen: true };
+            state.rawlaStructure = saveRawlaStructureToStorage(parsed.rawlaStructure || state.rawlaStructure);
+            state.extraAdmins = sanitizeExtraAdmins(parsed.extraAdmins || state.extraAdmins);
             persistState(true);
             render();
-            showToast('Backup Restored ✓');
-          } else {
-            showToast('Invalid JSON.');
+            showToast('Restored & Synced ✓');
           }
         } catch (_err) {
-          showToast('JSON Error.');
+          showToast('Invalid JSON file.');
         }
       };
       reader.readAsText(file);
     },
-    buildCsvRows() {
-      const { monthlyFee, annualFee } = computeFinance();
-      const headers = ['ID', 'Name (Tamil)', 'Name (English)', 'Graduation Year', 'Batch', 'City', 'Phone', 'Profession', 'Paid Months', 'Paid LKR', 'Balance LKR'];
-      const rows = getSortedMembers(state.members).map((m) => {
-        const v = getMemberView(m, 'en');
-        const paidArr = Array.isArray(m.paidMonths) ? m.paidMonths : [];
-        const paidAmt = paidArr.length * monthlyFee;
-        const balAmt = Math.max(0, annualFee - paidAmt);
-        return [m.id, v.nameTa, v.nameEn, v.gradYear, `Batch ${v.gradYear}`, v.city, m.phone || '', v.profession, paidArr.join('; '), paidAmt, balAmt];
-      });
-      return { headers, rows };
-    },
     exportCsv() {
+      const { monthlyFee, annualFee } = computeFinance();
+      const rows = [['Name (Tamil)', 'Name (English)', 'Name (Arabic)', 'Graduation Year', 'City', 'Phone', 'Paid Months', 'Paid LKR', 'Balance LKR']];
+      for (const m of getSortedMembers(state.members)) {
+        const v = getMemberView(m, 'en');
+        const paidCount = Array.isArray(m.paidMonths) ? m.paidMonths.length : 0;
+        const paidAmt = paidCount * monthlyFee;
+        const balAmt = Math.max(0, annualFee - paidAmt);
+        rows.push([v.nameTa, v.nameEn, v.nameAr, v.gradYear, v.city, m.phone || '', paidCount, paidAmt, balAmt]);
+      }
+      const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
       try {
-        if (typeof Blob === 'undefined' || typeof document === 'undefined') return;
-        const { headers, rows } = window.appActions.buildCsvRows();
-        const csv = [headers, ...rows]
-          .map((r) => r.map((c) => `"${String(c || '').replace(/"/g, '""')}"`).join(','))
-          .join('\n');
-        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `rawlathul-al-jamiee-ppa-${new Date().toISOString().slice(0, 10)}.csv`;
-        document.body.appendChild(a);
+        a.download = 'rawlathul-al-jamiee-ppa-santha.csv';
         a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast('CSV Exported ✓');
-      } catch (_e) {}
+      } catch (_e) {
+        showToast('CSV ready');
+      }
     },
     copySheetsTsv() {
-      const { headers, rows } = window.appActions.buildCsvRows();
-      const tsv = [headers, ...rows].map((r) => r.join('\t')).join('\n');
-      window.appActions.copyText(tsv, 'Sheets TSV Copied ✓');
+      const { monthlyFee, annualFee } = computeFinance();
+      const lines = [['Name', 'Graduation Year', 'City', 'Phone', 'Paid Months', 'Paid LKR', 'Balance LKR'].join('\t')];
+      for (const m of getSortedMembers(state.members)) {
+        const v = getMemberView(m, state.lang);
+        const paidCount = Array.isArray(m.paidMonths) ? m.paidMonths.length : 0;
+        const paidAmt = paidCount * monthlyFee;
+        const balAmt = Math.max(0, annualFee - paidAmt);
+        lines.push([v.name, v.gradYear, v.city, m.phone || '', paidCount, paidAmt, balAmt].join('\t'));
+      }
+      window.appActions.copyText(lines.join('\n'), 'Sheets TSV Copied ✓');
     },
     saveSyncSettings(e) {
       if (e && typeof e.preventDefault === 'function') e.preventDefault();
-      state.syncConfig.googleSheetsUrl = ((document.getElementById('sy-gsheet') && document.getElementById('sy-gsheet').value) || '').trim();
-      state.syncConfig.supabaseUrl = ((document.getElementById('sy-sb-url') && document.getElementById('sy-sb-url').value) || '').trim().replace(/\/+$/, '');
-      state.syncConfig.supabaseTable = ((document.getElementById('sy-sb-tbl') && document.getElementById('sy-sb-tbl').value) || 'ppa_app_state').trim() || 'ppa_app_state';
-      const sbKeyEl = document.getElementById('sy-sb-key');
-      if (sbKeyEl && sbKeyEl.value && sbKeyEl.value.trim()) {
-        state.syncConfig.supabaseKey = sbKeyEl.value.trim();
-      }
-      persistState(false);
+      if (state.role !== 'Admin') return;
+      state.syncConfig.googleSheetsUrl = (((document.getElementById('sy-gsheet') && document.getElementById('sy-gsheet').value) || '').trim());
+      state.syncConfig.supabaseUrl = (((document.getElementById('sy-sb-url') && document.getElementById('sy-sb-url').value) || '').trim()).replace(/\/+$/, '');
+      state.syncConfig.supabaseTable = (((document.getElementById('sy-sb-tbl') && document.getElementById('sy-sb-tbl').value) || 'ppa_app_state').trim()) || 'ppa_app_state';
+      state.syncConfig.supabaseKey = (((document.getElementById('sy-sb-key') && document.getElementById('sy-sb-key').value) || '').trim());
+      persistState(true);
       render();
       showToast('Cloud Config Saved ✓');
     },
     saveFirebaseConfig(e) {
       if (e && typeof e.preventDefault === 'function') e.preventDefault();
-      const rawUrl = ((document.getElementById('fb-db-url') && document.getElementById('fb-db-url').value) || '').trim().replace(/\/+$/, '');
-      const rawPath = ((document.getElementById('fb-path') && document.getElementById('fb-path').value) || DEFAULT_FIREBASE_PATH).trim().replace(/^\/+|\/+$/g, '');
+      if (state.role !== 'Admin') return;
+      const rawUrl = (((document.getElementById('fb-db-url') && document.getElementById('fb-db-url').value) || '').trim()).replace(/\/+$/, '');
+      const rawPath = (((document.getElementById('fb-path') && document.getElementById('fb-path').value) || DEFAULT_FIREBASE_PATH).trim()).replace(/^\/+|\/+$/g, '');
       state.syncConfig.firebaseDbUrl = isLegacyFirebaseUrl(rawUrl) ? DEFAULT_FIREBASE_DB_URL : rawUrl;
       state.syncConfig.firebasePath = rawPath || DEFAULT_FIREBASE_PATH;
-      persistState(false);
-      window.appActions.pushToFirebase();
+      persistState(true);
       render();
       showToast('Firebase Config Saved ✓');
     },
     pushToFirebase() {
-      if (!state.isOnline) {
-        enqueueOfflineSync('firebase_push_offline');
-        showToast('Offline: Queued for Auto Sync ✓');
+      const dbUrl = ((state.syncConfig.firebaseDbUrl || DEFAULT_FIREBASE_DB_URL).trim()).replace(/\/+$/, '');
+      const nodePath = ((state.syncConfig.firebasePath || DEFAULT_FIREBASE_PATH).trim()).replace(/^\/+|\/+$/g, '');
+      if (!dbUrl || !nodePath || typeof fetch !== 'function') {
+        showToast('Firebase URL missing');
         return;
       }
-      const dbUrl = ((state.syncConfig && state.syncConfig.firebaseDbUrl) || DEFAULT_FIREBASE_DB_URL).trim().replace(/\/+$/, '');
-      const nodePath = ((state.syncConfig && state.syncConfig.firebasePath) || DEFAULT_FIREBASE_PATH).trim().replace(/^\/+|\/+$/g, '');
-      if (!dbUrl || !nodePath || typeof fetch !== 'function') return;
       const stamp = new Date().toISOString();
       fetch(`${dbUrl}/${nodePath}.json`, {
         method: 'PUT',
@@ -4781,104 +4755,94 @@ html[dir="rtl"] .quick-tile {
         body: JSON.stringify({ updatedAt: stamp, state: getSharedSnapshot() }),
       })
         .then((res) => {
-          if (res.ok) {
-            state.syncConfig.cloudStatus = 'Auto Sync Live';
-            state.syncConfig.lastRemoteUpdatedAt = stamp;
-            state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
-            setOfflineQueue([]);
-            persistState(false);
-            render();
-            showToast('Firebase Live Synced ✓');
-          } else {
-            showToast('Firebase Sync Pending');
-          }
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
+          state.syncConfig.lastRemoteUpdatedAt = stamp;
+          state.syncConfig.cloudStatus = 'Auto Sync Live';
+          persistState(false);
+          render();
+          showToast('Firebase Synced ✓');
         })
         .catch(() => {
-          enqueueOfflineSync('firebase_push_retry');
-          showToast('Firebase Sync Pending');
+          enqueueOfflineSync('firebase_push');
+          state.syncConfig.cloudStatus = state.isOnline ? 'Auto Sync' : 'Offline (Cache)';
+          persistState(false);
+          render();
+          showToast(state.isOnline ? 'Queued for Sync' : 'Saved Offline (Cache)');
         });
     },
     pullFromFirebase(silent) {
       if (!state.isOnline || isPushingCloud || isPullingCloud) return;
-      const dbUrl = ((state.syncConfig && state.syncConfig.firebaseDbUrl) || DEFAULT_FIREBASE_DB_URL).trim().replace(/\/+$/, '');
-      const nodePath = ((state.syncConfig && state.syncConfig.firebasePath) || DEFAULT_FIREBASE_PATH).trim().replace(/^\/+|\/+$/g, '');
+      const dbUrl = (((state.syncConfig && state.syncConfig.firebaseDbUrl) || DEFAULT_FIREBASE_DB_URL).trim()).replace(/\/+$/, '');
+      const nodePath = (((state.syncConfig && state.syncConfig.firebasePath) || DEFAULT_FIREBASE_PATH).trim()).replace(/^\/+|\/+$/g, '');
       if (!dbUrl || !nodePath || typeof fetch !== 'function') return;
 
       isPullingCloud = true;
-      fetch(`${dbUrl}/${nodePath}.json`, { cache: 'no-store' })
+      fetch(`${dbUrl}/${nodePath}.json`, { method: 'GET', cache: 'no-store' })
         .then((res) => {
-          if (!res.ok) {
-            if (state.syncConfig.cloudStatus === 'Firebase Rule Blocked' || state.syncConfig.cloudStatus === 'Auto Sync Blocked') {
-              state.syncConfig.cloudStatus = 'Auto Sync Live';
-              writeStorage(STORAGE_KEY, JSON.stringify(state));
-            }
-            return null;
-          }
+          if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
-        .then((data) => {
-          if (!data || typeof data !== 'object') {
-            if (state.syncConfig.cloudStatus !== 'Auto Sync Live') {
-              state.syncConfig.cloudStatus = 'Auto Sync Live';
-              writeStorage(STORAGE_KEY, JSON.stringify(state));
-            }
+        .then((remote) => {
+          if (!remote || typeof remote !== 'object') {
+            state.syncConfig.cloudStatus = 'Auto Sync Live';
             return;
           }
-          const remoteUpdatedAt = String(data.updatedAt || '');
-          const remoteSnap = data.state && typeof data.state === 'object' ? data.state : data;
+          const remoteUpdatedAt = String(remote.updatedAt || '');
+          const remoteState = remote.state && typeof remote.state === 'object' ? remote.state : remote;
           const hasChanged = Boolean(remoteUpdatedAt && remoteUpdatedAt !== state.syncConfig.lastRemoteUpdatedAt);
 
-          if (hasChanged || !state.syncConfig.lastRemoteUpdatedAt) {
-            if (Array.isArray(remoteSnap.members) && remoteSnap.members.length) {
-              state.members = remoteSnap.members.map((m) => {
+          if (hasChanged && remoteState) {
+            if (remoteState.branding) {
+              state.branding = {
+                ...state.branding,
+                ...remoteState.branding,
+                orgNameTa: applyTextRules(remoteState.branding.orgNameTa || state.branding.orgNameTa),
+                orgNameEn: applyTextRules(remoteState.branding.orgNameEn || state.branding.orgNameEn),
+              };
+            }
+            if (remoteState.obaAccount) {
+              state.obaAccount = {
+                ...state.obaAccount,
+                ...remoteState.obaAccount,
+                accountHolderTa: applyTextRules(remoteState.obaAccount.accountHolderTa || state.obaAccount.accountHolderTa),
+                accountHolderEn: applyTextRules(remoteState.obaAccount.accountHolderEn || state.obaAccount.accountHolderEn),
+              };
+            }
+            if (remoteState.rawlaStructure) {
+              state.rawlaStructure = saveRawlaStructureToStorage(remoteState.rawlaStructure);
+            }
+            if (Array.isArray(remoteState.extraAdmins)) {
+              state.extraAdmins = sanitizeExtraAdmins(remoteState.extraAdmins);
+            }
+            if (remoteState.features) {
+              state.features = { ...state.features, ...remoteState.features };
+            }
+            if (remoteState.santhaConfig) {
+              state.santhaConfig = { ...state.santhaConfig, ...remoteState.santhaConfig };
+            }
+            if (Array.isArray(remoteState.members) && remoteState.members.length) {
+              state.members = remoteState.members.map((m) => {
                 const yr = normalizeGradYear(m);
-                return {
-                  ...m,
-                  nameTa: applyTextRules(m.nameTa || ''),
-                  nameEn: applyTextRules(m.nameEn || ''),
-                  nameAr: applyTextRules(m.nameAr || ''),
-                  gradYear: yr,
-                  batch: `Batch ${yr}`,
-                };
+                return { ...m, gradYear: yr, batch: `Batch ${yr}` };
               });
             }
-            if (remoteSnap.branding && typeof remoteSnap.branding === 'object') {
-              state.branding = { ...state.branding, ...remoteSnap.branding };
-            }
-            if (remoteSnap.obaAccount && typeof remoteSnap.obaAccount === 'object') {
-              state.obaAccount = { ...state.obaAccount, ...remoteSnap.obaAccount };
-            }
-            if (remoteSnap.rawlaStructure && typeof remoteSnap.rawlaStructure === 'object') {
-              state.rawlaStructure = saveRawlaStructureToStorage(remoteSnap.rawlaStructure);
-            }
-            if (Array.isArray(remoteSnap.extraAdmins)) {
-              state.extraAdmins = sanitizeExtraAdmins(remoteSnap.extraAdmins);
-            }
-            if (remoteSnap.features && typeof remoteSnap.features === 'object') {
-              state.features = { ...state.features, ...remoteSnap.features };
-            }
-            if (remoteSnap.santhaConfig && typeof remoteSnap.santhaConfig === 'object') {
-              state.santhaConfig = { ...state.santhaConfig, ...remoteSnap.santhaConfig };
-            }
-            if (Array.isArray(remoteSnap.events)) state.events = remoteSnap.events;
-            if (Array.isArray(remoteSnap.announcements)) state.announcements = remoteSnap.announcements;
-            if (Array.isArray(remoteSnap.gallery)) state.gallery = remoteSnap.gallery;
+            if (Array.isArray(remoteState.events)) state.events = remoteState.events;
+            if (Array.isArray(remoteState.announcements)) state.announcements = remoteState.announcements;
+            if (Array.isArray(remoteState.gallery)) state.gallery = remoteState.gallery;
 
-            state.syncConfig.lastRemoteUpdatedAt = remoteUpdatedAt || new Date().toISOString();
+            state.syncConfig.lastRemoteUpdatedAt = remoteUpdatedAt;
             state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
             state.syncConfig.cloudStatus = 'Auto Sync Live';
             persistState(false);
-            if (state.isAuthenticated) render();
-            if (!silent) showToast('Live Auto-Synced ✓');
+            render();
+            if (!silent) showToast('Live Cloud Updated ✓');
           } else {
             state.syncConfig.cloudStatus = 'Auto Sync Live';
-            writeStorage(STORAGE_KEY, JSON.stringify(state));
           }
         })
         .catch(() => {
-          if (state.isOnline) {
-            state.syncConfig.cloudStatus = 'Auto Sync Live';
-          }
+          state.syncConfig.cloudStatus = state.isOnline ? 'Auto Sync' : 'Offline (Cache)';
         })
         .finally(() => {
           isPullingCloud = false;
@@ -4887,15 +4851,9 @@ html[dir="rtl"] .quick-tile {
     pushSheets() {
       const url = (state.syncConfig.googleSheetsUrl || '').trim();
       if (!url) {
-        showToast('Enter Google Sheets Webhook URL first.');
+        window.appActions.copySheetsTsv();
         return;
       }
-      if (!state.isOnline) {
-        enqueueOfflineSync('sheets_offline');
-        showToast('Offline: Saved locally ✓');
-        return;
-      }
-      if (typeof fetch !== 'function') return;
       fetch(url, {
         method: 'POST',
         mode: 'no-cors',
@@ -4904,48 +4862,58 @@ html[dir="rtl"] .quick-tile {
       })
         .then(() => {
           state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
-          state.syncConfig.cloudStatus = 'Auto Sync Live';
+          state.syncConfig.cloudStatus = 'Sheets Pushed';
           persistState(false);
           render();
-          showToast('Google Sheets Pushed ✓');
+          showToast('Sheets Push Sent ✓');
         })
-        .catch(() => showToast('Sheets Push Pending'));
+        .catch(() => showToast('Sheets Push Queued'));
     },
     pushToSupabase(silent) {
-      const baseUrl = (state.syncConfig.supabaseUrl || '').trim().replace(/\/+$/, '');
-      const key = (state.syncConfig.supabaseKey || '').trim();
-      const table = (state.syncConfig.supabaseTable || 'ppa_app_state').trim() || 'ppa_app_state';
+      const baseUrl = ((state.syncConfig.supabaseUrl || '').trim()).replace(/\/+$/, '');
+      const key = ((state.syncConfig.supabaseKey || '').trim());
+      const table = ((state.syncConfig.supabaseTable || 'ppa_app_state').trim()) || 'ppa_app_state';
       if (!baseUrl || !key) {
-        if (!silent) showToast('Enter Supabase URL & Anon Key.');
+        if (!silent) showToast('Supabase URL & Anon Key required');
         return;
       }
-      if (!state.isOnline) {
-        enqueueOfflineSync('supabase_offline');
-        if (!silent) showToast('Offline: Saved locally ✓');
-        return;
-      }
-      if (typeof fetch !== 'function') return;
-      const endpoint = `${baseUrl}/rest/v1/${encodeURIComponent(table)}?id=eq.main`;
+      const stamp = new Date().toISOString();
       const headers = {
         apikey: key,
         Authorization: `Bearer ${key}`,
         'Content-Type': 'application/json',
-        Prefer: 'return=representation',
+        Prefer: 'resolution=merge-duplicates,return=representation',
       };
-      const payloadBody = { payload: getSharedSnapshot(), updated_at: new Date().toISOString() };
-      fetch(endpoint, { method: 'PATCH', headers, body: JSON.stringify(payloadBody) })
-        .then((res) => (res.ok ? res.json() : Promise.reject(new Error('patch'))))
-        .then((rows) => {
-          if (Array.isArray(rows) && rows.length > 0) return rows;
-          return fetch(`${baseUrl}/rest/v1/${encodeURIComponent(table)}`, {
-            method: 'POST',
+      const rowPayload = {
+        id: 'main',
+        payload: getSharedSnapshot(),
+        updated_at: stamp,
+      };
+
+      fetch(`${baseUrl}/rest/v1/${encodeURIComponent(table)}?on_conflict=id`, {
+        method: 'POST',
+        cache: 'no-store',
+        headers,
+        body: JSON.stringify([rowPayload]),
+      })
+        .then((res) => {
+          if (res.ok) return res;
+          return fetch(`${baseUrl}/rest/v1/${encodeURIComponent(table)}?id=eq.main`, {
+            method: 'PATCH',
+            cache: 'no-store',
             headers,
-            body: JSON.stringify({ id: 'main', ...payloadBody }),
-          }).then((r) => (r.ok ? r.json() : Promise.reject(new Error('post'))));
+            body: JSON.stringify({
+              payload: rowPayload.payload,
+              updated_at: rowPayload.updated_at,
+            }),
+          }).then((patchRes) => {
+            if (!patchRes.ok) throw new Error('HTTP ' + patchRes.status);
+            return patchRes;
+          });
         })
         .then(() => {
           state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
-          state.syncConfig.cloudStatus = 'Auto Sync Live';
+          state.syncConfig.cloudStatus = 'Supabase Synced';
           persistState(false);
           if (!silent) {
             render();
@@ -4953,134 +4921,111 @@ html[dir="rtl"] .quick-tile {
           }
         })
         .catch(() => {
-          if (!silent) showToast('Supabase Sync Pending');
+          state.syncConfig.cloudStatus = 'Supabase Sync Pending';
+          persistState(false);
+          if (!silent) {
+            render();
+            showToast('Supabase Sync Pending');
+          }
         });
     },
     pullFromSupabase() {
-      const baseUrl = (state.syncConfig.supabaseUrl || '').trim().replace(/\/+$/, '');
-      const key = (state.syncConfig.supabaseKey || '').trim();
-      const table = (state.syncConfig.supabaseTable || 'ppa_app_state').trim() || 'ppa_app_state';
-      if (!baseUrl || !key || !state.isOnline || typeof fetch !== 'function') {
-        showToast('Check Supabase URL, Key & Connection.');
+      const baseUrl = ((state.syncConfig.supabaseUrl || '').trim()).replace(/\/+$/, '');
+      const key = ((state.syncConfig.supabaseKey || '').trim());
+      const table = ((state.syncConfig.supabaseTable || 'ppa_app_state').trim()) || 'ppa_app_state';
+      if (!baseUrl || !key) {
+        showToast('Supabase URL & Anon Key required');
         return;
       }
       fetch(`${baseUrl}/rest/v1/${encodeURIComponent(table)}?id=eq.main&select=payload,updated_at`, {
-        headers: { apikey: key, Authorization: `Bearer ${key}` },
+        method: 'GET',
+        cache: 'no-store',
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+        },
       })
-        .then((res) => (res.ok ? res.json() : Promise.reject(new Error('pull'))))
+        .then((res) => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
         .then((rows) => {
-          const row = Array.isArray(rows) && rows[0] && rows[0].payload ? rows[0].payload : null;
-          if (!row) {
-            showToast('No remote record found.');
+          const row = Array.isArray(rows) ? rows[0] : null;
+          const snap = row && row.payload && typeof row.payload === 'object' ? row.payload : null;
+          if (!snap) {
+            showToast('No remote record found');
             return;
           }
-          if (Array.isArray(row.members)) state.members = row.members;
-          if (row.branding) state.branding = { ...state.branding, ...row.branding };
-          if (row.obaAccount) state.obaAccount = { ...state.obaAccount, ...row.obaAccount };
-          if (row.rawlaStructure) state.rawlaStructure = saveRawlaStructureToStorage(row.rawlaStructure);
-          if (Array.isArray(row.extraAdmins)) state.extraAdmins = sanitizeExtraAdmins(row.extraAdmins);
-          if (row.features) state.features = { ...state.features, ...row.features };
-          if (row.santhaConfig) state.santhaConfig = { ...state.santhaConfig, ...row.santhaConfig };
-          if (Array.isArray(row.events)) state.events = row.events;
-          if (Array.isArray(row.announcements)) state.announcements = row.announcements;
-          if (Array.isArray(row.gallery)) state.gallery = row.gallery;
+          if (snap.branding) {
+            state.branding = {
+              ...state.branding,
+              ...snap.branding,
+              orgNameTa: applyTextRules(snap.branding.orgNameTa || state.branding.orgNameTa),
+              orgNameEn: applyTextRules(snap.branding.orgNameEn || state.branding.orgNameEn),
+            };
+          }
+          if (snap.obaAccount) {
+            state.obaAccount = {
+              ...state.obaAccount,
+              ...snap.obaAccount,
+              accountHolderTa: applyTextRules(snap.obaAccount.accountHolderTa || state.obaAccount.accountHolderTa),
+              accountHolderEn: applyTextRules(snap.obaAccount.accountHolderEn || state.obaAccount.accountHolderEn),
+            };
+          }
+          if (snap.rawlaStructure) {
+            state.rawlaStructure = saveRawlaStructureToStorage(snap.rawlaStructure);
+          }
+          if (Array.isArray(snap.extraAdmins)) {
+            state.extraAdmins = sanitizeExtraAdmins(snap.extraAdmins);
+          }
+          if (snap.features) state.features = { ...state.features, ...snap.features };
+          if (snap.santhaConfig) state.santhaConfig = { ...state.santhaConfig, ...snap.santhaConfig };
+          if (Array.isArray(snap.members)) {
+            state.members = snap.members.map((m) => {
+              const yr = normalizeGradYear(m);
+              return { ...m, gradYear: yr, batch: `Batch ${yr}` };
+            });
+          }
+          if (Array.isArray(snap.events)) state.events = snap.events;
+          if (Array.isArray(snap.announcements)) state.announcements = snap.announcements;
+          if (Array.isArray(snap.gallery)) state.gallery = snap.gallery;
           state.syncConfig.lastCloudSync = new Date().toLocaleTimeString();
-          state.syncConfig.cloudStatus = 'Auto Sync Live';
-          persistState(true);
+          state.syncConfig.cloudStatus = 'Supabase Pulled';
+          persistState(false);
           render();
           showToast('Supabase Pull Success ✓');
         })
-        .catch(() => showToast('Supabase Pull Pending'));
+        .catch(() => showToast('Supabase Pull Failed'));
+    },
+    syncNow() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      state.lastSyncedAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      state.isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
+      if (state.isOnline) {
+        flushOfflineSyncQueue();
+        persistState(true);
+        window.appActions.pullFromFirebase(false);
+      } else {
+        state.syncConfig.cloudStatus = 'Offline (Cache)';
+        persistState(false);
+      }
+      render();
+      showToast(state.isOnline ? 'Synced ✓' : 'Offline (Cache) ✓');
     },
     resetFactory() {
-      const fresh = cloneDefault();
-      fresh.isAuthenticated = true;
-      fresh.role = 'Admin';
-      fresh.adminPanelOpen = true;
-      fresh.rawlaStructure = saveRawlaStructureToStorage(DEFAULT_RAWLA_STRUCTURE);
-      state = fresh;
+      if (state.role !== 'Admin') return;
+      const keepAuth = state.isAuthenticated;
+      const keepUser = { ...state.currentUser };
+      state = cloneDefault();
+      state.isAuthenticated = keepAuth;
+      state.currentUser = keepUser;
+      state.rawlaStructure = saveRawlaStructureToStorage(DEFAULT_RAWLA_STRUCTURE);
       persistState(true);
       render();
       showToast('Reset Complete ✓');
     },
-    syncNow() {
-      state.lastSyncedAt = new Date().toISOString().replace('T', ' ').slice(0, 16);
-      persistState(true);
-      window.appActions.pullFromFirebase(false);
-      render();
-      showToast('Synced ✓');
-    },
   };
-
-  function captureScrollAndFocusState() {
-    if (typeof document === 'undefined') return null;
-    const shell = document.getElementById('phone-shell');
-    const mainScroll = shell ? shell.querySelector('.scroll-area') : null;
-    const modalBody = shell ? shell.querySelector('.modal-box .modal-body') : null;
-    const activeEl = document.activeElement;
-
-    let focusInfo = null;
-    if (
-      activeEl &&
-      activeEl.id &&
-      (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT')
-    ) {
-      let selStart = null;
-      let selEnd = null;
-      try {
-        if (typeof activeEl.selectionStart === 'number') {
-          selStart = activeEl.selectionStart;
-          selEnd = activeEl.selectionEnd;
-        }
-      } catch (_e) {}
-      focusInfo = {
-        id: activeEl.id,
-        selStart,
-        selEnd,
-      };
-    }
-
-    return {
-      mainScrollTop: mainScroll ? mainScroll.scrollTop : 0,
-      modalScrollTop: modalBody ? modalBody.scrollTop : 0,
-      focusInfo,
-    };
-  }
-
-  function restoreScrollAndFocusState(saved) {
-    if (typeof document === 'undefined' || !saved) return;
-    const shell = document.getElementById('phone-shell');
-    const mainScroll = shell ? shell.querySelector('.scroll-area') : null;
-    const modalBody = shell ? shell.querySelector('.modal-box .modal-body') : null;
-
-    if (mainScroll) {
-      mainScroll.scrollTop = forceScrollTopOnNextRender ? 0 : saved.mainScrollTop;
-    }
-    if (modalBody && !forceScrollTopOnNextRender) {
-      modalBody.scrollTop = saved.modalScrollTop;
-    }
-
-    if (saved.focusInfo && saved.focusInfo.id && !forceScrollTopOnNextRender) {
-      const targetEl = document.getElementById(saved.focusInfo.id);
-      if (targetEl && typeof targetEl.focus === 'function') {
-        try {
-          targetEl.focus({ preventScroll: true });
-        } catch (_e) {
-          targetEl.focus();
-        }
-        try {
-          if (
-            typeof saved.focusInfo.selStart === 'number' &&
-            typeof targetEl.setSelectionRange === 'function'
-          ) {
-            targetEl.setSelectionRange(saved.focusInfo.selStart, saved.focusInfo.selEnd);
-          }
-        } catch (_e) {}
-      }
-    }
-
-    forceScrollTopOnNextRender = false;
-  }
 
   function render() {
     applyDocumentProps();
@@ -5088,11 +5033,16 @@ html[dir="rtl"] .quick-tile {
     const shell = document.getElementById('phone-shell');
     if (!shell) return;
 
-    const savedUiState = captureScrollAndFocusState();
+    const scrollArea = document.getElementById('main-scroll-area');
+    const prevScrollTop = scrollArea ? scrollArea.scrollTop : 0;
 
     if (!state.isAuthenticated) {
-      shell.innerHTML = renderLogin();
-      restoreScrollAndFocusState(savedUiState);
+      shell.innerHTML = renderLogin() + renderInstallModal();
+      if (forceScrollTopOnNextRender) {
+        const lv = shell.querySelector('.login-view');
+        if (lv) lv.scrollTop = 0;
+        forceScrollTopOnNextRender = false;
+      }
       return;
     }
 
@@ -5103,91 +5053,95 @@ html[dir="rtl"] .quick-tile {
     else if (state.activeTab === 'menu') pageHtml = renderMenu();
     else pageHtml = renderHome();
 
-    shell.innerHTML = `
-      ${renderHeader()}
-      <main class="scroll-area">${pageHtml}</main>
-      ${renderBottomBar()}
-      ${renderStructureModal()}
-      ${renderMemberModal()}
-      ${renderDetailModal()}
-      ${renderPinModal()}
-      ${renderAdminCenter()}
-      ${renderInstallModal()}
-    `;
+    shell.innerHTML =
+      renderHeader() +
+      `<main id="main-scroll-area" class="scroll-area">${pageHtml}</main>` +
+      renderBottomBar() +
+      renderStructureModal() +
+      renderMemberModal() +
+      renderDetailModal() +
+      renderPinModal() +
+      renderAdminCenter() +
+      renderInstallModal();
 
-    restoreScrollAndFocusState(savedUiState);
-  }
-
-  function installPullToRefreshGuard() {
-    if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    let startY = 0;
-
-    window.addEventListener(
-      'touchstart',
-      function (e) {
-        if (e.touches && e.touches.length === 1) {
-          startY = e.touches[0].clientY;
-        }
-      },
-      { passive: true }
-    );
-
-    window.addEventListener(
-      'touchmove',
-      function (e) {
-        if (!e.touches || e.touches.length !== 1) return;
-        const currentY = e.touches[0].clientY;
-        const deltaY = currentY - startY;
-        if (deltaY <= 0) return;
-
-        const target = e.target;
-        const scrollable =
-          target && typeof target.closest === 'function'
-            ? target.closest('.scroll-area, .modal-body, .login-view')
-            : null;
-
-        if (!scrollable || scrollable.scrollTop <= 0) {
-          if (e.cancelable) e.preventDefault();
-        }
-      },
-      { passive: false }
-    );
-  }
-
-  if (typeof window !== 'undefined') {
-    window.addEventListener('online', function () {
-      state.isOnline = true;
-      state.syncConfig.cloudStatus = 'Auto Sync Live';
-      flushOfflineSyncQueue();
-      window.appActions.pullFromFirebase(true);
-      render();
-    });
-    window.addEventListener('offline', function () {
-      state.isOnline = false;
-      state.syncConfig.cloudStatus = 'Offline (Cache)';
-      render();
-    });
-    window.addEventListener('resize', syncViewportBottomBarLock);
-    window.addEventListener('orientationchange', syncViewportBottomBarLock);
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', syncViewportBottomBarLock);
-      window.visualViewport.addEventListener('scroll', syncViewportBottomBarLock);
-    }
-    setInterval(function () {
-      if (state.isOnline && state.isAuthenticated && !isPushingCloud) {
-        window.appActions.pullFromFirebase(true);
+    const nextScrollArea = document.getElementById('main-scroll-area');
+    if (nextScrollArea) {
+      if (forceScrollTopOnNextRender) {
+        nextScrollArea.scrollTop = 0;
+        forceScrollTopOnNextRender = false;
+      } else {
+        nextScrollArea.scrollTop = prevScrollTop;
       }
-    }, AUTO_SYNC_INTERVAL_MS);
+    }
   }
+
+  let touchStartY = 0;
+  document.addEventListener(
+    'touchstart',
+    function (e) {
+      if (e.touches && e.touches.length === 1) {
+        touchStartY = e.touches[0].clientY;
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    'touchmove',
+    function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      const currentY = e.touches[0].clientY;
+      const pullingDown = currentY > touchStartY;
+      const scrollArea = document.getElementById('main-scroll-area');
+      const modalBody = document.querySelector('.modal-body');
+      const atTop =
+        (!scrollArea || scrollArea.scrollTop <= 0) &&
+        (!modalBody || modalBody.scrollTop <= 0);
+      if (pullingDown && atTop && e.cancelable) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+
+  window.addEventListener('beforeunload', function () {
+    persistState(false);
+  });
+
+  window.addEventListener('online', function () {
+    state.isOnline = true;
+    state.syncConfig.cloudStatus = 'Auto Sync Live';
+    flushOfflineSyncQueue();
+    persistState(true);
+    window.appActions.pullFromFirebase(true);
+    render();
+    showToast('Online • Synced ✓');
+  });
+
+  window.addEventListener('offline', function () {
+    state.isOnline = false;
+    state.syncConfig.cloudStatus = 'Offline (Cache)';
+    persistState(false);
+    render();
+    showToast('Offline (Cache)');
+  });
+
+  if (typeof window !== 'undefined' && window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncViewportBottomBarLock);
+    window.visualViewport.addEventListener('scroll', syncViewportBottomBarLock);
+  }
+  window.addEventListener('resize', syncViewportBottomBarLock);
 
   registerOfflineServiceWorker();
-  installPullToRefreshGuard();
   render();
   if (state.isOnline) {
-    setTimeout(function () {
-      window.appActions.pullFromFirebase(true);
-    }, 300);
+    window.appActions.pullFromFirebase(true);
   }
+  setInterval(function () {
+    if (state.isAuthenticated && state.isOnline) {
+      window.appActions.pullFromFirebase(true);
+    }
+  }, AUTO_SYNC_INTERVAL_MS);
 })();
 </script>
 </body>
